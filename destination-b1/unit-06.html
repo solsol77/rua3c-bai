@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Destination B1 – Unit 6 – Luyện từ vựng</title>
+<style>
+:root{--navy:#1B4965;--teal:#0E7490;--bg:#F6F9FC;--card:#fff;--green:#16A34A;--gbg:#DCFCE7;--red:#DC2626;--rbg:#FEE2E2;--amber:#D97706;--abg:#FEF3C7;--text:#1E293B;--muted:#64748B;--border:#CBD5E1;--sh:0 4px 14px rgba(15,23,42,.07)}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.45;padding-bottom:60px}
+.hero{background:linear-gradient(135deg,#1B4965,#0E7490);color:#fff;padding:16px}
+.hero .in{max-width:900px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.hero h1{margin:0;font-size:1.35rem}.hero p{margin:2px 0 0;opacity:.85;font-size:.92rem}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts button,.tabs button{border:0;border-radius:999px;padding:7px 14px;font:inherit;font-size:.9rem;cursor:pointer}
+.opts button{background:rgba(255,255,255,.18);color:#fff}.opts button.on{background:#ffc531;color:#14183a;font-weight:700}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{background:#fff;color:var(--navy);box-shadow:var(--sh);font-weight:600}.tabs button.on{background:var(--navy);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{background:var(--card);border-radius:16px;box-shadow:var(--sh);padding:14px 16px}
+.wc .top{display:flex;align-items:center;gap:10px}.wc .em{font-size:2rem}
+.wc b{font-size:1.2rem;color:var(--navy)}.pos{color:var(--muted);font-size:.85rem}
+.ipa{color:var(--teal);font-size:.95rem}.vi{font-weight:600;margin-top:6px}
+.ex{color:#334155;font-size:.93rem;margin-top:6px;font-style:italic}.ex b{font-size:inherit;color:var(--teal);font-style:normal}
+.note{display:inline-block;margin-top:8px;background:var(--abg);color:#92400E;border-radius:8px;padding:2px 8px;font-size:.82rem}
+.spk{border:0;background:var(--sky,#EFF8FF);border-radius:50%;width:38px;height:38px;font-size:1.1rem;cursor:pointer;flex:none;margin-left:auto}
+.search{width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:12px;font:inherit;margin-bottom:12px}
+.start{text-align:center}.start h2{color:var(--navy);margin:.2em 0}
+.big{border:0;border-radius:14px;padding:12px 22px;font:inherit;font-weight:700;font-size:1.05rem;cursor:pointer;background:var(--navy);color:#fff;margin:6px}
+.big.alt{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.big:disabled{opacity:.4;cursor:default}
+.bar{height:10px;background:#E2E8F0;border-radius:99px;overflow:hidden;margin:6px 0 14px}.bar i{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
+.qhead{display:flex;justify-content:space-between;color:var(--muted);font-size:.9rem}
+.qtype{display:inline-block;background:#E0F2FE;color:var(--teal);border-radius:8px;padding:2px 10px;font-size:.85rem;font-weight:600}
+.qtext{font-size:1.2rem;margin:12px 0;min-height:1.5em}.qtext .blank{display:inline-block;min-width:90px;border-bottom:3px solid var(--teal)}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choices button{border:2px solid var(--border);background:#fff;border-radius:14px;padding:12px;font:inherit;font-size:1.05rem;cursor:pointer;text-align:left}
+.choices button:hover{border-color:var(--teal)}
+.choices button.ok{background:var(--gbg);border-color:var(--green)}.choices button.no{background:var(--rbg);border-color:var(--red)}
+.typein{display:flex;gap:8px}.typein input{flex:1;padding:12px;border:2px solid var(--border);border-radius:12px;font:inherit;font-size:1.1rem}
+.fb{margin-top:14px;border-radius:14px;padding:12px 14px;display:none}
+.fb.ok{display:block;background:var(--gbg)}.fb.no{display:block;background:var(--rbg)}
+.fb .en{color:#334155}.fb .viet{font-weight:600}
+.next{margin-top:12px;text-align:right}
+.score{font-size:3rem;font-weight:800;color:var(--navy);margin:6px 0}
+.hist{color:var(--muted);font-size:.9rem}
+.list{text-align:left;margin:10px auto;max-width:480px}
+.hide{display:none}
+@media(max-width:520px){.choices{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="hero"><div class="in">
+  <div><h1>📘 Destination B1 · Unit 6</h1><p>Learning and doing – Topic vocabulary</p></div>
+  <div class="opts">
+    <button id="vUK" class="on" onclick="setAcc('en-GB')">🇬🇧 Anh–Anh</button>
+    <button id="vUS" onclick="setAcc('en-US')">🇺🇸 Anh–Mỹ</button>
+    <button id="slowBtn" onclick="toggleSlow()">🐢 Đọc chậm</button>
+  </div>
+</div></div>
+
+<div class="wrap">
+  <div class="tabs">
+    <button id="t-cards" class="on" onclick="tab('cards')">🃏 Thẻ từ</button>
+    <button id="t-quiz" onclick="tab('quiz')">✏️ Luyện tập</button>
+  </div>
+
+  <section id="cards">
+    <input class="search" id="q" placeholder="Tìm từ hoặc nghĩa…" oninput="drawCards()">
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="quiz" class="hide">
+    <div class="card start" id="qStart">
+      <h2>Phiếu luyện 20 câu</h2>
+      <p>Điền từ vào câu · Nghe chọn từ · Chọn từ theo nghĩa · Nghe và viết.<br>Sai thì xem giải thích, rồi làm lại một câu khác với từ đó cho tới khi đúng.</p>
+      <button class="big" onclick="startQuiz(false)">Bắt đầu</button>
+      <button class="big alt" id="btnWeak" onclick="startQuiz(true)">Ôn từ hay sai</button>
+      <p class="hist" id="hist"></p>
+    </div>
+    <div class="card hide" id="qBox">
+      <div class="qhead"><span id="qCount"></span><span id="qScore"></span></div>
+      <div class="bar"><i id="qBar"></i></div>
+      <span class="qtype" id="qType"></span>
+      <div class="qtext" id="qText"></div>
+      <div id="qAns"></div>
+      <div class="fb" id="fb"></div>
+      <div class="next hide" id="nextWrap"><button class="big" id="nextBtn" onclick="nextQ()">Câu tiếp ▶</button></div>
+    </div>
+    <div class="card start hide" id="qEnd">
+      <h2>Xong rồi! 🎉</h2>
+      <div class="score" id="endScore"></div>
+      <p id="endMsg"></p>
+      <div class="list" id="endList"></div>
+      <button class="big" onclick="startQuiz(false)">Làm phiếu mới</button>
+      <button class="big alt" onclick="tab('cards')">Xem thẻ từ</button>
+    </div>
+  </section>
+</div>
+
+<script>
+const DATA = {"unit": 6, "title": "Learning and doing", "part": "Topic vocabulary", "words": [{"w": "achieve", "pos": "v", "ipa": "/əˈtʃiːv/", "vi": "đạt được", "em": "🏆", "en": "to succeed in getting something after working hard", "note": "achieve a goal / a dream", "s": ["If you work hard, you will {achieve} your goals.", "She {achieved} her dream of becoming a doctor."]}, {"w": "brain", "pos": "n", "ipa": "/breɪn/", "vi": "bộ não", "em": "🧠", "en": "the part inside your head that you think with", "note": "use your brain", "s": ["Your {brain} needs sleep to remember new words.", "Chess is a good game for your {brain}."]}, {"w": "clever", "pos": "adj", "ipa": "/ˈklevə(r)/", "vi": "thông minh, lanh lợi", "em": "💡", "en": "quick at learning and understanding things", "note": "a clever idea / a clever student", "s": ["That's a {clever} idea! Why didn't I think of it?", "My little brother is very {clever} at puzzles."]}, {"w": "concentrate", "pos": "v", "ipa": "/ˈkɒnsntreɪt/", "vi": "tập trung", "em": "🎯", "en": "to give all your attention to one thing", "note": "concentrate ON something", "s": ["Please turn off the TV. I can't {concentrate} on my homework.", "You must {concentrate} on the teacher's questions."]}, {"w": "consider", "pos": "v", "ipa": "/kənˈsɪdə(r)/", "vi": "cân nhắc, xem xét", "em": "🤔", "en": "to think carefully about something before you decide", "note": "consider + V-ing", "s": ["I'm {considering} joining the school chess club.", "{Consider} all the answers before you choose one."]}, {"w": "course", "pos": "n", "ipa": "/kɔːs/", "vi": "khóa học", "em": "📚", "en": "a set of lessons about one subject", "note": "do / take a course", "s": ["My cousin is doing a cooking {course} this summer.", "The English {course} lasts for ten weeks."]}, {"w": "degree", "pos": "n", "ipa": "/dɪˈɡriː/", "vi": "bằng đại học", "em": "🎓", "en": "what you get when you finish studying at a university", "note": "a degree IN something", "s": ["My aunt has a {degree} in computer science.", "He wants to get a {degree} from a big university."]}, {"w": "experience", "pos": "v, n", "ipa": "/ɪkˈspɪəriəns/", "vi": "kinh nghiệm; trải qua", "em": "🧭", "en": "knowledge you get from doing things; to have something happen to you", "note": "have experience OF/IN", "s": ["The new coach has a lot of {experience} with young players.", "Travelling abroad was a great {experience} for me."]}, {"w": "expert", "pos": "n, adj", "ipa": "/ˈekspɜːt/", "vi": "chuyên gia; thành thạo", "em": "👩‍🔬", "en": "a person who knows a lot about one thing", "note": "an expert IN / AT / ON something", "s": ["My grandfather is an {expert} in old coins.", "Ask Lan about computers – she's an {expert}."]}, {"w": "fail", "pos": "v", "ipa": "/feɪl/", "vi": "trượt, thất bại", "em": "❌", "en": "to not pass a test or not succeed", "note": "fail a test ≠ pass a test", "s": ["Don't worry if you {fail} the first time – try again!", "He didn't study, so he {failed} the maths test."]}, {"w": "guess", "pos": "v, n", "ipa": "/ɡes/", "vi": "đoán; sự phỏng đoán", "em": "❓", "en": "to give an answer when you are not sure it is right", "note": "make a guess / guess the answer", "s": ["I didn't know the answer, so I had to {guess}.", "Can you {guess} what's in this box?"]}, {"w": "hesitate", "pos": "v", "ipa": "/ˈhezɪteɪt/", "vi": "do dự, ngập ngừng", "em": "😬", "en": "to stop for a moment because you are not sure", "note": "don't hesitate TO ask", "s": ["If you have a question, don't {hesitate} to ask me.", "She {hesitated} before she jumped into the pool."]}, {"w": "instruction", "pos": "n", "ipa": "/ɪnˈstrʌkʃn/", "vi": "lời hướng dẫn", "em": "📋", "en": "words that tell you how to do something", "note": "follow / read the instructions", "s": ["Read the {instructions} carefully before you start the test.", "Follow the {instructions} to build the robot."]}, {"w": "make progress", "pos": "v phr", "ipa": "/meɪk ˈprəʊɡres/", "vi": "tiến bộ", "em": "📈", "en": "to get better at something step by step", "note": "make progress IN something", "s": ["You're {making progress} in English – well done!", "Minh has {made progress} in swimming this year."]}, {"w": "make sure", "pos": "v phr", "ipa": "/meɪk ʃʊə(r)/", "vi": "đảm bảo, kiểm tra chắc chắn", "em": "✅", "en": "to check that something is true or will happen", "note": "make sure (that) …", "s": ["{Make sure} you write your name on the paper.", "Always {make sure} the door is locked."]}, {"w": "mark", "pos": "v, n", "ipa": "/mɑːk/", "vi": "chấm bài; điểm số", "em": "💯", "en": "to check and score work; a number that shows how good work is", "note": "get a good mark / mark the tests", "s": ["I got a high {mark} in my science test.", "The teacher will {mark} our essays this weekend."]}, {"w": "mental", "pos": "adj", "ipa": "/ˈmentl/", "vi": "thuộc về tinh thần, trí óc", "em": "🧩", "en": "about the mind", "note": "mental maths / mental health", "s": ["We do ten minutes of {mental} maths every morning.", "Sleep is good for your {mental} health."]}, {"w": "pass", "pos": "v", "ipa": "/pɑːs/", "vi": "thi đỗ, vượt qua", "em": "🎉", "en": "to be successful in a test", "note": "pass a test ≠ fail a test", "s": ["Great news – I {passed} my piano exam!", "You need 50 points to {pass} this test."]}, {"w": "qualification", "pos": "n", "ipa": "/ˌkwɒlɪfɪˈkeɪʃn/", "vi": "bằng cấp, chứng chỉ", "em": "📜", "en": "a certificate you get after a course or an exam", "note": "get a qualification", "s": ["You need a teaching {qualification} to work in that school.", "She has a {qualification} in first aid."]}, {"w": "remind", "pos": "v", "ipa": "/rɪˈmaɪnd/", "vi": "nhắc nhở; làm nhớ đến", "em": "⏰", "en": "to help someone remember something", "note": "remind sb TO do / remind sb OF sth", "s": ["Please {remind} me to bring my dictionary tomorrow.", "This song {reminds} me of our holiday."]}, {"w": "report", "pos": "n", "ipa": "/rɪˈpɔːt/", "vi": "bản báo cáo; phiếu nhận xét", "em": "📝", "en": "a piece of writing that tells about something; a school paper about how a student is doing", "note": "a school report", "s": ["My parents were happy with my school {report}.", "We wrote a {report} about plastic in the sea."]}, {"w": "revise", "pos": "v", "ipa": "/rɪˈvaɪz/", "vi": "ôn bài", "em": "📖", "en": "to study again before a test", "note": "revise FOR an exam", "s": ["I need to {revise} for my English test on Friday.", "Let's {revise} the new words together."]}, {"w": "search", "pos": "v, n", "ipa": "/sɜːtʃ/", "vi": "tìm kiếm", "em": "🔍", "en": "to look carefully for something", "note": "search FOR something", "s": ["I {searched} the whole room for my keys.", "{Search} the internet for photos of pandas."]}, {"w": "skill", "pos": "n", "ipa": "/skɪl/", "vi": "kỹ năng", "em": "🛠️", "en": "the ability to do something well", "note": "learn a new skill", "s": ["Swimming is an important {skill} for children.", "Reading is a {skill} that you get better at with practice."]}, {"w": "smart", "pos": "adj", "ipa": "/smɑːt/", "vi": "thông minh", "em": "🤓", "en": "clever, able to think quickly", "note": "smart = clever", "s": ["Dolphins are very {smart} animals.", "It was {smart} of you to bring an umbrella."]}, {"w": "subject", "pos": "n", "ipa": "/ˈsʌbdʒɪkt/", "vi": "môn học", "em": "🧪", "en": "something you study at school, like maths or history", "note": "my favourite subject", "s": ["My favourite {subject} at school is history.", "How many {subjects} do you study this year?"]}, {"w": "take an exam", "pos": "v phr", "ipa": "/teɪk ən ɪɡˈzæm/", "vi": "dự thi, làm bài thi", "em": "✍️", "en": "to do an exam", "note": "take an exam → then pass or fail it", "s": ["We will {take an exam} at the end of the term.", "She is nervous because she has to {take an exam} tomorrow."]}, {"w": "talented", "pos": "adj", "ipa": "/ˈtæləntɪd/", "vi": "có tài, có năng khiếu", "em": "🌟", "en": "very good at something, often without much practice", "note": "talented AT something", "s": ["My sister is a {talented} singer.", "Hoa is very {talented} at drawing."]}, {"w": "term", "pos": "n", "ipa": "/tɜːm/", "vi": "học kỳ", "em": "🗓️", "en": "one part of the school year", "note": "the first / second term", "s": ["The second {term} starts in January.", "We have a lot of tests at the end of the {term}."]}, {"w": "wonder", "pos": "v", "ipa": "/ˈwʌndə(r)/", "vi": "tự hỏi, thắc mắc", "em": "💭", "en": "to think about something and want to know more", "note": "wonder if / why / what …", "s": ["I {wonder} why the sky is blue.", "She {wondered} if her friend was angry."]}]};
+const W = DATA.words;
+const KEY = 'b1-unit-' + DATA.unit;
+let acc = 'en-GB', slow = false;
+
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{wrong:{},hist:[]}}catch(e){return{wrong:{},hist:[]}}}
+function save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+
+function pickVoice(){
+  const vs = speechSynthesis.getVoices();
+  return vs.find(v=>v.lang.replace('_','-')===acc && /Google|Natural|Online/.test(v.name)) || vs.find(v=>v.lang.replace('_','-')===acc) || vs.find(v=>v.lang.startsWith('en'));
+}
+function say(t){
+  if(!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(t);
+  u.lang = acc; const v = pickVoice(); if(v) u.voice = v;
+  u.rate = slow ? .65 : .9;
+  speechSynthesis.speak(u);
+}
+if('speechSynthesis' in window) speechSynthesis.onvoiceschanged = ()=>{};
+function setAcc(a){acc=a;vUK.classList.toggle('on',a==='en-GB');vUS.classList.toggle('on',a==='en-US')}
+function toggleSlow(){slow=!slow;slowBtn.classList.toggle('on',slow)}
+
+const esc = s => s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const plain = s => s.replace(/[{}]/g,'');
+const hl = s => esc(s).replace(/\{(.+?)\}/g,'<b>$1</b>');
+const blank = s => esc(s).replace(/\{(.+?)\}/g,'<span class="blank">&nbsp;</span>');
+const shuffle = a => {for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const sample = (a,n) => shuffle(a.slice()).slice(0,n);
+
+function tab(t){
+  ['cards','quiz'].forEach(x=>{document.getElementById(x).classList.toggle('hide',x!==t);document.getElementById('t-'+x).classList.toggle('on',x===t)});
+  if(t==='quiz' && qBox.classList.contains('hide')) showStart();
+}
+
+function drawCards(){
+  const f = q.value.trim().toLowerCase();
+  grid.innerHTML = W.filter(w=>!f || w.w.includes(f) || w.vi.toLowerCase().includes(f)).map(w=>{
+    const i = W.indexOf(w);
+    return `<div class="card wc"><div class="top"><span class="em">${w.em}</span><div><b>${esc(w.w)}</b> <span class="pos">(${w.pos})</span><div class="ipa">${w.ipa}</div></div><button class="spk" onclick="say(W[${i}].w)" title="Nghe">🔊</button></div>
+    <div class="vi">${esc(w.vi)}</div><div class="ex">${hl(w.s[0])} <button class="spk" style="width:30px;height:30px;font-size:.9rem;vertical-align:middle" onclick="say(plain(W[${i}].s[0]))">🔊</button></div>
+    <span class="note">${esc(w.note)}</span></div>`;
+  }).join('');
+}
+
+/* ---------- Luyện tập ---------- */
+const TYPES = ['fill','fill','listen','meaning','spell'];
+const TNAME = {fill:'Điền từ vào câu',listen:'Nghe và chọn từ',meaning:'Chọn từ đúng nghĩa',spell:'Nghe và viết từ'};
+const N = 20;
+let Q=[], qi=0, firstOk=0, done=new Set(), missed=[], answered=false, cur=null;
+
+function makeQ(wi, type, avoid){
+  const w = W[wi];
+  let t = type || TYPES[Math.random()*TYPES.length|0];
+  if(t===avoid) t = TYPES.find(x=>x!==avoid && x!=='fill') || 'meaning';
+  const others = sample(W.map((_,i)=>i).filter(i=>i!==wi), 3);
+  return {wi, t, si: Math.random()*2|0, opts: shuffle([wi,...others]), retry:false};
+}
+
+function showStart(){
+  const s = load();
+  const weak = Object.keys(s.wrong).filter(k=>s.wrong[k]>0);
+  btnWeak.disabled = weak.length===0;
+  btnWeak.textContent = 'Ôn từ hay sai' + (weak.length?` (${weak.length})`:'');
+  hist.textContent = s.hist.length ? 'Các lần trước: ' + s.hist.slice(-5).map(h=>`${h.d} – ${h.s}/${N}`).join(' · ') : '';
+  qStart.classList.remove('hide'); qBox.classList.add('hide'); qEnd.classList.add('hide');
+}
+
+function startQuiz(weakOnly){
+  const s = load();
+  let pool = W.map((_,i)=>i);
+  if(weakOnly){
+    const weak = pool.filter(i=>(s.wrong[W[i].w]||0)>0);
+    pool = weak.length ? weak : pool;
+  }
+  const order = [];
+  while(order.length<N) order.push(...shuffle(pool.slice()));
+  const types = shuffle([...Array(8).fill('fill'),...Array(4).fill('listen'),...Array(4).fill('meaning'),...Array(4).fill('spell')]);
+  Q = order.slice(0,N).map((wi,k)=>makeQ(wi,types[k]));
+  qi=0; firstOk=0; missed=[];
+  qStart.classList.add('hide'); qEnd.classList.add('hide'); qBox.classList.remove('hide');
+  showQ();
+}
+
+function showQ(){
+  cur = Q[qi]; answered=false;
+  const w = W[cur.wi];
+  const main = Q.filter(x=>!x.retry).length;
+  const doneMain = Q.slice(0,qi).filter(x=>!x.retry).length;
+  qCount.textContent = cur.retry ? '🔁 Làm lại với từ vừa sai' : `Câu ${doneMain+1}/${N}`;
+  qScore.textContent = `Đúng ngay: ${firstOk}`;
+  qBar.style.width = (doneMain/N*100)+'%';
+  qType.textContent = TNAME[cur.t];
+  fb.className='fb'; fb.innerHTML=''; nextWrap.classList.add('hide');
+  if(cur.t==='fill'){
+    qText.innerHTML = blank(w.s[cur.si]);
+  }else if(cur.t==='listen'){
+    qText.innerHTML = `<button class="big" onclick="say(W[${cur.wi}].w)">🔊 Nghe từ</button>`;
+    setTimeout(()=>say(w.w),300);
+  }else if(cur.t==='meaning'){
+    qText.innerHTML = `Từ nào có nghĩa là <b>“${esc(w.vi)}”</b>?`;
+  }else{
+    qText.innerHTML = `<button class="big" onclick="say(W[${cur.wi}].w)">🔊 Nghe từ</button> <span style="color:var(--muted)">Gợi ý: ${esc(w.vi)} (${w.pos})</span>`;
+    setTimeout(()=>say(w.w),300);
+  }
+  if(cur.t==='spell'){
+    qAns.innerHTML = `<div class="typein"><input id="typ" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gõ từ em nghe được…"><button class="big" onclick="checkType()">Kiểm tra</button></div>`;
+    typ.addEventListener('keydown',e=>{if(e.key==='Enter')checkType()});
+    setTimeout(()=>typ.focus(),50);
+  }else{
+    qAns.innerHTML = '<div class="choices">' + cur.opts.map(i=>`<button data-i="${i}" onclick="choose(${i},this)">${esc(W[i].w)}</button>`).join('') + '</div>';
+  }
+}
+
+function norm(s){return s.toLowerCase().replace(/[^a-z ]/g,'').replace(/\s+/g,' ').trim()}
+function checkType(){
+  if(answered) return;
+  const v = norm(typ.value); if(!v) return;
+  const w = W[cur.wi];
+  const ok = v===norm(w.w);
+  typ.style.borderColor = ok ? 'var(--green)' : 'var(--red)';
+  finish(ok, ok ? '' : `Em gõ: <s>${esc(typ.value)}</s>`);
+}
+function choose(i,btn){
+  if(answered) return;
+  const ok = i===cur.wi;
+  btn.classList.add(ok?'ok':'no');
+  if(!ok) qAns.querySelector(`[data-i="${cur.wi}"]`).classList.add('ok');
+  finish(ok,'');
+}
+
+function finish(ok, extra){
+  answered = true;
+  const w = W[cur.wi], s = load();
+  if(!cur.retry && ok) firstOk++;
+  if(ok){
+    if(cur.retry) s.wrong[w.w] = Math.max(0,(s.wrong[w.w]||0)-1);
+  }else{
+    s.wrong[w.w] = (s.wrong[w.w]||0)+1;
+    if(!cur.retry && !missed.includes(cur.wi)) missed.push(cur.wi);
+    const r = makeQ(cur.wi, null, cur.t); r.retry = true; r.si = 1-cur.si;
+    Q.splice(Math.min(qi+3,Q.length),0,r);
+  }
+  save(s);
+  const sent = w.s[cur.t==='fill'?cur.si:0];
+  fb.className = 'fb ' + (ok?'ok':'no');
+  fb.innerHTML = (ok ? '<b>✅ Đúng rồi!</b> ' : `<b>❌ Chưa đúng.</b> ${extra} Đáp án: <b>${esc(w.w)}</b> `) +
+    `<span class="ipa">${w.ipa}</span> <button class="spk" style="width:30px;height:30px;font-size:.9rem" onclick="say(W[${cur.wi}].w)">🔊</button>` +
+    `<div class="en">🇬🇧 ${esc(w.en)}</div><div class="viet">🇻🇳 ${esc(w.vi)}</div><div class="ex">${hl(sent)}</div><span class="note">${esc(w.note)}</span>` +
+    (ok?'':'<div style="margin-top:6px">Lát nữa em sẽ làm lại một câu khác với từ này nhé.</div>');
+  nextWrap.classList.remove('hide');
+  nextBtn.textContent = qi+1<Q.length ? 'Câu tiếp ▶' : 'Xem điểm ▶';
+  setTimeout(()=>nextBtn.focus(),50);
+  if(ok) say(w.w);
+}
+
+function nextQ(){
+  if(!answered) return;
+  qi++;
+  if(qi<Q.length) showQ(); else endQuiz();
+}
+document.addEventListener('keydown',e=>{if(e.key==='Enter' && answered && !qBox.classList.contains('hide') && document.activeElement!==nextBtn){nextQ()}});
+
+function endQuiz(){
+  qBox.classList.add('hide'); qEnd.classList.remove('hide');
+  const pct = Math.round(firstOk/N*100);
+  endScore.textContent = `${firstOk}/${N} · ${pct}%`;
+  endMsg.textContent = pct>=90 ? 'Xuất sắc! 🌟' : pct>=70 ? 'Tốt lắm! Ôn thêm vài từ là giỏi hơn nữa.' : 'Cố lên! Em xem lại thẻ từ rồi làm phiếu mới nhé.';
+  endList.innerHTML = missed.length ? '<b>Từ cần ôn:</b><br>' + missed.map(i=>`${W[i].em} ${esc(W[i].w)} – ${esc(W[i].vi)}`).join('<br>') : '';
+  const s = load();
+  const d = new Date(); s.hist.push({d:`${d.getDate()}/${d.getMonth()+1}`, s:firstOk}); s.hist = s.hist.slice(-30);
+  save(s);
+}
+
+drawCards();
+</script>
+</body>
+</html>
