@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Bài quiz – Rùa 3C</title>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* 3.22.0 – Quiz từ vựng (Rùa 3C). Một câu một thẻ; sai → đáp án + giải thích Anh/Việt + câu biến đổi tới khi đúng; điểm x/y và %.
+   3.27.0 – khuôn chung thêm câu Phonics (q.g = từ cho sẵn, [x] = phần gạch chân, 🔊 từng phương án, q.words = bảng âm sau khi chọn),
+   thẻ "Âm hôm nay" (T.lesson), hình (T.images), nút chậm/chuẩn, Anh–Anh/Anh–Mỹ, bật tắt IPA/nghĩa (nhớ trên máy). */
+:root{--bg:#1d3fbb;--card:#fff;--ink:#14183a;--mute:#5a6083;--sun:#ffc531;--ok:#0f9e8a;--bad:#ff5a5f;--line:#e3e7f7;--soft:#f2f5ff}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1233;--card:#151f4a;--ink:#eef1ff;--mute:#a9b1db;--line:#26325f;--soft:#1b2758}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;min-height:100vh}
+.wrap{max-width:640px;margin:0 auto;padding:16px 14px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;color:#fff;gap:12px;margin-bottom:12px}
+.top h1{font:800 clamp(22px,5vw,30px)/1.1 "Baloo 2",sans-serif;margin:0}.top small{opacity:.85;font-weight:700}
+.timer{font:800 18px "Baloo 2";background:rgba(255,255,255,.15);padding:4px 12px;border-radius:99px;white-space:nowrap}
+.timer.late{background:var(--bad)}
+.bar{height:10px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--sun);width:0;transition:width .4s}
+.card{background:var(--card);border-radius:22px;padding:clamp(16px,4vw,28px);box-shadow:0 18px 40px rgba(0,0,30,.25)}
+.pic{width:110px;height:110px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font-size:58px;margin:0 auto 10px}
+.tag{display:inline-block;font-size:13px;font-weight:800;padding:3px 10px;border-radius:99px;background:var(--soft);color:var(--mute)}
+.tag.fix{background:var(--sun);color:#3a2a00}
+.q{font:700 clamp(19px,3.6vw,22px)/1.4 Nunito;margin:12px 0 16px;text-align:center}
+.q b{display:inline-block;min-width:70px;border-bottom:3px solid var(--sun)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+button{font:800 17px Nunito;min-height:52px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;padding:8px 12px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.opts button.right{background:var(--ok);border-color:var(--ok);color:#fff}.opts button.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+.go{background:var(--sun);border-color:var(--sun);color:#2b2000;width:100%;margin-top:14px;font-size:18px}
+.ghost{background:transparent;color:var(--mute)}
+.typ{display:flex;gap:10px}.typ input{flex:1;font:700 18px Nunito;min-height:52px;border-radius:16px;border:2px solid var(--line);padding:0 14px;background:var(--soft);color:var(--ink)}
+.fb{margin-top:14px;border-radius:18px;padding:14px 16px;background:var(--soft);display:none}.fb.show{display:block}
+.fb h3{margin:0 0 6px;font:800 20px "Baloo 2"}.fb.ok h3{color:var(--ok)}.fb.no h3{color:var(--bad)}
+.fb p{margin:6px 0}.lab{font-size:13px;font-weight:800;color:var(--mute);display:block}
+.word{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.word strong{font:800 22px "Baloo 2"}.say{min-height:40px;font-size:14px;padding:4px 12px}
+.score{text-align:center}.big{font:800 clamp(56px,14vw,84px)/1 "Baloo 2";margin:6px 0}.pct{font:800 28px "Baloo 2";color:var(--ok)}
+.rows{margin:16px 0 0;padding:0;list-style:none;text-align:left}
+.rows li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.rows .s{white-space:nowrap;font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}.chips span{background:var(--soft);padding:6px 12px;border-radius:99px;font-weight:700;font-size:14px}
+.note{color:var(--mute);font-size:14px;text-align:center}
+.tools{display:flex;gap:8px;align-items:center}
+.mus{min-height:36px;font-size:14px;padding:4px 12px;border-radius:99px;border:0;background:rgba(255,255,255,.15);color:#fff}
+.mus.on{background:var(--sun);color:#2b2000}
+.gw,.opt,.wl,.ex{font-variant-ligatures:none}          /* "f[i]sh": chữ fi dính nhau sẽ mất gạch chân */
+u{text-decoration:underline;text-decoration-skip-ink:none;text-decoration-thickness:3px;text-underline-offset:4px;text-decoration-color:var(--bad);font-weight:800}
+.pic img{width:100%;height:100%;object-fit:contain;border-radius:50%;background:#fff}
+.gw{display:flex;justify-content:center;align-items:center;gap:10px;font:800 clamp(30px,8vw,40px)/1.2 "Baloo 2";margin:4px 0 12px}
+.opt{display:flex;gap:6px}.opt button[data-o]{flex:1;font-size:20px}.opt .say{min-width:46px;padding:4px}
+.say{min-height:40px;font-size:14px;padding:4px 12px;border-radius:12px}
+.set{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:-4px 0 12px}
+.set button{min-height:32px;font-size:13px;padding:2px 10px;border-radius:99px;border:0;background:rgba(255,255,255,.15);color:#fff}
+.set button.on{background:var(--sun);color:#2b2000}
+.les{border:2px solid var(--line);border-radius:16px;padding:10px 12px;margin:10px 0;text-align:left}
+.les h3{margin:0 0 4px;font:800 18px "Baloo 2"}.les .tipl{font-size:14px;color:var(--mute);margin:0 0 8px}
+.exs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ex{display:flex;align-items:center;gap:8px;background:var(--soft);border-radius:12px;padding:6px 8px;cursor:pointer;border:0;min-height:0;font:inherit;text-align:left;color:var(--ink)}
+.ex .im{width:42px;height:42px;flex:none;border-radius:10px;background:#fff;display:grid;place-items:center;font-size:24px;overflow:hidden}.ex .im img{width:100%;height:100%;object-fit:contain}
+.ex b{display:block;font-size:16px}.ex small{display:block;color:var(--mute);font-size:12px;line-height:1.3}
+.wl{list-style:none;margin:8px 0 0;padding:0}.wl li{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}.wl .inf{flex:1;display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}
+.wl .ww{font:800 19px "Baloo 2";min-width:84px}.wl .sn{font-weight:800}.wl .sn.same{color:var(--ok)}.wl .sn.diff{color:var(--bad)}
+.opts button.right u,.opts button.wrong u{text-decoration-color:#fff}
+.wl .say{min-height:32px;margin-left:auto}.wl li.gv{background:#fff6d6;border-radius:10px;padding:7px 6px;color:#14183a}
+body.noipa .ipa,body.novi .vi{display:none}
+.q.en{font-size:clamp(16px,3.4vw,19px);margin:10px 0 12px}
+.pg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,4fr);gap:10px;align-items:stretch}
+.po{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.pc{position:relative;border:2px solid var(--line);border-radius:16px;background:var(--card);padding:10px 6px 8px;text-align:center;
+  display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;font-variant-ligatures:none}
+.pc.given{background:#eaf6ff;border-color:#9fd3f5;cursor:default;color:#14183a}
+.pc .L{position:absolute;top:6px;left:6px;font:800 13px Nunito;background:var(--soft);color:var(--mute);border-radius:8px;padding:1px 7px}
+.pc .im{width:72px;height:72px;border-radius:14px;background:#fff;display:grid;place-items:center;font-size:40px;overflow:hidden}
+.pc .im img{width:100%;height:100%;object-fit:contain}
+.pc .spk{position:absolute;top:58px;left:calc(50% + 22px);min-height:0;width:30px;height:30px;padding:0;border-radius:50%;font-size:14px;background:#0f5f73;border:0;color:#fff}
+.pc b{font:800 20px "Baloo 2";margin-top:4px}.pc small{color:var(--mute);font-size:13px}
+.pc.right{background:var(--ok);border-color:var(--ok);color:#fff}.pc.right small{color:#fff}.pc.wrong{background:var(--bad);border-color:var(--bad);color:#fff}.pc.wrong small{color:#fff}
+.pc.right u,.pc.wrong u{text-decoration-color:#fff}.pc.off{cursor:default}
+@media(max-width:560px){.pg{grid-template-columns:minmax(0,1fr)}.pc.given{flex-direction:row;justify-content:center;gap:12px}.pc.given .spk{position:static}.po{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.opts{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div><h1 id="ttl"></h1><small id="sub"></small></div><div class="tools"><button class="mus" id="mus" title="Nhạc nền nhẹ (máy tự tạo, không lời)">🎵 Nhạc</button><span class="timer" id="timer"></span></div></div>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="set" id="set"></div>
+  <div class="card" id="card"></div>
+</div>
+<script>
+(async () => {
+// 3.33.0 – trang chạy được ở 2 nơi: (1) do Apps Script dựng (dữ liệu có sẵn), (2) trang ngoài Google (GitHub Pages, trang-ngoai/)
+// – dữ liệu null → lấy đề từ Apps Script qua ?api=1 KHÔNG kèm tài khoản Google (credentials: 'omit'), nên bé đang đăng nhập
+// tài khoản trường / nhiều tài khoản vẫn mở được. Link: <trang ngoài>?s=<mã triển khai Apps Script>&t=<mã file bài>.
+const QS = new URLSearchParams(location.search);
+const API = /^[\w-]{20,120}$/.test(QS.get('s') || '') ? 'https://script.google.com/macros/s/' + QS.get('s') + '/exec' : '';
+let T = null;
+if (!T) {
+  const box = document.getElementById('card'), say0 = m => { box.innerHTML = '<p style="font-size:18px"></p>'; box.firstChild.textContent = m; };
+  const tid = QS.get('t') || '';
+  if (!API || !/^[\w-]{10,}$/.test(tid)) return say0('Đường link chưa đúng – em kiểm tra lại link trong thư nhé.');
+  say0('⏳ Đang mở bài…');
+  try { T = await (await fetch(API + '?api=1&t=' + encodeURIComponent(tid), {credentials: 'omit'})).json(); }
+  catch (e) { T = {error: 'chưa kết nối được – em kiểm tra mạng rồi tải lại trang nhé'}; }
+  if (!T || T.error) return say0('Không mở được bài: ' + ((T && T.error) || 'lỗi lạ'));
+  document.title = T.title || 'Bài quiz';
+}
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s == null ? '' : s).replace(/’/g, "'").trim().toLowerCase().replace(/\s+/g, ' ');
+const okList = q => (q.t != null ? [].concat(q.t) : [q.o[0]]).map(norm);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const KEY = 'rua3c-quiz-' + T.id;
+const PH = T.kind === 'phonics', IMG = T.images || {};
+const fmt = m => esc(m).replace(/\[([^\]]*)\]/g, '<u>$1</u>');          // "c[a]t" → c<u>a</u>t
+const plain = m => String(m == null ? '' : m).replace(/[\[\]]/g, '');
+const pic = (w, emo) => IMG[w] ? `<img src="${IMG[w]}" alt="">` : esc(emo || '🔤');
+// Cài đặt nghe/đọc (nhớ trên máy em): tốc độ, giọng, hiện IPA, hiện nghĩa
+const PREF_KEY = 'rua3c-quiz-pref';
+let pref = Object.assign({rate: 0.9, accent: T.accent || 'en-GB', ipa: true, vi: true}, (() => { try { return JSON.parse(localStorage.getItem(PREF_KEY) || '{}'); } catch (e) { return {}; } })());
+function setBar() {
+  const b = (k, v, t) => `<button data-k="${k}" data-v="${v}" class="${String(pref[k]) === String(v) ? 'on' : ''}">${t}</button>`;
+  $('set').innerHTML = b('rate', 0.72, '🐢 Chậm') + b('rate', 0.9, '🐇 Chuẩn') + b('accent', 'en-GB', '🇬🇧 Anh–Anh') + b('accent', 'en-US', '🇺🇸 Anh–Mỹ')
+    + (PH ? `<button data-k="ipa" data-v="t" class="${pref.ipa ? 'on' : ''}">IPA</button><button data-k="vi" data-v="t" class="${pref.vi ? 'on' : ''}">🇻🇳 Nghĩa</button>` : '');
+  document.body.classList.toggle('noipa', !pref.ipa); document.body.classList.toggle('novi', !pref.vi);
+}
+$('set').onclick = e => { const x = e.target.closest('button'); if (!x) return; const k = x.dataset.k;
+  pref[k] = k === 'rate' ? +x.dataset.v : (k === 'ipa' || k === 'vi') ? !pref[k] : x.dataset.v;
+  try { localStorage.setItem(PREF_KEY, JSON.stringify(pref)); } catch (e2) {} setBar(); if (k === 'rate' || k === 'accent') say('hello'); };
+setBar();
+document.addEventListener('click', e => { const x = e.target.closest('[data-s]'); if (x) { e.preventDefault(); say(x.dataset.s); } });
+let order = [], pos = 0, mode = 'main', ans = {}, fixes = {}, sec = (T.minutes || 15) * 60, tick = null, cur = null, sent = null;
+$('ttl').textContent = T.title; $('sub').textContent = (T.book ? T.book + ' · ' : '') + T.intro;
+const items = T.items, byN = {}; items.forEach(it => byN[it.n] = it);
+function store() { try { localStorage.setItem(KEY, JSON.stringify({order, pos, ans, fixes, sec})); } catch (e) {} }
+function restore() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
+let voices = [];
+function loadVoices() { if ('speechSynthesis' in window) voices = speechSynthesis.getVoices().filter(v => /^en[-_]/i.test(v.lang)); }
+if ('speechSynthesis' in window) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+function say(t) {
+  try { const u = new SpeechSynthesisUtterance(t); u.lang = pref.accent || 'en-GB'; u.rate = pref.rate || 0.9;
+        const v = voices.find(x => x.lang.replace('_', '-') === u.lang) || voices[0]; if (v) u.voice = v;
+        speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
+}
+// Nhạc nền nhẹ: máy tự tạo bằng Web Audio (hợp âm êm + vài nốt rải), không dùng file nhạc → không vướng bản quyền. Mặc định tắt.
+const Music = (() => {
+  const PREF = 'rua3c-music', CH = [[261.63, 329.63, 392, 493.88], [220, 261.63, 329.63, 392], [174.61, 220, 261.63, 329.63], [196, 246.94, 293.66, 392]];
+  let ctx = null, master = null, timer = null, on = false, step = 0;
+  function note(f, t, d, type, vol) {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type; o.frequency.value = f;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + d * 0.3); g.gain.linearRampToValueAtTime(0, t + d);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t + d + 0.05);
+  }
+  function bar() {
+    const t = ctx.currentTime + 0.05, c = CH[step++ % CH.length];
+    c.forEach(f => note(f / 2, t, 4.3, 'sine', 0.1));
+    [0, 1, 2, 3, 2, 1].forEach((i, k) => note(c[i] * 2, t + k * 0.66, 1.3, 'triangle', 0.035));
+  }
+  function paint() { const b = $('mus'); b.classList.toggle('on', on); b.textContent = on ? '🎵 Nhạc: bật' : '🎵 Nhạc'; }
+  function start() {
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (!master) { master = ctx.createGain(); master.gain.value = 0.3; master.connect(ctx.destination); }
+      ctx.resume(); clearInterval(timer); bar(); timer = setInterval(bar, 4000); on = true;
+    } catch (e) { on = false; }
+    paint();
+  }
+  function stop() { clearInterval(timer); timer = null; on = false; try { if (ctx) ctx.suspend(); } catch (e) {} paint(); }
+  function want() { try { return localStorage.getItem(PREF) === '1'; } catch (e) { return false; } }
+  return {
+    toggle() { on ? stop() : start(); try { localStorage.setItem(PREF, on ? '1' : '0'); } catch (e) {} },
+    resume() { if (want() && !on) start(); }, paint,
+  };
+})();
+$('mus').onclick = () => Music.toggle();
+Music.paint();
+function clock() { const m = Math.floor(Math.abs(sec) / 60), s = Math.abs(sec) % 60;
+  $('timer').textContent = (sec < 0 ? '+' : '') + m + ':' + String(s).padStart(2, '0'); $('timer').classList.toggle('late', sec < 0); }
+function runClock() { Music.resume(); clearInterval(tick); tick = setInterval(() => { sec--; clock(); if (sec % 15 === 0) store(); }, 1000); clock(); }
+function home() {
+  const r = restore();
+  $('bar').style.width = '0';
+  const les = (T.lesson || []).map(g => `<div class="les"><h3>🔤 Chữ "${esc(g.sp)}"</h3><p class="tipl">${esc(g.tip)}</p>
+    <div class="exs">${(g.ex || []).map(x => `<button class="ex" data-s="${esc(x.w)}"><span class="im">${pic(x.w, x.p)}</span><span><b>${esc(x.w)} 🔊</b><small class="ipa">${esc(x.ipa)}</small><small class="vi">${esc(x.vi)}</small></span></button>`).join('')}</div></div>`).join('');
+  $('card').innerHTML = `${les ? `<h2 style="font:800 24px 'Baloo 2';margin:0">Âm hôm nay</h2><p class="note" style="text-align:left;margin:2px 0">Bấm vào từng từ để nghe, đọc to theo rồi mới bắt đầu nhé.</p>${les}<p class="note" id="nov"></p>` : '<div class="pic">🎯</div>'}<div class="score"><h2 style="font:800 26px 'Baloo 2';margin:0">Sẵn sàng chưa nào?</h2>
+    <div class="chips"><span>${items.length} câu</span><span>khoảng ${T.minutes} phút</span><span>sai là sửa ngay</span></div>
+    <p class="note">Chọn đáp án đúng. Sai thì đọc giải thích, rồi làm câu tương tự tới khi đúng nhé. Điểm tính theo lần chọn đầu tiên.</p>
+    ${T.done ? `<p class="note"><b>Bài này em đã nộp rồi</b> – làm lại để luyện thêm, điểm cũ được giữ.</p>` : ''}
+    ${r && r.pos > 0 && r.pos < r.order.length ? `<button class="go" id="b1">Làm tiếp từ câu ${r.pos + 1}</button>` : ''}
+    <button class="go${r && r.pos > 0 && r.pos < r.order.length ? ' ghost' : ''}" id="b0">Bắt đầu</button></div>`;
+  $('b0').onclick = () => { order = shuffle(items.map(i => i.n)); pos = 0; ans = {}; fixes = {}; sec = (T.minutes || 15) * 60; mode = 'main'; runClock(); show(); };
+  if ($('b1')) $('b1').onclick = () => { ({order, pos, ans, fixes, sec} = r); mode = 'main'; runClock(); show(); };
+  if (PH) setTimeout(() => { if ($('nov') && !voices.length) $('nov').textContent = 'Máy này chưa có giọng đọc tiếng Anh nên nút 🔊 có thể không kêu – vẫn làm bài được. Thử mở bằng Chrome hoặc Safari.'; }, 1500);
+}
+function show() { const it = byN[order[pos]]; ask(it, mode === 'main' ? it.q : it.alt[(fixes[it.n] || 0) % Math.max(1, it.alt.length)] || it.q, false); }
+function ask(it, q, fix) {
+  cur = {it, q, fix};
+  $('bar').style.width = (pos / order.length * 100) + '%';
+  const label = mode === 'review' ? 'Ôn câu sai' : fix ? 'Câu sửa lỗi' : it.k;
+  const head = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="tag ${fix || mode === 'review' ? 'fix' : ''}">${esc(label)}</span><span class="tag">Câu ${pos + 1}/${order.length}</span></div>`;
+  if (q.g) return askPh(it, q, head);
+  $('card').innerHTML = `<div class="pic">${esc(it.p || '📘')}</div>${head}
+    <p class="q">${esc(q.q).replace('___', '<b>&nbsp;</b>')}</p>
+    ${q.t != null ? `<form class="typ" id="tf"><input id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gõ từ đúng…"><button class="go" style="width:auto;margin:0" type="submit">Kiểm tra</button></form>`
+      : `<div class="opts">${shuffle(q.o).map(o => `<button data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`}
+    <div class="fb" id="fb"></div>`;
+  if (q.t != null) { $('ti').focus(); $('tf').onsubmit = e => { e.preventDefault(); const v = $('ti').value.trim(); if (v) { $('ti').disabled = true; check(okList(q).includes(norm(v)), [].concat(q.t)[0], v); } }; }
+  else document.querySelectorAll('.opts button[data-o]').forEach(b => b.onclick = () => {
+    const ok = norm(b.dataset.o) === norm(q.o[0]);
+    document.querySelectorAll('.opts button[data-o]').forEach(x => { x.disabled = true; if (norm(x.dataset.o) === norm(q.o[0])) x.classList.add('right'); });
+    if (!ok) b.classList.add('wrong');
+    check(ok, q.o[0], b.dataset.o);
+  });
+}
+// 3.27.1 – câu Phonics bày giống file Phonics HTML gốc: ô từ mẫu (hình, 🔊, IPA) + 4 ô A–D (hình, 🔊, gạch chân đỏ, IPA).
+// Bấm ô = chọn; bấm 🔊 trong ô = chỉ nghe.
+function askPh(it, q, head) {
+  const info = {}; (q.words || []).forEach(x => { info[x.m] = x; });
+  const box = (m, L) => { const w = plain(m), x = info[m] || {};
+    return `<div class="pc${L ? '' : ' given'}" ${L ? `data-o="${esc(m)}" role="button" tabindex="0"` : ''}>${L ? `<span class="L">${L}</span>` : ''}
+      <span class="im">${pic(w, L ? '🔤' : (q.p || it.p))}</span><button class="spk" data-s="${esc(w)}" title="Nghe">🔊</button>
+      <b>${fmt(m)}</b><small class="ipa">${esc(x.ipa || '')}</small></div>`; };
+  $('card').innerHTML = `${head}<p class="q en">${esc(q.q)}</p>
+    <div class="pg">${box(q.g)}<div class="po">${shuffle(q.o).map((o, i) => box(o, 'ABCD'[i])).join('')}</div></div>
+    <div class="fb" id="fb"></div>`;
+  let done = false;
+  const pick = b => {
+    if (done) return; done = true;
+    const ok = norm(b.dataset.o) === norm(q.o[0]);
+    document.querySelectorAll('.pc[data-o]').forEach(x => { x.classList.add('off'); if (norm(x.dataset.o) === norm(q.o[0])) x.classList.add('right'); });
+    if (!ok) b.classList.add('wrong');
+    check(ok, q.o[0], b.dataset.o);
+  };
+  document.querySelectorAll('.pc[data-o]').forEach(b => {
+    b.onclick = e => { if (!e.target.closest('[data-s]')) pick(b); };
+    b.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(b); } };
+  });
+  say(plain(q.g));
+}
+// Phonics: sau khi chọn – âm của từ cho sẵn và cả 4 phương án (IPA, nghĩa, mẹo đọc), 🔊 từng từ
+function pcard(q) {
+  const w0 = q.words[0].snd;
+  return `<p><b>${esc(q.why)}</b></p>${q.tip ? `<p class="note" style="text-align:left">${esc(q.tip)}</p>` : ''}
+    <ul class="wl">${q.words.map((x, i) => `<li class="${i === 0 ? 'gv' : ''}"><span class="ww">${i === 0 ? '⭐ ' : ''}${fmt(x.m)}</span><span class="inf"><span class="sn ${i === 0 ? '' : x.snd === w0 ? 'same' : 'diff'}">${esc(x.snd)}${x.ok ? ' ✓' : ''}</span>
+      <small class="ipa">${esc(x.ipa)}</small><small class="vi">${esc(x.vi)}</small></span><button class="say ghost" data-s="${esc(x.w)}">🔊</button></li>`).join('')}</ul>`;
+}
+function explain(it, q) { return q && q.words ? pcard(q) : card(it); }
+function card(it) {
+  return `<div class="word"><strong>${esc(it.w)}</strong><button class="say ghost" id="sp">🔊 Nghe</button></div>
+    <p><span class="lab">English</span>${esc(it.en)}</p><p><span class="lab">Tiếng Việt</span>${esc(it.vi)}</p>
+    <p><span class="lab">Mẹo nhớ</span>${esc(it.tip)}</p><p><span class="lab">Ví dụ</span><i>${esc(it.ex)}</i><br>${esc(it.exvi)}</p>`;
+}
+function check(ok, right, got) {
+  const it = cur.it, n = it.n;
+  if (mode === 'main' && !cur.fix && !(n in ans)) ans[n] = {a: got, t: 0};
+  if (!ok) { fixes[n] = (fixes[n] || 0) + 1; if (mode === 'main') ans[n].t = (ans[n].t || 0) + 1; }
+  store();
+  const fb = $('fb'), last = pos === order.length - 1;
+  fb.className = 'fb show ' + (ok ? 'ok' : 'no');
+  if (ok) {
+    fb.innerHTML = `<h3>${cur.fix ? 'Sửa được rồi, giỏi quá!' : 'Chính xác!'}</h3>${cur.fix ? '' : explain(it, cur.q)}<button class="go" id="nx">${last ? (mode === 'main' ? 'Nộp bài, xem điểm' : 'Xem kết quả') : 'Câu tiếp theo'}</button>`;
+    $('nx').onclick = () => { if (last) end(); else { pos++; store(); show(); } };
+  } else {
+    fb.innerHTML = `<h3>Chưa đúng rồi</h3><p>Đáp án đúng: <strong>${cur.q.g ? fmt(right) : esc(right)}</strong>${cur.q.t != null ? ` (em gõ: ${esc(got)})` : ''}</p>${explain(it, cur.q)}<button class="go" id="nx">Thử câu tương tự</button>`;
+    $('nx').onclick = () => ask(it, it.alt.length ? it.alt[(fixes[n] - 1) % it.alt.length] : it.q, true);
+  }
+  const sp = $('sp'); if (sp) sp.onclick = () => say(it.ex);
+  if (cur.q.g) say(plain(cur.q.g) + '. ' + plain(right)); else if (!ok || !cur.fix) say(it.w.split(/[\/→(]/)[0]);
+  $('nx').focus({preventScroll: true}); fb.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+}
+function score() { const c = items.filter(it => ans[it.n] && okList(it.q).includes(norm(ans[it.n].a))).length; return {c, n: items.length}; }
+function end() {
+  $('bar').style.width = '100%';
+  clearInterval(tick);
+  if (mode === 'review') return result();
+  try { localStorage.removeItem(KEY); } catch (e) {}
+  $('card').innerHTML = `<div class="score"><div class="pic">⏳</div><p><b>Đang nộp bài…</b></p></div>`;
+  if (API) {                                   // trang ngoài Google: nộp qua Apps Script, không kèm tài khoản
+    fetch(API, {method: 'POST', credentials: 'omit', headers: {'Content-Type': 'text/plain;charset=utf-8'},
+                body: JSON.stringify({act: 'nopQuiz', t: T.id, answers: ans})})
+      .then(r => r.json()).then(r => { sent = r && !r.error ? r : {error: (r && r.error) || 'lỗi lạ'}; result(); })
+      .catch(e => { sent = {error: 'chưa gửi được – kiểm tra mạng'}; result(); });
+    return;
+  }
+  if (!(window.google && google.script && google.script.run)) { sent = {offline: true}; return result(); }
+  google.script.run.withSuccessHandler(r => { sent = r; result(); })
+    .withFailureHandler(e => { sent = {error: e && e.message || String(e)}; result(); }).nopQuiz(T.id, ans);
+}
+function result() {
+  const {c, n} = score(), p = Math.round(c * 100 / n);
+  const wrong = items.filter(it => !(ans[it.n] && okList(it.q).includes(norm(ans[it.n].a))));
+  const msg = p === 100 ? 'Tuyệt đối! Không sai câu nào.' : p >= 80 ? 'Rất tốt! Ôn thêm vài câu là chắc.' : p >= 60 ? 'Khá rồi, ôn lại câu sai nhé.' : 'Không sao, làm lại vài lần là nhớ thôi!';
+  const save = !sent ? '' : sent.error ? `<p class="note" style="color:var(--bad)">Chưa lưu được điểm (${esc(sent.error)}). Em bấm "Nộp lại" nhé.</p><button class="go" id="again">Nộp lại</button>`
+    : sent.already ? `<p class="note">Bài này đã nộp trước đó – điểm lần đầu được giữ.</p>` : sent.offline ? '' : `<p class="note">✓ Đã lưu điểm – ${esc(T.title)}.</p>`;
+  $('card').innerHTML = `<div class="score"><div class="pic">${p >= 80 ? '🏆' : '💪'}</div>
+    <div class="big">${c}/${n}</div><div class="pct">${p}%</div><p style="font-weight:800">${mode === 'review' ? 'Đã ôn xong các câu sai. ' : ''}${msg}</p>${save}
+    <ul class="rows">${items.map(it => { const a = ans[it.n], ok = a && okList(it.q).includes(norm(a.a));
+      return `<li><span>${esc(it.w)}</span><span class="s" style="color:${ok ? 'var(--ok)' : 'var(--bad)'}">${ok ? 'Đúng ngay' : 'Sai, đã sửa sau ' + ((a && a.t) || 1) + ' lần'}</span></li>`; }).join('')}</ul>
+    ${wrong.length ? `<button class="go" id="rv">Ôn lại ${wrong.length} câu sai (câu mới)</button>` : ''}
+    <button class="go ghost" id="rs" style="border:2px solid var(--line)">Làm lại từ đầu (luyện thêm)</button></div>`;
+  if ($('again')) $('again').onclick = () => { mode = 'main'; end(); };
+  if (wrong.length) $('rv').onclick = () => { order = shuffle(wrong.map(it => it.n)); pos = 0; mode = 'review'; runClock(); show(); };
+  $('rs').onclick = home;
+}
+home();
+})();
+</script>
+</body>
+</html>
