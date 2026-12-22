@@ -1,4 +1,4 @@
-// Đếm lượt mở trang luyện: chỉ gửi tên trang (vd "phonics/lop-2") về Google Sheet của chủ trang.
+// Đếm lượt mở trang luyện: chỉ gửi tên trang về Google Sheet của chủ trang.
 // Không cookie, không gửi thông tin người xem. DIA_CHI trống = tắt đếm.
 (function () {
   var DIA_CHI = "";
