@@ -1,7 +1,7 @@
 // Đếm lượt mở trang luyện: chỉ gửi tên trang về Google Sheet của chủ trang.
 // Không cookie, không gửi thông tin người xem. DIA_CHI trống = tắt đếm.
 (function () {
-  var DIA_CHI = "";
+  var DIA_CHI = "https://script.google.com/macros/s/AKfycbxWU7bv7tjqR7JiGYqajwjgcPSf_mT3vSCBVIDV5yyFt2vGFY8fMWrK94GhO1hwDnvH/exec";
   try {
     // Máy của chủ trang: mở một trang bất kỳ kèm ?khongdem=1 để máy đó không bị tính (?khongdem=0 để tính lại).
     var k = /[?&]khongdem=([01])/.exec(location.search);
