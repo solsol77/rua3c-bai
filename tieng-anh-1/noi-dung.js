@@ -1,5 +1,5 @@
 /* Nội dung 16 unit Tiếng Anh 1 (cách ghi ở ../starters/bai.js). Tên unit và từ theo sách, câu do Rùa 3C tự viết.
-   Mỗi trang unit-N.html gọi baiUnit(N), mỗi trang on-tap-N.html gọi baiOn(N). */
+   Mỗi trang unit-N.html gọi baiUnit(N), mỗi trang on-tap-N.html gọi baiOn(N) – hai hàm này do boUnit trong bai.js tạo. */
 (function () {
   var them = {};
   /* câu Đúng/Sai riêng */
@@ -204,8 +204,5 @@ How many windows {can} you see? | Em nhìn thấy bao nhiêu cái cửa sổ? | 
 I can {see} six. | Tớ nhìn thấy sáu cái. | red, is
 How many pens can you see? – {Seven}. | Em nhìn thấy bao nhiêu cái bút? – Bảy. | Six, Ten`);
 
-  var gop = function (a, k) { return [].concat.apply([], a.map(function (b) { return b[k]; })); };
-  function dat(b, kho) { b.so = 10; b.xepMax = 6; b.be = true; b.kho = kho; window.BAI = b; }
-  window.baiUnit = function (n) { dat(CAC_BAI[n - 1], gop(CAC_BAI.slice(0, Math.max(n, 4)), "tu")); };
-  window.baiOn = function (n) { var a = CAC_BAI.slice(n * 4 - 4, n * 4), tu = gop(a, "tu"); dat({ ma: "on-tap-" + n, bo: "tieng-anh-1", chiLuyen: true, nhom: [], tu: tu, np: gop(a, "np") }, tu); };
+  boUnit("tieng-anh-1", { so: 10, xepMax: 6, be: true });
 })();

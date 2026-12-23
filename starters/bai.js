@@ -28,3 +28,11 @@ window.taoBai = function (ma, bang, them, np, bo) {
   (window.CAC_BAI = window.CAC_BAI || []).push(bai);
   window.BAI = bai;
 };
+/* Bộ theo sách giáo khoa (tieng-anh-1, tieng-anh-2…): 16 unit + 4 bài ôn, mỗi bài ôn 4 unit.
+   Gọi sau khi đã taoBai đủ 16 unit; chung = {so, xepMax, be} (xem app.js). Trang gọi baiUnit(n) hoặc baiOn(n). */
+window.boUnit = function (bo, chung) {
+  var gop = function (a, k) { return [].concat.apply([], a.map(function (b) { return b[k]; })); };
+  var dat = function (b, kho) { Object.keys(chung).forEach(function (k) { b[k] = chung[k]; }); b.kho = kho; window.BAI = b; };
+  window.baiUnit = function (n) { dat(CAC_BAI[n - 1], gop(CAC_BAI.slice(0, Math.max(n, 4)), "tu")); };
+  window.baiOn = function (n) { var a = CAC_BAI.slice(n * 4 - 4, n * 4), tu = gop(a, "tu"); dat({ ma: "on-tap-" + n, bo: bo, chiLuyen: true, nhom: [], tu: tu, np: gop(a, "np") }, tu); };
+};
