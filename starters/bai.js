@@ -2,6 +2,7 @@
    từ | phiên âm | nghĩa | kiểu | hình | câu có {từ} | nghĩa câu | 2 từ gây nhiễu
    kiểu: a = This is a/an…, s = These are…, 0 = This is…, - = câu riêng ghi ở phần thêm
          ~I can~Tớ biết = câu "I can <từ>." / "Tớ biết <nghĩa>."
+   hình ghi "clock*3" = vẽ 3 cái.
    dấu * trước câu = hiện hình kèm câu điền từ. Dòng "# mã | tên nhóm" mở nhóm mới.
    thêm[từ] = {dung, dungvi, sai: câu Đúng/Sai riêng; tranh: từ không đưa ra cùng; doi: chỉ dùng các từ này làm phương án sai; loai: dạng bài được dùng} 
    np (Movers) = bảng ngữ pháp. "# tên | giải thích ngắn" mở mục, rồi mỗi dòng: câu có {đáp án} | nghĩa | 2 đáp án sai | lời giải thích riêng (tùy chọn). Mục tên "Từ hay dùng" là từ vựng không có hình. Hai câu đầu của mục làm ví dụ ở thẻ. */
@@ -13,7 +14,7 @@ window.taoBai = function (ma, bang, them, np, bo) {
     if (d[0] === "#") { var n = d.slice(1).split("|"); g = ma + "-" + n[0].trim(); nhom.push([g, n[1].trim()]); return; }
     var c = d.split("|").map(function (x) { return x.trim(); }), t = them[c[0]] || {}, k = c[3], w = c[0], vi = c[2], n = k[0] === "~" && k.slice(1).split("~");
     var dung = t.dung || (n ? n[0] + " " : k[0] === "a" ? "This is " + (/^[aeiou]/i.test(w) ? "an " : "a ") : k === "s" ? "These are " : "This is ") + w + ".";
-    tu.push({ w: w, ipa: c[1], vi: vi, g: g, pic: { h: c[4] }, cohinh: c[5][0] === "*", cau: c[5].replace(/^\*/, ""), cauvi: c[6], nhieu: c[7].split(",").map(function (x) { return x.trim(); }),
+    tu.push({ w: w, ipa: c[1], vi: vi, g: g, pic: /\*/.test(c[4]) ? { h: c[4].split("*")[0], n: +c[4].split("*")[1] } : { h: c[4] }, cohinh: c[5][0] === "*", cau: c[5].replace(/^\*/, ""), cauvi: c[6], nhieu: c[7].split(",").map(function (x) { return x.trim(); }),
       dung: dung, dungvi: t.dungvi || (n ? n[1] : "Đây là") + " " + vi + ".", sai: function (x) { return t.sai || x.dung; }, tranh: t.tranh || [], doi: t.doi, loai: t.loai });
   });
   var bai = { ma: ma, nhom: nhom, tu: tu, bo: bo, np: [], npmuc: [] }, m;

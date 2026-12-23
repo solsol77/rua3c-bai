@@ -4,9 +4,11 @@
      pic   : {h:"cow"} hình trong hinh/ | {v:"car", c:"red"} đồ vật tô màu | {h:"duck", n:5} đếm số lượng
      cau   : câu có {từ cần điền}; cauvi: nghĩa câu; nhieu: 2 từ gây nhiễu chắc chắn SAI với câu đó
      dung / sai(x): câu đúng, câu sai cho dạng Đúng/Sai
-   Tùy chọn: BAI.bo = tên bộ (mặc định "starters"); BAI.np = câu ngữ pháp, BAI.npmuc = mục ghi nhớ (xem bai.js) */
+   Tùy chọn: BAI.bo = tên bộ (mặc định "starters"); BAI.np = câu ngữ pháp, BAI.npmuc = mục ghi nhớ (xem bai.js)
+     BAI.so = số câu một phiếu (mặc định 20); BAI.kho = từ của bài khác để lấy thêm phương án sai khi nhóm ít từ
+     BAI.xepMax = số chữ cái tối đa của dạng xếp chữ (mặc định 9); BAI.be = true: trang cho bé lớp 1, có nút nghe câu hỏi và hiện nghĩa ở câu mẫu */
 (function () {
-  var B = window.BAI, W = B.tu, NP = B.np || [], N = 20, KEY = (B.bo || "starters") + "-" + B.ma;
+  var B = window.BAI, W = B.tu, NP = B.np || [], N = B.so || 20, KEY = (B.bo || "starters") + "-" + B.ma;
   var khoa = function (w) { return w.id || w.w; };
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
@@ -76,8 +78,8 @@
   var Q, vt, dung, sai, xong;
   function batDau(ds) {
     var loai = [], np = ds.filter(function (w) { return w.np; }), tv = ds.filter(function (w) { return !w.np; });
-    var soNp = !tv.length ? N : np.length ? 5 : 0;   /* phiếu có ngữ pháp: 15 câu từ vựng + 5 câu ngữ pháp */
-    (soNp === N ? [] : [["nghe", coLoa ? 5 : 0], ["nhin", coLoa ? 4 : 7], ["ds", coLoa ? 4 : 5], ["xep", 3], ["dien", coLoa ? 4 : 5]]).forEach(function (x) { for (var i = 0; i < x[1] - (soNp && x[1] ? 1 : 0); i++) loai.push(x[0]); });
+    var soNp = !tv.length ? N : np.length ? (N < 20 ? 2 : 5) : 0;   /* phiếu 20 câu: 5 câu ngữ pháp; phiếu 10 câu: 2 câu */
+    (soNp === N ? [] : N < 20 ? [["nghe", coLoa ? (soNp ? 3 : 4) : 0], ["nhin", (soNp ? 2 : 3) + (coLoa ? 0 : 2)], ["ds", 1 + (coLoa ? 0 : soNp ? 1 : 2)], ["xep", 1], ["dien", 1]] : [["nghe", coLoa ? 5 : 0], ["nhin", coLoa ? 4 : 7], ["ds", coLoa ? 4 : 5], ["xep", 3], ["dien", coLoa ? 4 : 5]]).forEach(function (x) { for (var i = 0; i < x[1] - (soNp && x[1] && N >= 20 ? 1 : 0); i++) loai.push(x[0]); });
     while (loai.length > N - soNp) loai.shift();
     var lay1 = function (a, n) { var t = []; while (t.length < n) t = t.concat(tron(a)); return t.slice(0, n); };
     var tu = lay1(tv, loai.length);
@@ -86,9 +88,14 @@
     $("dau").hidden = true; $("cuoi").hidden = true; $("hoi").hidden = false;
     ra();
   }
-  function khac(w, n) { return tron(W.filter(function (x) { return x !== w && x.g === w.g && (w.doi ? w.doi.indexOf(x.w) >= 0 : (w.tranh || []).indexOf(x.w) < 0); })).slice(0, n); }
+  function khac(w, n) {
+    var hop = function (x) { return x !== w && (w.doi ? w.doi.indexOf(x.w) >= 0 : (w.tranh || []).indexOf(x.w) < 0); };
+    var a = tron(W.filter(function (x) { return x.g === w.g && hop(x); }));
+    if (B.kho && a.length < n) a = a.concat(tron(B.kho.filter(function (x) { return x.g !== w.g && hop(x); })));
+    return a.slice(0, n);
+  }
   /* đổi dạng bài khi từ không hợp: cụm từ dài thì không xếp chữ, hoặc từ có danh sách dạng riêng */
-  function hopLe(w, l) { return !(w.loai && w.loai.indexOf(l) < 0) && !(l === "xep" && (w.w.replace(/ /g, "").length > 9 || w.w.split(" ").length > 2)); }
+  function hopLe(w, l) { return !(w.loai && w.loai.indexOf(l) < 0) && !(l === "xep" && (w.w.replace(/ /g, "").length > (B.xepMax || 9) || w.w.split(" ").length > 2)); }
   function chonLoai(w, l, bo) { return hopLe(w, l) ? l : mot(["nhin", "ds", "dien"].filter(function (x) { return x !== bo && hopLe(w, x); })); }
 
   function ra() {
@@ -114,7 +121,9 @@
       de = hinh(w.pic) + '<div class="cau">' + esc(w.vi) + "</div>";
       tl = '<div class="o" id="o"></div><div class="chu" id="chu"></div>';
     }
+    if (B.be && (q.l === "ds" || q.l === "dien")) de += (w.np && q.l === "dien" ? '<p class="giua ipa">' + esc(w.cauvi) + "</p>" : "") + '<div class="giua"><button class="nut phu" id="docde">🔊 Nghe câu</button></div>';
     $("hoi").innerHTML = '<div class="dau"><span>' + (q.lai ? "🔁 Làm lại câu vừa sai" : "Câu " + (lam + 1) + "/" + N) + "</span><span>Đúng ngay: " + dung + '</span></div><div class="bar"><i style="width:' + lam / N * 100 + '%"></i></div><p class="viec">' + viec + '</p><div id="de">' + de + '</div><div id="tl">' + tl + '</div><div id="fb" aria-live="polite"></div>';
+    if ($("docde")) $("docde").onclick = function () { doc(q.l === "ds" ? q.cau : w.cau.replace(/\{.+?\}/, "...")); };
     if (q.l === "nghe") { $("nghe").onclick = function () { doc(w.w); }; doc(w.w); }
     if (q.l === "xep") xepChu(w);
     else $("tl").onclick = function (e) {
