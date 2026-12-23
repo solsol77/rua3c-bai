@@ -55,7 +55,7 @@
     return "<h2>" + esc(n[1]) + '</h2><div class="grid">' + W.filter(function (w) { return w.g === n[0]; }).map(function (w) {
       return '<button class="the" data-w="' + esc(w.w) + '">' + hinh(w.pic) + "<b>" + esc(w.w) + "</b><i>" + w.ipa + '</i><span class="vi">' + esc(w.vi) + "</span></button>";
     }).join("") + "</div>";
-  }).join("") + (B.npmuc && B.npmuc.length ? "<h2>📘 Ngữ pháp cần nhớ</h2>" + B.npmuc.map(function (m) {
+  }).join("") + (B.npmuc && B.npmuc.length ? "<h2>📘 Ngữ pháp và từ hay dùng</h2>" + B.npmuc.map(function (m) {
     return '<div class="box np"><b>' + esc(m.ten) + "</b><p>" + esc(m.ghi) + "</p>" + m.vd.map(function (v) { return '<p class="vd"><button class="loa" data-w="' + esc(v[0]) + '" aria-label="Nghe">🔊</button><span>' + esc(v[0]) + '<br><span class="ipa">' + esc(v[1]) + "</span></span></p>"; }).join("") + "</div>";
   }).join("") : "");
   $("the").onclick = function (e) { var b = e.target.closest("[data-w]"); if (b) doc(b.dataset.w); };
@@ -94,7 +94,7 @@
   function ra() {
     var q = Q[vt], w = q.w, lam = Q.slice(0, vt).filter(function (x) { return !x.lai; }).length;
     xong = false;
-    var viec = { nghe: "Em nghe rồi chọn hình đúng", nhin: "Từ nào đúng với hình?", ds: "Câu này đúng hay sai với hình?", xep: "Bấm các chữ cái để xếp thành từ", dien: w.np ? "📘 Ngữ pháp: chọn từ đúng cho câu" : "Chọn từ điền vào chỗ trống" }[q.l];
+    var viec = { nghe: "Em nghe rồi chọn hình đúng", nhin: "Từ nào đúng với hình?", ds: "Câu này đúng hay sai với hình?", xep: "Bấm các chữ cái để xếp thành từ", dien: w.tv ? "📘 Từ hay dùng: chọn từ đúng cho câu" : w.np ? "📘 Ngữ pháp: chọn từ đúng cho câu" : "Chọn từ điền vào chỗ trống" }[q.l];
     var de = "", tl = "";
     if (q.l === "nghe") {
       de = '<div class="giua"><button class="nut" id="nghe">🔊 Nghe lại</button></div>';

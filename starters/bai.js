@@ -4,7 +4,7 @@
          ~I can~Tớ biết = câu "I can <từ>." / "Tớ biết <nghĩa>."
    dấu * trước câu = hiện hình kèm câu điền từ. Dòng "# mã | tên nhóm" mở nhóm mới.
    thêm[từ] = {dung, dungvi, sai: câu Đúng/Sai riêng; tranh: từ không đưa ra cùng; doi: chỉ dùng các từ này làm phương án sai; loai: dạng bài được dùng} 
-   np (Movers) = bảng ngữ pháp. "# tên | giải thích ngắn" mở mục, rồi mỗi dòng: câu có {đáp án} | nghĩa | 2 đáp án sai. Hai câu đầu của mục làm ví dụ ở thẻ. */
+   np (Movers) = bảng ngữ pháp. "# tên | giải thích ngắn" mở mục, rồi mỗi dòng: câu có {đáp án} | nghĩa | 2 đáp án sai | lời giải thích riêng (tùy chọn). Mục tên "Từ hay dùng" là từ vựng không có hình. Hai câu đầu của mục làm ví dụ ở thẻ. */
 window.taoBai = function (ma, bang, them, np, bo) {
   them = them || {};
   var nhom = [], tu = [], g;
@@ -20,9 +20,9 @@ window.taoBai = function (ma, bang, them, np, bo) {
   (np || "").trim().split("\n").forEach(function (d) {
     d = d.trim(); if (!d) return;
     var c = d.replace(/^#/, "").split("|").map(function (x) { return x.trim(); });
-    if (d[0] === "#") { bai.npmuc.push(m = { ten: c[0], ghi: c[1], vd: [] }); return; }
+    if (d[0] === "#") { bai.npmuc.push(m = { ten: c[0], ghi: c[1], vd: [], tv: /^Từ hay dùng/.test(c[0]) }); return; }
     if (m.vd.length < 2) m.vd.push([c[0].replace(/[{}]/g, ""), c[1]]);
-    bai.np.push({ id: ma + "-np" + bai.np.length, np: true, w: /\{(.+?)\}/.exec(c[0])[1], g: "np", cau: c[0], cauvi: c[1], nhieu: c[2].split(",").map(function (x) { return x.trim(); }), loai: ["dien"], ghi: m.ten + ": " + m.ghi });
+    bai.np.push({ id: ma + "-np" + bai.np.length, np: true, w: /\{(.+?)\}/.exec(c[0])[1], g: "np", cau: c[0], cauvi: c[1], nhieu: c[2].split(",").map(function (x) { return x.trim(); }), loai: ["dien"], tv: m.tv, ghi: c[3] || m.ten + ": " + m.ghi });
   });
   (window.CAC_BAI = window.CAC_BAI || []).push(bai);
   window.BAI = bai;

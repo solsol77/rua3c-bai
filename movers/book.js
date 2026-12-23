@@ -1,42 +1,53 @@
-taoBai("book", `
-# nhanvat | People and things in stories – Trong truyện có gì
-pirate | /ˈpaɪrət/ | cướp biển | a | pirate | *The {pirate} has a black hat and a big ship. | Tên cướp biển có mũ đen và con tàu lớn. | clown, robot
-clown | /klaʊn/ | chú hề | a | clown | The {clown} has a red nose and makes people laugh. | Chú hề có mũi đỏ và làm mọi người cười. | pirate, robot
-monster | /ˈmɒnstə/ | quái vật | a | monster | *The big green {monster} lives in a cave. | Con quái vật xanh to lớn sống trong hang. | clown, robot
-alien | /ˈeɪliən/ | người ngoài hành tinh | a | alien | *The {alien} came from the stars. | Người ngoài hành tinh đến từ các vì sao. | clown, pirate
-robot | /ˈrəʊbɒt/ | người máy | a | robot | *This {robot} isn't a person. It's a machine. | Người máy này không phải là người. Nó là máy móc. | pirate, clown
-pop star | /ˈpɒp stɑː/ | ngôi sao ca nhạc | a | popstar | The {pop star} sings songs for thousands of people. | Ngôi sao ca nhạc hát cho hàng nghìn người nghe. | monster, robot
-treasure | /ˈtreʒə/ | kho báu | 0 | treasure | They opened the old box and found the {treasure}. | Họ mở chiếc hòm cũ và tìm thấy kho báu. | pirate, clown
-# docxem | Read and watch – Đọc và xem
-story | /ˈstɔːri/ | câu chuyện | a | reading | Mum reads me a {story} at bedtime. | Mẹ đọc cho tớ nghe một câu chuyện trước khi ngủ. | map, DVD
-comic | /ˈkɒmɪk/ | truyện tranh | a | comic | *A {comic} has got lots of pictures and not many words. | Truyện tranh có nhiều hình và ít chữ. | map, DVD
-film | /fɪlm/ | bộ phim | a | film | We saw a funny {film} at the cinema. | Bọn tớ xem một bộ phim vui ở rạp. | comic, map
-DVD | /ˌdiː viː ˈdiː/ | đĩa DVD | a | dvd | *Put the {DVD} in the player. It's round. | Cho đĩa DVD vào đầu đọc. Đĩa hình tròn. | comic, map
-map | /mæp/ | bản đồ | a | map | The pirates look at the {map} to find the island. | Bọn cướp biển xem bản đồ để tìm hòn đảo. | DVD, film
-# camxuc | How do they feel? – Cảm xúc, tính cách
-afraid | /əˈfreɪd/ | sợ hãi | ~I am~Tớ | afraid | It's dark and I can hear a noise. I'm {afraid}. | Trời tối và có tiếng động. Tớ sợ. | happy, naughty
-surprised | /səˈpraɪzd/ | ngạc nhiên | ~I am~Tớ | surprised | A party for me? Wow! I'm {surprised}! | Tiệc cho tớ á? Ôi! Tớ ngạc nhiên quá! | quiet, sad
-bored | /bɔːd/ | chán | ~I am~Tớ | bored | *There's nothing to do. I'm {bored}. | Chẳng có gì để làm. Tớ chán. | happy, surprised
-quiet | /ˈkwaɪət/ | im lặng | ~Please be~Hãy | quiet | Shhh! Be {quiet}. The baby is sleeping. | Suỵt! Im lặng nào. Em bé đang ngủ. | afraid, naughty
-naughty | /ˈnɔːti/ | nghịch ngợm | ~I am~Tớ | naughty | The {naughty} boy drew on the wall. | Cậu bé nghịch ngợm vẽ lên tường. | quiet, afraid
-brave | /breɪv/ | dũng cảm | ~I am~Tớ | hero | *The {brave} girl jumped into the river to help the dog. | Cô bé dũng cảm nhảy xuống sông cứu chú chó. | naughty, afraid
-clever | /ˈklevə/ | thông minh | ~I am~Tớ | clever | She knows all the answers. She's {clever}. | Bạn ấy biết hết đáp án. Bạn ấy thông minh. | naughty, bored
-happy | /ˈhæpi/ | vui vẻ | ~I am~Tớ | happy | I got a new comic for my birthday. I'm {happy}. | Sinh nhật tớ được tặng truyện tranh mới. Tớ vui. | sad, afraid
-sad | /sæd/ | buồn | ~I am~Tớ | sad | I lost my favourite book. I'm {sad}. | Tớ làm mất cuốn sách yêu thích. Tớ buồn. | happy, clever
-`, { "film": { tranh: ["DVD"] }, "DVD": { tranh: ["film"] }, "story": { tranh: ["comic"] }, "comic": { tranh: ["story"] }, "alien": { tranh: ["monster"] }, "monster": { tranh: ["alien"] },
-  "quiet": { dung: "Please be quiet.", dungvi: "Hãy im lặng.", loai: ["nghe", "nhin", "xep", "dien"] }, "brave": { doi: ["afraid", "sad", "bored"], loai: ["nghe", "nhin", "xep", "dien"] }, "clever": { doi: ["afraid", "sad", "bored", "quiet"], loai: ["nghe", "nhin", "xep", "dien"] }, "happy": { tranh: ["clever", "brave", "naughty", "quiet"] }, "naughty": { tranh: ["happy", "clever", "quiet"] }, "sad": { tranh: ["afraid", "bored", "quiet"] }, "afraid": { tranh: ["sad", "surprised", "quiet"] }, "surprised": { tranh: ["afraid", "quiet"] }, "bored": { tranh: ["quiet", "sad", "surprised"] } }, `
-# Quá khứ đơn thêm -ed | việc đã xong: play → played, stop → stopped, carry → carried
-The pirate {opened} the box yesterday. | Hôm qua tên cướp biển đã mở chiếc hòm. | open, opening
-They {looked} for the treasure all day yesterday. | Hôm qua họ tìm kho báu cả ngày. | look, looking
-The ship {stopped} near the island last night. | Đêm qua con tàu dừng gần hòn đảo. | stop, stopping
-He {carried} the heavy box to the beach last night. | Đêm qua ông ấy vác chiếc hòm nặng ra bãi biển. | carry, carrying
-We {laughed} a lot at the clown last week. | Tuần trước bọn tớ cười chú hề rất nhiều. | laugh, laughing
-# Câu hỏi về truyện | What / Who / Why + did…; trả lời Why bằng because
-{Why} was the boy afraid? – Because it was dark. | Vì sao cậu bé sợ? – Vì trời tối. | Who, Where
-I like this book {because} it's funny. | Tớ thích cuốn sách này vì nó vui. | but, or
-What {did} the monster do? – It ran away. | Con quái vật đã làm gì? – Nó chạy mất. | does, was
-{Who} found the treasure? – The girl did. | Ai tìm thấy kho báu? – Cô bé. | What, When
-# think, know, say | I think (that)… = tớ nghĩ là…
-I {think} this story is great. | Tớ nghĩ câu chuyện này rất hay. | thinks, thinking
-Do you {know} the name of this book? | Cậu có biết tên cuốn sách này không? | knows, knew
+taoBai("book", `# nguoi | People in books – Nhân vật trong sách
+pirate | /ˈpaɪrət/ | cướp biển | a | pirate | *The {pirate} has a black hat and a big ship. | Tên cướp biển có mũ đen và con tàu lớn. | clown, nurse
+clown | /klaʊn/ | chú hề | a | clown | The {clown} has a red nose and makes people laugh. | Chú hề có mũi đỏ và làm mọi người cười. | pirate, doctor
+farmer | /ˈfɑːmə/ | nông dân | a | farmer | The {farmer} gets up early and feeds the cows. | Bác nông dân dậy sớm và cho bò ăn. | driver, clown
+driver | /ˈdraɪvə/ | tài xế | a | driver | My uncle is a bus {driver}. | Chú tớ là tài xế xe buýt. | farmer, nurse
+cook | /kʊk/ | đầu bếp | a | cook | The {cook} is making soup in the kitchen. | Đầu bếp đang nấu canh trong bếp. | driver, pirate
+doctor | /ˈdɒktə/ | bác sĩ | a | doctor | I was ill, so Mum took me to the {doctor}. | Tớ bị ốm nên mẹ đưa tớ đi bác sĩ. | driver, farmer
+nurse | /nɜːs/ | y tá | a | nurse | *The {nurse} in the hospital gave me my medicine. | Cô y tá ở bệnh viện đưa thuốc cho tớ. | pirate, driver
+# noi | Places – Nơi chốn
+city | /ˈsɪti/ | thành phố | a | city | London is a very big {city}. | London là một thành phố rất lớn. | farm, building
+village | /ˈvɪlɪdʒ/ | ngôi làng | a | houses | There are only twenty houses in our {village}. | Làng tớ chỉ có hai mươi ngôi nhà. | building, jungle
+building | /ˈbɪldɪŋ/ | tòa nhà | a | office | *That {building} has got ten floors. | Tòa nhà kia có mười tầng. | jungle, island
+farm | /fɑːm/ | nông trại | a | farm | There are cows, sheep and chickens on the {farm}. | Ở nông trại có bò, cừu và gà. | building, city
+island | /ˈaɪlənd/ | hòn đảo | a | island | There is sea all round the {island}. | Xung quanh hòn đảo toàn là biển. | building, farm
+jungle | /ˈdʒʌŋɡl/ | rừng rậm | a | jungle | Monkeys, parrots and snakes live in the {jungle}. | Khỉ, vẹt và rắn sống trong rừng rậm. | city, building
+# dovat | Things in stories – Đồ vật trong truyện
+treasure | /ˈtreʒə/ | kho báu | 0 | treasure | They opened the old box and found the {treasure}. | Họ mở chiếc hòm cũ và tìm thấy kho báu. | video, goal
+machine | /məˈʃiːn/ | cái máy | a | machine | *This {machine} makes chocolate. Don't touch the red button! | Cái máy này làm sô-cô-la. Đừng chạm vào nút đỏ! | goal, treasure
+video | /ˈvɪdiəʊ/ | đoạn phim, video | a | video | *We watched a funny {video} about cats. | Bọn tớ xem một video vui về mèo. | goal, treasure
+goal | /ɡəʊl/ | bàn thắng, khung thành | a | goal | Kick the ball! Great! It's a {goal}! | Sút đi! Tuyệt! Vào rồi! | video, machine`, { "city": { tranh: ["building"] }, "building": { doi: ["village", "farm", "island", "jungle"] }, "village": { tranh: ["building", "city"] }, "doctor": { tranh: ["nurse"] }, "nurse": { tranh: ["doctor"] }, "goal": { dungvi: "Đây là khung thành / bàn thắng." } }, `
+# So sánh nhất | the + tính từ + est (the biggest); tính từ dài: the most exciting, the most famous
+The blue whale is the {biggest} animal in the world. | Cá voi xanh là con vật to nhất thế giới. | big, bigger
+This is the {longest} story in the book. | Đây là truyện dài nhất trong sách. | long, longer
+This is the {most} exciting book in the library. | Đây là quyển sách hấp dẫn nhất thư viện. | more, many
+This clown is {more} famous than that clown. | Chú hề này nổi tiếng hơn chú hề kia. | most, much
+Who is the {tallest} pirate on the ship? | Tên cướp biển nào cao nhất tàu? | tall, taller
+# good và bad | good → better → the best; bad → worse → the worst
+This is the {best} book of all. | Đây là quyển sách hay nhất. | good, better
+Your picture is {better} than my picture. | Tranh của cậu đẹp hơn tranh của tớ. | good, best
+That was the {worst} film of the year. | Đó là bộ phim dở nhất năm. | bad, worse
+The weather today is {worse} than yesterday. | Thời tiết hôm nay tệ hơn hôm qua. | bad, worst
+# because | because = bởi vì, trả lời cho Why…?
+I like this book {because} it's exciting. | Tớ thích quyển sách này vì nó hấp dẫn. | but, or
+Why did the pirate laugh? – {Because} he found the treasure. | Sao tên cướp biển cười? – Vì hắn tìm thấy kho báu. | Where, But
+# would like, invite… to | would like to + động từ; invite / ask / want + ai + to + động từ
+{Would} you like to read this comic? | Cậu có muốn đọc truyện tranh này không? | Are, Does
+I'd like {to be} a doctor. | Tớ muốn làm bác sĩ. | be, being
+Lily invited Jack {to go} to her party. | Lily mời Jack đến dự tiệc của bạn ấy. | go, goes
+I want you {to draw} a picture of a pirate. | Tớ muốn cậu vẽ một bức tranh cướp biển. | draw, drawing
+# Từ hay dùng | easy = dễ; difficult = khó; boring = chán; exciting = hấp dẫn; terrible = tệ; famous = nổi tiếng; mistake = lỗi sai; both = cả hai; all = tất cả; place = nơi; kind = loại; work = làm việc; score = ghi (bàn)
+One and one is two. That's {easy}! | Một cộng một bằng hai. Dễ quá! | difficult, famous | easy = dễ
+I can't do this homework. It's very {difficult}. | Tớ không làm được bài này. Khó quá. | easy, famous | difficult = khó
+I fell asleep in the film. It was {boring}. | Tớ ngủ quên khi xem phim. Phim chán quá. | exciting, difficult | boring = chán
+Everyone in the world knows her name. She's {famous}. | Cả thế giới biết tên cô ấy. Cô ấy nổi tiếng. | easy, boring | famous = nổi tiếng
+The soup was {terrible}! I didn't eat it. | Món súp tệ quá! Tớ không ăn. | exciting, famous | terrible = rất tệ
+Oh no! Two and two isn't five. I made a {mistake}. | Ôi! Hai cộng hai không phải năm. Tớ làm sai rồi. | goal, place | mistake = lỗi sai
+I've got two sisters. They're {both} nurses. | Tớ có hai chị gái. Cả hai đều là y tá. | all, most | both = cả hai
+There are ten clowns, and they {all} have red noses. | Có mười chú hề, và tất cả đều có mũi đỏ. | both, more | all = tất cả
+What {kind} of books do you like? – Funny books. | Cậu thích loại sách nào? – Sách vui. | place, mistake | kind = loại
+The nurse {works} in a hospital. | Cô y tá làm việc ở bệnh viện. | scores, invites | work = làm việc
+Peter can kick well. He wants to {score} a goal. | Peter sút giỏi. Bạn ấy muốn ghi bàn. | invite, work | score a goal = ghi bàn
+An island is a good {place} for a holiday. | Hòn đảo là nơi rất hợp để đi nghỉ. | mistake, goal | place = nơi chốn
 `, "movers");
