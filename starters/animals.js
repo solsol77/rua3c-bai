@@ -37,4 +37,5 @@
     return { w: d[0], ipa: d[1], vi: d[2], g: d[3], pic: { h: file }, picds: dem ? { h: file, n: n } : null, cau: d[4], cauvi: d[5], nhieu: d[6].split(","), dung: c(d[0]), dungvi: dem ? "Em thấy " + n + " " + d[2] + "." : "Đây là " + d[2] + ".", sai: function (x) { return c(x.w); } };
   });
   window.BAI = { ma: "animals", nhom: [["nha", "Con vật quanh ta"], ["hoang", "Động vật hoang dã"]], tu: tu };
+  (window.CAC_BAI = window.CAC_BAI || []).push(window.BAI);
 })();

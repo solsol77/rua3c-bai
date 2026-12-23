@@ -1,0 +1,20 @@
+/* Đọc bảng từ của một chủ đề thành window.BAI. Mỗi dòng:
+   từ | phiên âm | nghĩa | kiểu | hình | câu có {từ} | nghĩa câu | 2 từ gây nhiễu
+   kiểu: a = This is a/an…, s = These are…, 0 = This is…, - = câu riêng ghi ở phần thêm
+   dấu * trước câu = hiện hình kèm câu điền từ. Dòng "# mã | tên nhóm" mở nhóm mới.
+   thêm[từ] = {dung, dungvi, sai: câu Đúng/Sai riêng; tranh: từ không đưa ra cùng; doi: chỉ dùng các từ này làm phương án sai; loai: dạng bài được dùng} */
+window.taoBai = function (ma, bang, them) {
+  them = them || {};
+  var nhom = [], tu = [], g;
+  bang.trim().split("\n").forEach(function (d) {
+    d = d.trim(); if (!d) return;
+    if (d[0] === "#") { var n = d.slice(1).split("|"); g = ma + "-" + n[0].trim(); nhom.push([g, n[1].trim()]); return; }
+    var c = d.split("|").map(function (x) { return x.trim(); }), t = them[c[0]] || {}, k = c[3], w = c[0], vi = c[2];
+    var dung = t.dung || (k[0] === "a" ? "This is " + (/^[aeiou]/i.test(w) ? "an " : "a ") : k === "s" ? "These are " : "This is ") + w + ".";
+    tu.push({ w: w, ipa: c[1], vi: vi, g: g, pic: { h: c[4] }, cohinh: c[5][0] === "*", cau: c[5].replace(/^\*/, ""), cauvi: c[6], nhieu: c[7].split(",").map(function (x) { return x.trim(); }),
+      dung: dung, dungvi: t.dungvi || "Đây là " + vi + ".", sai: function (x) { return t.sai || x.dung; }, tranh: t.tranh || [], doi: t.doi, loai: t.loai });
+  });
+  var bai = { ma: ma, nhom: nhom, tu: tu };
+  (window.CAC_BAI = window.CAC_BAI || []).push(bai);
+  window.BAI = bai;
+};

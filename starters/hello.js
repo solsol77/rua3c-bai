@@ -11,4 +11,5 @@
     return { w: m[0], ipa: m[1], vi: m[2], g: "so", pic: { h: m[3], n: i + 1 }, cohinh: true, cau: c("{" + m[0] + "}", m[0]), cauvi: v, nhieu: m[4].split(" "), dung: c(m[0], m[0]), dungvi: v, sai: function (x) { return c(x.w, x.w); } };
   }));
   window.BAI = { ma: "hello", nhom: [["mau", "Colours – Màu sắc"], ["so", "Numbers – Số đếm 1–10"]], tu: tu };
+  (window.CAC_BAI = window.CAC_BAI || []).push(window.BAI);
 })();

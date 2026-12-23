@@ -10,7 +10,7 @@
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   var tron = function (a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
   var mot = function (a) { return a[Math.floor(Math.random() * a.length)]; };
-  var tim = function (w) { return W.find(function (x) { return x.w === w; }); };
+  var tim = function (w, g) { return W.find(function (x) { return x.w === w && x.g === g; }) || { w: w }; };
 
   /* ---- hình ---- */
   var MAU = { red: "#e0312e", yellow: "#ffd21f", blue: "#2468d8", green: "#2f9e44", orange: "#fb8516", pink: "#ff8fc0", purple: "#8338c9", brown: "#8a5328", black: "#222", white: "#fff", grey: "#9aa0a8" };
@@ -22,7 +22,7 @@
   };
   function hinh(p) {
     if (p.v) return '<div class="pic"><svg viewBox="0 0 120 100" stroke="#3a3f5c" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true">' + VE[p.v].replace(/@/g, MAU[p.c]) + "</svg></div>";
-    var img = '<img src="hinh/' + p.h + '.svg" alt="">';
+    var img = '<img src="hinh/' + p.h + '.svg" alt="" loading="lazy">';
     if (!p.n) return '<div class="pic">' + img + "</div>";
     return '<div class="pic dem' + (p.n < 5 ? " it" : "") + '">' + new Array(p.n + 1).join(img) + "</div>";
   }
@@ -75,12 +75,15 @@
     [["nghe", coLoa ? 5 : 0], ["nhin", coLoa ? 4 : 7], ["ds", coLoa ? 4 : 5], ["xep", 3], ["dien", coLoa ? 4 : 5]].forEach(function (x) { for (var i = 0; i < x[1]; i++) loai.push(x[0]); });
     loai = tron(loai);
     while (tu.length < N) tu = tu.concat(tron(ds));
-    Q = loai.map(function (l, i) { return { w: tu[i], l: l }; });
+    Q = loai.map(function (l, i) { return { w: tu[i], l: chonLoai(tu[i], l) }; });
     vt = 0; dung = 0; sai = [];
     $("dau").hidden = true; $("cuoi").hidden = true; $("hoi").hidden = false;
     ra();
   }
-  function khac(w, n) { return tron(W.filter(function (x) { return x !== w && x.g === w.g; })).slice(0, n); }
+  function khac(w, n) { return tron(W.filter(function (x) { return x !== w && x.g === w.g && (w.doi ? w.doi.indexOf(x.w) >= 0 : (w.tranh || []).indexOf(x.w) < 0); })).slice(0, n); }
+  /* đổi dạng bài khi từ không hợp: cụm từ dài thì không xếp chữ, hoặc từ có danh sách dạng riêng */
+  function hopLe(w, l) { return !(w.loai && w.loai.indexOf(l) < 0) && !(l === "xep" && (w.w.replace(/ /g, "").length > 9 || w.w.split(" ").length > 2)); }
+  function chonLoai(w, l, bo) { return hopLe(w, l) ? l : mot(["nhin", "ds", "dien"].filter(function (x) { return x !== bo && hopLe(w, x); })); }
 
   function ra() {
     var q = Q[vt], w = q.w, lam = Q.slice(0, vt).filter(function (x) { return !x.lai; }).length;
@@ -100,7 +103,7 @@
       tl = '<div class="chon"><button data-w="1">✔ Đúng</button><button data-w="0">✘ Sai</button></div>';
     } else if (q.l === "dien") {
       de = (w.cohinh ? hinh(w.pic) : "") + '<div class="cau">' + esc(w.cau).replace(/\{.+?\}/, '<span class="trong">&nbsp;</span>') + "</div>";
-      tl = '<div class="chon ba">' + tron(w.nhieu.map(tim).concat(w)).map(nutTu).join("") + "</div>";
+      tl = '<div class="chon ba">' + tron(w.nhieu.map(function (x) { return tim(x, w.g); }).concat(w)).map(nutTu).join("") + "</div>";
     } else {
       de = hinh(w.pic) + '<div class="cau">' + esc(w.vi) + "</div>";
       tl = '<div class="o" id="o"></div><div class="chu" id="chu"></div>';
@@ -142,7 +145,7 @@
     else {
       s.sai[w.w] = (s.sai[w.w] || 0) + 1;
       if (sai.indexOf(w) < 0) sai.push(w);
-      var l = mot(["nhin", "xep", "dien"].filter(function (x) { return x !== q.l; }));
+      var l = mot(["nhin", "xep", "dien", "ds"].filter(function (x) { return x !== q.l && hopLe(w, x); }));
       q.lan = (q.lan || 0) + 1;
       if (q.lan < 3) Q.splice(Math.min(vt + 3, Q.length), 0, { w: w, l: l, lai: true, lan: q.lan });
     }
@@ -164,5 +167,7 @@
       (sai.length ? "<b>Từ cần ôn</b><div class=\"on-lai\">" + sai.map(function (w) { return "<span>" + esc(w.w) + " – " + esc(w.vi) + "</span>"; }).join("") + "</div>" : "") +
       '<button class="nut" id="b3">Làm phiếu mới</button><button class="nut phu" id="b4">Xem thẻ từ</button>';
     $("b3").onclick = moDau; $("b4").onclick = function () { the(1); moDau(); };
+    if (B.chiLuyen) $("b4").hidden = true;
   }
+  if (B.chiLuyen) { $("t1").hidden = true; the(2); }
 })();
