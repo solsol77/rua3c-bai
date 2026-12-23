@@ -50,6 +50,7 @@ h2{color:var(--navy);font-size:20px;margin:18px 0 8px}
 .diem{font-size:46px;font-weight:800;color:var(--navy);margin:4px 0}
 .on-lai{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
 .on-lai span{background:var(--soft);border-radius:10px;padding:4px 12px;font-size:16px}
+.np{margin:0 0 12px}.np p{margin:6px 0}.np .vd{display:flex;gap:10px;align-items:center}.np .loa{flex:none}.np .ipa{color:var(--mut);font-size:16px}
 .chan{color:var(--mut);font-size:13px;margin-top:26px}
 [hidden]{display:none!important}
 @media(max-width:480px){.tabs button{padding:9px 12px;font-size:15px}.grid{grid-template-columns:1fr 1fr}.chon.ba{gap:7px}.chon.ba button{font-size:17px;padding:8px 4px}#de .pic{height:140px}}

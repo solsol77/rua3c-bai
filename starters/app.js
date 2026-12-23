@@ -1,11 +1,13 @@
-/* Khuôn chung cho mọi chủ đề Starters.
+/* Khuôn chung cho mọi chủ đề Starters và Movers (trang movers/ cũng nạp file này).
    Mỗi trang chủ đề đặt window.BAI = {ma, ten, nhom:[[mã,tên]], tu:[…]} rồi nạp file này.
    Một từ: {w, ipa, vi, g: nhóm, pic, cau, cauvi, nhieu}
      pic   : {h:"cow"} hình trong hinh/ | {v:"car", c:"red"} đồ vật tô màu | {h:"duck", n:5} đếm số lượng
      cau   : câu có {từ cần điền}; cauvi: nghĩa câu; nhieu: 2 từ gây nhiễu chắc chắn SAI với câu đó
-     dung / sai(x): câu đúng, câu sai cho dạng Đúng/Sai */
+     dung / sai(x): câu đúng, câu sai cho dạng Đúng/Sai
+   Tùy chọn: BAI.bo = tên bộ (mặc định "starters"); BAI.np = câu ngữ pháp, BAI.npmuc = mục ghi nhớ (xem bai.js) */
 (function () {
-  var B = window.BAI, W = B.tu, N = 20, KEY = "starters-" + B.ma;
+  var B = window.BAI, W = B.tu, NP = B.np || [], N = 20, KEY = (B.bo || "starters") + "-" + B.ma;
+  var khoa = function (w) { return w.id || w.w; };
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   var tron = function (a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
@@ -53,29 +55,33 @@
     return "<h2>" + esc(n[1]) + '</h2><div class="grid">' + W.filter(function (w) { return w.g === n[0]; }).map(function (w) {
       return '<button class="the" data-w="' + esc(w.w) + '">' + hinh(w.pic) + "<b>" + esc(w.w) + "</b><i>" + w.ipa + '</i><span class="vi">' + esc(w.vi) + "</span></button>";
     }).join("") + "</div>";
-  }).join("");
-  $("the").onclick = function (e) { var b = e.target.closest(".the"); if (b) doc(b.dataset.w); };
+  }).join("") + (B.npmuc && B.npmuc.length ? "<h2>📘 Ngữ pháp cần nhớ</h2>" + B.npmuc.map(function (m) {
+    return '<div class="box np"><b>' + esc(m.ten) + "</b><p>" + esc(m.ghi) + "</p>" + m.vd.map(function (v) { return '<p class="vd"><button class="loa" data-w="' + esc(v[0]) + '" aria-label="Nghe">🔊</button><span>' + esc(v[0]) + '<br><span class="ipa">' + esc(v[1]) + "</span></span></p>"; }).join("") + "</div>";
+  }).join("") : "");
+  $("the").onclick = function (e) { var b = e.target.closest("[data-w]"); if (b) doc(b.dataset.w); };
   function the(i) { $("the").hidden = i !== 1; $("luyen").hidden = i !== 2; $("t1").className = i === 1 ? "on" : ""; $("t2").className = i === 2 ? "on" : ""; if (i === 2 && $("hoi").hidden) moDau(); }
   $("t1").onclick = function () { the(1); }; $("t2").onclick = function () { the(2); };
   $("cham").onclick = function () { cham = !cham; this.className = cham ? "on" : ""; this.setAttribute("aria-pressed", cham); };
 
   function moDau() {
-    var s = lay(), yeu = W.filter(function (w) { return s.sai[w.w] > 0; });
-    $("dau").innerHTML = "<h2>Phiếu luyện " + N + " câu</h2><p>Nghe chọn hình · Nhìn hình chọn từ · Đúng hay sai · Xếp chữ · Điền từ.<br>Câu nào sai, lát nữa em được làm lại.</p>" +
-      '<button class="nut" id="b1">Bắt đầu</button><button class="nut phu" id="b2"' + (yeu.length ? "" : " disabled") + ">Ôn từ hay sai" + (yeu.length ? " (" + yeu.length + ")" : "") + "</button>" +
+    var s = lay(), yeu = W.concat(NP).filter(function (w) { return s.sai[khoa(w)] > 0; });
+    $("dau").innerHTML = "<h2>Phiếu luyện " + N + " câu</h2><p>Nghe chọn hình · Nhìn hình chọn từ · Đúng hay sai · Xếp chữ · Điền từ" + (NP.length ? " · Ngữ pháp" : "") + ".<br>Câu nào sai, lát nữa em được làm lại.</p>" +
+      '<button class="nut" id="b1">Bắt đầu</button><button class="nut phu" id="b2"' + (yeu.length ? "" : " disabled") + ">Ôn " + (NP.length ? "câu" : "từ") + " hay sai" + (yeu.length ? " (" + yeu.length + ")" : "") + "</button>" +
       (s.lan.length ? '<p class="chan">Các lần trước: ' + s.lan.slice(-5).map(function (l) { return l.d + ": " + l.s + "/" + N; }).join(" · ") + "</p>" : "");
     $("dau").hidden = false; $("hoi").hidden = true; $("cuoi").hidden = true;
-    $("b1").onclick = function () { batDau(W); }; $("b2").onclick = function () { batDau(yeu); };
+    $("b1").onclick = function () { batDau(W.concat(NP)); }; $("b2").onclick = function () { batDau(yeu); };
   }
 
   /* ---- phiếu ---- */
   var Q, vt, dung, sai, xong;
   function batDau(ds) {
-    var loai = [], tu = [];
-    [["nghe", coLoa ? 5 : 0], ["nhin", coLoa ? 4 : 7], ["ds", coLoa ? 4 : 5], ["xep", 3], ["dien", coLoa ? 4 : 5]].forEach(function (x) { for (var i = 0; i < x[1]; i++) loai.push(x[0]); });
-    loai = tron(loai);
-    while (tu.length < N) tu = tu.concat(tron(ds));
-    Q = loai.map(function (l, i) { return { w: tu[i], l: chonLoai(tu[i], l) }; });
+    var loai = [], np = ds.filter(function (w) { return w.np; }), tv = ds.filter(function (w) { return !w.np; });
+    var soNp = !tv.length ? N : np.length ? 5 : 0;   /* phiếu có ngữ pháp: 15 câu từ vựng + 5 câu ngữ pháp */
+    (soNp === N ? [] : [["nghe", coLoa ? 5 : 0], ["nhin", coLoa ? 4 : 7], ["ds", coLoa ? 4 : 5], ["xep", 3], ["dien", coLoa ? 4 : 5]]).forEach(function (x) { for (var i = 0; i < x[1] - (soNp && x[1] ? 1 : 0); i++) loai.push(x[0]); });
+    while (loai.length > N - soNp) loai.shift();
+    var lay1 = function (a, n) { var t = []; while (t.length < n) t = t.concat(tron(a)); return t.slice(0, n); };
+    var tu = lay1(tv, loai.length);
+    Q = tron(tron(loai).map(function (l, i) { return { w: tu[i], l: chonLoai(tu[i], l) }; }).concat(lay1(np, soNp).map(function (w) { return { w: w, l: "dien" }; })));
     vt = 0; dung = 0; sai = [];
     $("dau").hidden = true; $("cuoi").hidden = true; $("hoi").hidden = false;
     ra();
@@ -88,7 +94,7 @@
   function ra() {
     var q = Q[vt], w = q.w, lam = Q.slice(0, vt).filter(function (x) { return !x.lai; }).length;
     xong = false;
-    var viec = { nghe: "Em nghe rồi chọn hình đúng", nhin: "Từ nào đúng với hình?", ds: "Câu này đúng hay sai với hình?", xep: "Bấm các chữ cái để xếp thành từ", dien: "Chọn từ điền vào chỗ trống" }[q.l];
+    var viec = { nghe: "Em nghe rồi chọn hình đúng", nhin: "Từ nào đúng với hình?", ds: "Câu này đúng hay sai với hình?", xep: "Bấm các chữ cái để xếp thành từ", dien: w.np ? "📘 Ngữ pháp: chọn từ đúng cho câu" : "Chọn từ điền vào chỗ trống" }[q.l];
     var de = "", tl = "";
     if (q.l === "nghe") {
       de = '<div class="giua"><button class="nut" id="nghe">🔊 Nghe lại</button></div>';
@@ -108,7 +114,7 @@
       de = hinh(w.pic) + '<div class="cau">' + esc(w.vi) + "</div>";
       tl = '<div class="o" id="o"></div><div class="chu" id="chu"></div>';
     }
-    $("hoi").innerHTML = '<div class="dau"><span>' + (q.lai ? "🔁 Làm lại từ vừa sai" : "Câu " + (lam + 1) + "/" + N) + "</span><span>Đúng ngay: " + dung + '</span></div><div class="bar"><i style="width:' + lam / N * 100 + '%"></i></div><p class="viec">' + viec + '</p><div id="de">' + de + '</div><div id="tl">' + tl + '</div><div id="fb" aria-live="polite"></div>';
+    $("hoi").innerHTML = '<div class="dau"><span>' + (q.lai ? "🔁 Làm lại câu vừa sai" : "Câu " + (lam + 1) + "/" + N) + "</span><span>Đúng ngay: " + dung + '</span></div><div class="bar"><i style="width:' + lam / N * 100 + '%"></i></div><p class="viec">' + viec + '</p><div id="de">' + de + '</div><div id="tl">' + tl + '</div><div id="fb" aria-live="polite"></div>';
     if (q.l === "nghe") { $("nghe").onclick = function () { doc(w.w); }; doc(w.w); }
     if (q.l === "xep") xepChu(w);
     else $("tl").onclick = function (e) {
@@ -141,22 +147,22 @@
   function cham1(ok) {
     xong = true;
     var q = Q[vt], w = q.w, s = lay();
-    if (ok) { if (q.lai) s.sai[w.w] = Math.max(0, (s.sai[w.w] || 0) - 1); else dung++; }
+    if (ok) { if (q.lai) s.sai[khoa(w)] = Math.max(0, (s.sai[khoa(w)] || 0) - 1); else dung++; }
     else {
-      s.sai[w.w] = (s.sai[w.w] || 0) + 1;
+      s.sai[khoa(w)] = (s.sai[khoa(w)] || 0) + 1;
       if (sai.indexOf(w) < 0) sai.push(w);
-      var l = mot(["nhin", "xep", "dien", "ds"].filter(function (x) { return x !== q.l && hopLe(w, x); }));
+      var l = mot(["nhin", "xep", "dien", "ds"].filter(function (x) { return x !== q.l && hopLe(w, x); })) || "dien";
       q.lan = (q.lan || 0) + 1;
       if (q.lan < 3) Q.splice(Math.min(vt + 3, Q.length), 0, { w: w, l: l, lai: true, lan: q.lan });
     }
     luu(s);
     var cauDung = q.l === "ds" ? w.dung : day(w), nghia = q.l === "ds" ? w.dungvi : w.cauvi;
-    $("fb").innerHTML = '<div class="fb ' + (ok ? "ok" : "no") + '"><p><b>' + (ok ? "Đúng rồi! 🎉" : "Chưa đúng. Đáp án:") + "</b> <b>" + esc(w.w) + '</b> <span class="ipa">' + w.ipa + "</span> – " + esc(w.vi) + ' <button class="loa" id="loa" aria-label="Nghe">🔊</button></p><p>' + (q.l === "ds" && !q.that ? "Câu đúng là: " : "") + esc(cauDung) + '<br><span class="ipa">' + esc(nghia) + "</span></p>" + (ok ? "" : (q.lan < 3 ? "<p>Lát nữa em làm lại từ này nhé.</p>" : "<p>Em xem lại từ này ở phần Thẻ từ nhé.</p>")) + '</div><div class="tiep"><button class="nut" id="tiep">' + (vt + 1 < Q.length ? "Câu tiếp ▶" : "Xem điểm ▶") + "</button></div>";
-    $("loa").onclick = function () { doc(w.w + ". " + cauDung); };
+    $("fb").innerHTML = '<div class="fb ' + (ok ? "ok" : "no") + '"><p><b>' + (ok ? "Đúng rồi! 🎉" : "Chưa đúng. Đáp án:") + "</b> <b>" + esc(w.w) + "</b>" + (w.np ? "" : ' <span class="ipa">' + w.ipa + "</span> – " + esc(w.vi)) + ' <button class="loa" id="loa" aria-label="Nghe">🔊</button></p><p>' + (q.l === "ds" && !q.that ? "Câu đúng là: " : "") + esc(cauDung) + '<br><span class="ipa">' + esc(nghia) + "</span></p>" + (w.np ? "<p>📘 " + esc(w.ghi) + "</p>" : "") + (ok ? "" : (q.lan < 3 ? "<p>Lát nữa em làm lại " + (w.np ? "câu" : "từ") + " này nhé.</p>" : "<p>Em xem lại phần này ở mục Thẻ từ nhé.</p>")) + '</div><div class="tiep"><button class="nut" id="tiep">' + (vt + 1 < Q.length ? "Câu tiếp ▶" : "Xem điểm ▶") + "</button></div>";
+    $("loa").onclick = function () { doc(w.np ? cauDung : w.w + ". " + cauDung); };
     $("tiep").onclick = function () { vt++; if (vt < Q.length) ra(); else het(); };
     $("tiep").focus({ preventScroll: true });
     $("tiep").scrollIntoView({ block: "nearest", behavior: "smooth" });
-    if (ok || q.l !== "nghe") doc(w.w);
+    if (ok || q.l !== "nghe") doc(w.np ? cauDung : w.w);
   }
 
   function het() {
@@ -164,7 +170,7 @@
     s.lan.push({ d: d.getDate() + "/" + (d.getMonth() + 1), s: dung }); s.lan = s.lan.slice(-20); luu(s);
     $("hoi").hidden = true; $("cuoi").hidden = false;
     $("cuoi").innerHTML = '<h2>Em làm xong rồi!</h2><div class="diem">' + dung + "/" + N + " · " + pt + "%</div><p>" + (pt >= 90 ? "Giỏi quá! 🌟" : pt >= 70 ? "Tốt lắm! Em ôn thêm vài từ nữa nhé." : "Cố lên! Em xem lại thẻ từ rồi làm phiếu mới nhé.") + "</p>" +
-      (sai.length ? "<b>Từ cần ôn</b><div class=\"on-lai\">" + sai.map(function (w) { return "<span>" + esc(w.w) + " – " + esc(w.vi) + "</span>"; }).join("") + "</div>" : "") +
+      (sai.length ? "<b>Cần ôn lại</b><div class=\"on-lai\">" + sai.map(function (w) { return "<span>" + esc(w.np ? day(w) : w.w + " – " + w.vi) + "</span>"; }).join("") + "</div>" : "") +
       '<button class="nut" id="b3">Làm phiếu mới</button><button class="nut phu" id="b4">Xem thẻ từ</button>';
     $("b3").onclick = moDau; $("b4").onclick = function () { the(1); moDau(); };
     if (B.chiLuyen) $("b4").hidden = true;

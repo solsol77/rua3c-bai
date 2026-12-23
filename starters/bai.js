@@ -1,20 +1,29 @@
 /* Đọc bảng từ của một chủ đề thành window.BAI. Mỗi dòng:
    từ | phiên âm | nghĩa | kiểu | hình | câu có {từ} | nghĩa câu | 2 từ gây nhiễu
    kiểu: a = This is a/an…, s = These are…, 0 = This is…, - = câu riêng ghi ở phần thêm
+         ~I can~Tớ biết = câu "I can <từ>." / "Tớ biết <nghĩa>."
    dấu * trước câu = hiện hình kèm câu điền từ. Dòng "# mã | tên nhóm" mở nhóm mới.
-   thêm[từ] = {dung, dungvi, sai: câu Đúng/Sai riêng; tranh: từ không đưa ra cùng; doi: chỉ dùng các từ này làm phương án sai; loai: dạng bài được dùng} */
-window.taoBai = function (ma, bang, them) {
+   thêm[từ] = {dung, dungvi, sai: câu Đúng/Sai riêng; tranh: từ không đưa ra cùng; doi: chỉ dùng các từ này làm phương án sai; loai: dạng bài được dùng} 
+   np (Movers) = bảng ngữ pháp. "# tên | giải thích ngắn" mở mục, rồi mỗi dòng: câu có {đáp án} | nghĩa | 2 đáp án sai. Hai câu đầu của mục làm ví dụ ở thẻ. */
+window.taoBai = function (ma, bang, them, np, bo) {
   them = them || {};
   var nhom = [], tu = [], g;
   bang.trim().split("\n").forEach(function (d) {
     d = d.trim(); if (!d) return;
     if (d[0] === "#") { var n = d.slice(1).split("|"); g = ma + "-" + n[0].trim(); nhom.push([g, n[1].trim()]); return; }
-    var c = d.split("|").map(function (x) { return x.trim(); }), t = them[c[0]] || {}, k = c[3], w = c[0], vi = c[2];
-    var dung = t.dung || (k[0] === "a" ? "This is " + (/^[aeiou]/i.test(w) ? "an " : "a ") : k === "s" ? "These are " : "This is ") + w + ".";
+    var c = d.split("|").map(function (x) { return x.trim(); }), t = them[c[0]] || {}, k = c[3], w = c[0], vi = c[2], n = k[0] === "~" && k.slice(1).split("~");
+    var dung = t.dung || (n ? n[0] + " " : k[0] === "a" ? "This is " + (/^[aeiou]/i.test(w) ? "an " : "a ") : k === "s" ? "These are " : "This is ") + w + ".";
     tu.push({ w: w, ipa: c[1], vi: vi, g: g, pic: { h: c[4] }, cohinh: c[5][0] === "*", cau: c[5].replace(/^\*/, ""), cauvi: c[6], nhieu: c[7].split(",").map(function (x) { return x.trim(); }),
-      dung: dung, dungvi: t.dungvi || "Đây là " + vi + ".", sai: function (x) { return t.sai || x.dung; }, tranh: t.tranh || [], doi: t.doi, loai: t.loai });
+      dung: dung, dungvi: t.dungvi || (n ? n[1] : "Đây là") + " " + vi + ".", sai: function (x) { return t.sai || x.dung; }, tranh: t.tranh || [], doi: t.doi, loai: t.loai });
   });
-  var bai = { ma: ma, nhom: nhom, tu: tu };
+  var bai = { ma: ma, nhom: nhom, tu: tu, bo: bo, np: [], npmuc: [] }, m;
+  (np || "").trim().split("\n").forEach(function (d) {
+    d = d.trim(); if (!d) return;
+    var c = d.replace(/^#/, "").split("|").map(function (x) { return x.trim(); });
+    if (d[0] === "#") { bai.npmuc.push(m = { ten: c[0], ghi: c[1], vd: [] }); return; }
+    if (m.vd.length < 2) m.vd.push([c[0].replace(/[{}]/g, ""), c[1]]);
+    bai.np.push({ id: ma + "-np" + bai.np.length, np: true, w: /\{(.+?)\}/.exec(c[0])[1], g: "np", cau: c[0], cauvi: c[1], nhieu: c[2].split(",").map(function (x) { return x.trim(); }), loai: ["dien"], ghi: m.ten + ": " + m.ghi });
+  });
   (window.CAC_BAI = window.CAC_BAI || []).push(bai);
   window.BAI = bai;
 };
