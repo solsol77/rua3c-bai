@@ -1,0 +1,55 @@
+:root{--navy:#2b2d6e;--soft:#eef0ff;--yel:#ffc531;--ok:#1f8a5b;--okbg:#e0f5ea;--no:#c2413a;--nobg:#fdeae8;--text:#14183a;--mut:#5a6083;--line:#cfd4f2}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f5fd;color:var(--text);font:18px/1.45 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;padding-bottom:40px}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.hero{background:var(--navy);color:#fff;padding:12px 16px 14px}
+.hero .in,.wrap{max-width:820px;margin:0 auto}
+.hero a{color:#fff;opacity:.85;font-size:15px;text-decoration:none}
+.hero .ten{display:flex;align-items:center;gap:12px;margin-top:8px}
+.hero img{width:56px;height:56px;border-radius:50%;border:3px solid #fff;background:#fff;object-fit:cover;flex:none}
+.hero h1{margin:0;font-size:23px;line-height:1.2}.hero p{margin:2px 0 0;color:#dfe5ff;font-size:15px}
+.wrap{padding:14px 16px}
+.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.tabs button{border:0;border-radius:999px;padding:9px 16px;background:#fff;color:var(--navy);font-weight:700;font-size:16px}
+.tabs button.on{background:var(--navy);color:#fff}
+#cham{margin-left:auto}#cham.on{background:var(--yel);color:var(--text)}
+.luu{background:#fff4d1;border-radius:12px;padding:10px 14px;font-size:15px;margin:0 0 14px}
+h2{color:var(--navy);font-size:20px;margin:18px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px}
+.the{border:0;background:#fff;border-radius:18px;padding:12px;text-align:center;box-shadow:0 3px 10px rgba(30,32,90,.08)}
+.the .pic{height:104px}.the b{display:block;font-size:21px;color:var(--navy);margin-top:6px}
+.the i{font-style:normal;color:var(--mut);font-size:15px;display:block}.the span.vi{font-weight:600;font-size:16px}
+.pic{display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:center}
+.pic img,.pic svg{width:100%;height:100%;max-width:200px;object-fit:contain}
+.pic.dem img{width:18%;height:auto;max-height:48%}
+.pic.dem.it img{width:23%;max-height:70%}
+.box{background:#fff;border-radius:20px;padding:18px;box-shadow:0 3px 14px rgba(30,32,90,.1)}
+.giua{text-align:center}
+.nut{border:0;border-radius:14px;padding:13px 22px;background:var(--navy);color:#fff;font-weight:700;margin:5px}
+.nut.phu{background:var(--soft);color:var(--navy)}.nut:disabled{opacity:.4;cursor:default}
+.dau{display:flex;justify-content:space-between;color:var(--mut);font-size:15px}
+.bar{height:10px;background:var(--soft);border-radius:9px;overflow:hidden;margin:6px 0 12px}.bar i{display:block;height:100%;width:0;background:var(--yel);transition:width .3s}
+.viec{font-weight:700;color:var(--navy);margin:0 0 10px}
+#de .pic{height:170px;margin:0 auto 10px;max-width:380px}
+#de .cau{font-size:23px;text-align:center;margin:8px 0 14px}
+.trong{display:inline-block;min-width:80px;border-bottom:3px solid var(--navy)}
+.chon{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chon button{border:2px solid var(--line);background:#fff;border-radius:16px;padding:12px;font-size:20px;font-weight:600;min-height:58px}
+.chon button .pic{height:104px}
+.chon.ba{grid-template-columns:repeat(3,1fr)}
+.chon button.ok{background:var(--okbg);border-color:var(--ok)}.chon button.no{background:var(--nobg);border-color:var(--no)}
+.o,.chu{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:10px 0}
+.o button,.chu button{width:46px;height:52px;border-radius:12px;border:2px solid var(--line);background:#fff;font-size:24px;font-weight:700;padding:0}
+.o button{border-style:dashed;background:var(--soft)}.o u{width:14px}
+.chu button:disabled{visibility:hidden}
+.fb{margin-top:14px;border-radius:14px;padding:12px 14px}.fb.ok{background:var(--okbg)}.fb.no{background:var(--nobg)}
+.fb p{margin:4px 0}.fb .ipa{color:var(--mut)}
+.loa{border:0;background:var(--soft);border-radius:50%;width:40px;height:40px;font-size:18px;padding:0}
+.tiep{text-align:right;margin-top:10px}
+.diem{font-size:46px;font-weight:800;color:var(--navy);margin:4px 0}
+.on-lai{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.on-lai span{background:var(--soft);border-radius:10px;padding:4px 12px;font-size:16px}
+.chan{color:var(--mut);font-size:13px;margin-top:26px}
+[hidden]{display:none!important}
+@media(max-width:480px){.tabs button{padding:9px 12px;font-size:15px}.grid{grid-template-columns:1fr 1fr}.chon.ba{gap:7px}.chon.ba button{font-size:17px;padding:8px 4px}#de .pic{height:140px}}
