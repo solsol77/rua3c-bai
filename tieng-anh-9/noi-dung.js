@@ -55,11 +55,11 @@ I don't understand {why he left} the village. | Tớ không hiểu vì sao anh �
 # Cụm động từ | động từ + giới từ hoặc trạng từ, mang nghĩa mới
 She {takes care of} her little brother. | Bạn ấy chăm sóc em trai. | takes care, takes care for
 Turn {off} the lights before you leave. | Tắt đèn trước khi đi. | on, of`,
-    { electrician: { dung: "This is an electrician.", dungvi: "Đây là thợ điện." }, "making conical hats": { dung: "She is making conical hats.", dungvi: "Cô ấy đang làm nón lá." } });
+    { electrician: { dung: "This is an electrician.", dungvi: "Đây là thợ điện." }, "making conical hats": { dung: "This person is making conical hats.", dungvi: "Người này đang làm nón lá." } });
 
   U(2, `
 # canh | Cảnh thành phố
-skyscraper | /ˈskaɪskreɪpə/ | nhà chọc trời | a | thaplon | *A {skyscraper} has more than forty floors. | Nhà chọc trời có hơn bốn mươi tầng. | metro, litter
+skyscraper | /ˈskaɪskreɪpə/ | nhà chọc trời | a | nhachoctroi | *A {skyscraper} has more than forty floors. | Nhà chọc trời có hơn bốn mươi tầng. | metro, litter
 construction site | /kənˈstrʌkʃn saɪt/ | công trường xây dựng | a | congtruong | *The {construction site} next to my house is noisy all day. | Công trường cạnh nhà tớ ồn suốt ngày. | metro, park
 concrete jungle | /ˌkɒŋkriːt ˈdʒʌŋɡl/ | rừng bê tông | a | rung-betong | *With no trees, the city becomes a {concrete jungle}. | Không có cây xanh, thành phố thành rừng bê tông. | metro, playground
 metro | /ˈmetrəʊ/ | tàu điện ngầm | a | ga-metro | *The {metro} runs under the ground. | Tàu điện ngầm chạy dưới lòng đất. | skyscraper, plane
