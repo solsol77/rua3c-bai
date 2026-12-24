@@ -209,7 +209,7 @@ window.TOAN = (function () {
     var tua = function (t, p) { $("tenbai").innerHTML = t; $("phubai").innerHTML = p; };
     if (!C || !C.san) {
       tua("Toán lớp " + L.lop, "Chọn " + (L.lop < 6 ? "chủ đề" : "chương") + " muốn học"); $("lui").href = "../"; $("lui").textContent = "← Chọn lớp khác";
-      $("app").innerHTML = '<div class="dsch">' + L.chuong.map(function (x, i) { var t = '<span class="ic1">' + x.bt + "</span><span><b>" + (x.gop && L.lop > 5 ? "" : (i + 1) + ". ") + x.ten + "</b><small>" + (x.san ? x.phu || "Câu hỏi trộn từ các " + (L.lop < 6 ? "chủ đề" : "chương") + " đã học" : "Đang soạn") + "</small></span>"; return x.san ? '<a href="?c=' + (i + 1) + '">' + t + "</a>" : "<div>" + t + "</div>"; }).join("") + "</div>";
+      $("app").innerHTML = '<div class="dsch">' + L.chuong.map(function (x, i) { var t = '<span class="ic1">' + x.bt + "</span><span><b>" + (x.gop && L.lop > 5 ? "" : (i + 1) + ". ") + x.ten + "</b><small>" + (x.san ? x.phu || (x.gop ? "Câu hỏi trộn từ các " + (L.lop < 6 ? "chủ đề" : "chương") + " đã học" : "Thẻ ghi nhớ · phiếu 10 câu · trò chơi") : "Đang soạn") + "</small></span>"; return x.san ? '<a href="?c=' + (i + 1) + '">' + t + "</a>" : "<div>" + t + "</div>"; }).join("") + "</div>";
       return;
     }
     document.title = C.ten + " – Toán lớp " + L.lop; tua(C.bt + " " + C.ten, "Toán lớp " + L.lop + " · " + (C.phu || "câu hỏi trộn nhiều " + (L.lop < 6 ? "chủ đề" : "chương")));
