@@ -15,14 +15,13 @@
     fetch(DIA_CHI, {method: "POST", mode: "no-cors", credentials: "omit", keepalive: true, body: trang}).catch(function () {});
   } catch (e) {}
 })();
-// Nuôi thú: trang bài học của các lớp trong LOP tự nạp nuoi-thu/thu.js để tính phút học.
+// Nuôi thú: mọi trang bài học tự nạp nuoi-thu/thu.js để tính phút học.
 // Máy nào chưa nhận thú thì không nạp gì. Trang có tên khác thì đặt window.RUA_HOC = {lop: 6, mon: 0} trước dem.js (mon: 0 Tiếng Anh, 1 Toán).
 (function () {
-  var LOP = [2, 6];
   try {
     if (!localStorage.getItem("rua3c-thu")) return;
-    var p = location.pathname, a = /\/tieng-anh-(\d+)\//.exec(p), t = /\/toan\/lop-(\d+)\//.exec(p), o = window.RUA_HOC || (a ? {lop: +a[1], mon: 0} : t ? {lop: +t[1], mon: 1} : null);
-    if (!o || LOP.indexOf(o.lop) < 0) return;
+    var p = location.pathname, a = /\/tieng-anh-(\d+)\//.exec(p), t = /\/toan\/lop-(\d+)\//.exec(p), o = window.RUA_HOC || (a ? {lop: +a[1], mon: 0} : t ? {lop: +t[1], mon: 1} : /\/(phonics|starters|movers|ioe|destination-b1)\/(?!$|index)/.test(p) ? {mon: 0} : null);
+    if (!o) return;
     var goc = document.currentScript.src.replace(/dem\.js.*$/, "nuoi-thu/"), s = document.createElement("script");
     s.src = goc + "thu.js"; s.onload = function () { THU.gan({lop: o.lop, mon: o.mon, goc: goc}); }; document.head.appendChild(s);
   } catch (e) {}

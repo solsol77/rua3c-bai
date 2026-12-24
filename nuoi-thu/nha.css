@@ -40,3 +40,9 @@
 summary{font-weight:700;min-height:32px;cursor:pointer}.xemthu{border:3px dashed var(--vang)}.xemthu .nut{font-size:15px;padding:8px 14px}
 .vats small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.tho,.chop,.taytrai,.trung,.den,.bot,.lua,.nhun,.lac,.lac3,.hien{animation:none!important}}
+.banphu{position:absolute;bottom:9%;left:-3%;width:36%;height:46%;border:0;background:none;padding:0}.banphu.phai{left:auto;right:-3%}.banphu svg{width:100%;height:100%;overflow:visible}#canh.nhoxiu .banphu{display:none}
+#canh:has(.banphu) .conthu{height:72%}
+.canha{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.canha button{border:3px solid var(--vien);background:var(--nhat);border-radius:16px;padding:6px 2px;line-height:1.25;opacity:1}.canha .on{border-color:var(--vang)}.canha svg{height:86px;width:100%;display:block}.canha b,.canha small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.canha small{font-size:13px;color:var(--mo)}.canha i{font-style:normal;font-size:46px;height:86px;display:grid;place-items:center}.canha .them{border-style:dashed}.canha .them:not(:disabled){border-color:var(--ok);background:var(--okn)}
+.olop{display:block;font-weight:600;margin:6px 0 12px}.olop select{font:700 18px system-ui,sans-serif;padding:7px 10px;min-height:44px;border-radius:12px;border:2px solid var(--vien);background:var(--the);color:var(--chu);margin-left:6px}
+.conthu,.banphu{pointer-events:none}.conthu svg *,.banphu svg *{pointer-events:auto}   /* chỉ chạm trúng thú mới tính, để bấm được con đứng sau */
+.canha b{font-size:16px}.xl{margin:10px 0 0;gap:6px}.xl button{padding:6px 9px;font-size:15px}
