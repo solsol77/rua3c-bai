@@ -1,6 +1,6 @@
 /* Đóng vai: bé chọn một vai, nghe mẫu, thu từng câu của mình, rồi xem cả màn với giọng thật của bé.
    Dùng lõi tro-choi/choi.js (sao, người chơi), cảnh và hình ở truyen/canh.js, thu giọng ở thu-am.js.
-   Mỗi đoạn: DONGVAI.push({ ma, ten, vi, bt, mau, ta, canh: hàm vẽ cảnh, giong: true nếu đã có file giọng,
+   Mỗi đoạn: DONGVAI.push({ ma, ten, vi, bt, mau, ta, canh: hàm vẽ cảnh,
      vai: [{ten, hinh, dat: [x, y, rộng, {…}], anh: hình ở nút chọn vai}] (đúng 2 vai, vai 0 đứng trái),
      loi: [câu] })
    Câu: { v: vai 0|1, t: lời tiếng Anh, n: nghĩa, m: mẹo nói, gy: việc cần nói (lớp 6 trở lên, khi tắt lời), vat: đồ vật thêm vào cảnh từ câu này,
@@ -19,10 +19,10 @@
     var ds = speechSynthesis.getVoices().filter(function (x) { return /^en[-_]/i.test(x.lang); }), gb = ds.filter(function (x) { return /GB/i.test(x.lang); }), us = ds.filter(function (x) { return /US/i.test(x.lang); });
     ds = gb.concat(us); return { g: ds[v] || ds[0], cao: ds.length > 1 ? 1 : v ? 0.8 : 1.15 };
   }
-  /* tên file giọng tạo sẵn: giong/<mã đoạn>/<vai>-<lời>.mp3; đoạn có giong: true mới dùng, thiếu file thì máy tự đọc */
+  /* tên file giọng tạo sẵn: giong/<mã đoạn>/<vai>-<lời>.mp3; chỉ dùng cho đoạn có trong co-giong.js, file lỗi thì máy tự đọc */
   var tep = function (t, v) { return "giong/" + S.ma + "/" + v + "-" + t.toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + ".mp3"; };
   function noi(t, v, cham, done, tu) {
-    if (!S.giong || tu || C.tat) return may(t, v, cham, done);
+    if (window.GIONG.indexOf(S.ma) < 0 || tu || C.tat) return may(t, v, cham, done);
     var s = ++chay, xong = false, het = function (hong) { if (xong || s !== chay) return; xong = true; if (hong) return may(t, v, cham, done); if (am.duration) dai[v + t] = am.duration * 1000; if (done) done(); };
     if (C.coLoa) speechSynthesis.cancel(); tatAm(); am.src = tep(t, v); am.playbackRate = cham ? 0.7 : 1; am.onended = function () { het(); }; am.onerror = function () { het(true); };
     var p = am.play(); if (p) p.catch(function (e) { if (e.name !== "AbortError") het(true); });
