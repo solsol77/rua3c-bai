@@ -29,6 +29,7 @@
     C.DANG.toan = { viec: "", muc: true, ve: veToan }; C.DANG.buoc = { viec: "", muc: true, ve: veToan }; C.DANG.bancung.viec = "Bắn rơi 3 đáp án sai";
     T.tro = [{ ma: "tron", ten: "Chơi trộn 10 câu", bt: be ? "🎲" : "🎯", mau: be ? "#ffd84d" : "#ffc531", ta: "Đủ dạng trong " + chu + ", có câu bất ngờ", dang: ["toan"] },
       { ma: "heo", ten: "Heo ăn trái cây", bt: "🐷", mau: "#ffd0dc", ta: "Bụng heo hiện đề, cho heo ăn đúng trái mang đáp án", dau: "🕹️ Trò kinh điển" },
+      { ma: "camap", ten: "Cá mập gõ số", bt: "🦈", mau: "#bfe3ff", ta: "Gõ đáp án trước khi cá mập bơi tới" },
       { ma: "bantrung", ten: "Bắn trứng", bt: "🥚", mau: "#ffe08a", ta: "Ngắm, bắn vỡ chùm trứng đúng đáp án" },
       { ma: "coc", ten: "Cóc bắn trứng", bt: "🐸", mau: "#c4e8b4", ta: "Chặn chuỗi trứng bò về hang" },
       { ma: "xepgach", ten: "Xếp gạch rơi", bt: "🧱", mau: "#ffc9a3", ta: "Đưa đáp án vào đúng cột" },
@@ -39,6 +40,7 @@
     /* chương ít cặp phép tính ↔ kết quả: chỉ có lượt chơi trộn */
     var kq = {}; T.tu.forEach(function (x) { kq[x.w] = 1; });
     if (Object.keys(kq).length < 9) T.tro = T.tro.slice(0, 1);
+    if (T.tu.filter(C.goSo).length < 8) T.tro = T.tro.filter(function (t) { return t.ma !== "camap"; });   /* đáp án không gõ được bằng phím số */
     if (T.muc.buoc.length) T.tro.push({ ma: "buocsai", ten: "Tìm bước sai", bt: "🔍", mau: "#d9b8ff", ta: "Bài giải có đúng một dòng sai", dang: ["buoc"] });
     window.TRO = T;  tua(muc.ten, "Trò chơi Toán lớp " + L); C.mo();
   }
