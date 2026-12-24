@@ -103,6 +103,9 @@
     : L < 10 ? [tron(["dn", "dien", "loi"], "Định nghĩa, điền từ, tìm lỗi và một câu bất ngờ"), T.noicap, T.bong, T.giay, T.doantu, T.ochu, T.loi, T.ghep]
     : [tron(["dn", "dien", "loi", "cum", "ho", "canh"], "Định nghĩa, cụm từ, họ từ, tìm lỗi và câu bất ngờ"), T.noicap, T.bong, T.giay, { ma: "cumtu", ten: "Cụm từ, họ từ", bt: "🧲", mau: "#ffe08a", ta: "Từ nào đi với từ nào, dạng nào đúng", dang: ["cum", "ho", "canh"] },
       { ma: "doan", ten: "Điền đoạn văn", bt: "📄", mau: "#c4e8b4", ta: "Đoạn ngắn có 4 chỗ trống" }, T.doantu, T.ochu, T.loi, T.ghep];
+  /* năm trò kinh điển đứng ngay sau trò trộn */
+  var KD = [["bantrung", "Bắn trứng", "🥚", "#ffe08a", "Ngắm, bắn vỡ chùm trứng đúng từ"], ["coc", "Cóc bắn trứng", "🐸", "#c4e8b4", "Chặn chuỗi trứng bò về hang"], ["xepgach", "Xếp gạch rơi", "🧱", "#ffc9a3", "Đưa gạch vào đúng cột kẻo chồng cao"], ["daovang", "Đào vàng", "⛏️", "#ffd84d", "Thả móc chộp cục vàng đúng từ"], ["ran", "Rắn ăn chữ", "🐍", "#d3f3dc", "Ăn từng chữ cái để ghép thành từ"]].map(function (x) { return { ma: x[0], ten: x[1], bt: x[2], mau: x[3], ta: x[4] }; });
+  KD[0].dau = "🕹️ Trò kinh điển"; chung.tro[1].dau = be ? "🎈 Chơi với từ" : "🧠 Thử tài từ vựng"; chung.tro.splice.apply(chung.tro, [1, 0].concat(KD));
   window.TRO = chung; CHOI.mo();
 
   function danhSach() {

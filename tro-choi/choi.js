@@ -119,7 +119,7 @@ window.CHOI = (function () {
     if (T.chon) { T.chon(); return; }
     var p = C.p(), sao = function (n) { return '<span class="sm" aria-label="Cao nhất ' + n + ' sao">' + "★★★".slice(0, n) + "<i>" + "★★★".slice(n) + "</i></span>"; };
     man((meo() || "") + '<div class="tros">' + T.tro.map(function (t, i) {
-      return '<button class="tro' + (i ? "" : " chinh") + '" data-i="' + i + '"><span class="bt" style="background:' + t.mau + '">' + t.bt + "</span><span><b>" + t.ten + "</b><small>" + t.ta + "</small>" + sao(p.ky[T.ma + "/" + t.ma] || 0) + "</span></button>";
+      return (t.dau ? '<h3 class="dau">' + t.dau + "</h3>" : "") + '<button class="tro' + (i ? "" : " chinh") + '" data-i="' + i + '"><span class="bt" style="background:' + t.mau + '">' + t.bt + "</span><span><b>" + t.ten + "</b><small>" + t.ta + "</small>" + sao(p.ky[T.ma + "/" + t.ma] || 0) + "</span></button>";
     }).join("") + '</div><button class="tro goc" id="goc"><span class="bt">' + (C.be() ? "🎁" : "🎖️") + "</span><span><b>" + (C.be() ? "Góc của em" : "Thành tích") + "</b><small>" + (C.be() ? "Nhãn dán, cung và bộ sưu tập từ" : "Cấp độ, huy hiệu và bộ sưu tập từ") + '</small></span></button><p class="giua"><a class="cu" href="' + T.phieu + '">📝 Thẻ từ và phiếu 10 câu</a> <a class="cu" href="tro-choi.html">📚 Chọn unit khác</a></p>');
     [].forEach.call($("san").querySelectorAll("[data-i]"), function (b) { b.onclick = function () { mo(T.tro[+b.dataset.i]); }; });
     $("goc").onclick = goc;
