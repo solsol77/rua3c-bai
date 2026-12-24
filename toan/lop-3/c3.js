@@ -1,0 +1,31 @@
+/* Lớp 3, chủ đề 3: Làm quen với hình phẳng, hình khối */
+{
+const { d, S, Ch, Gi, DS, bang, dung, ng, mot, tron, ve, khoi, cn } = TOAN.D;
+const tron1 = (o) => ve(180, 170, { O: [90, 85], A: [90 - 65, 85], B: [90 + 65, 85], M: [90 + 46, 85 - 46] }, "OM" + (o ? " AB" : " OA OB"), { tron: [["O", 65]], ten: true, them: '<circle cx="90" cy="85" r="3.5" class="dd"/>', nhan: [] });
+const td = (n, g) => ve(260, 60, { A: [20, 22], M: [130, 22], B: [240, 22] }, "AB", { cham: true, nhan: [[75, 48, n], [185, 48, g]] });
+const goc = (x) => { const a = x * Math.PI / 180; return ve(190, 130, { O: [80, 105], A: [165, 105], B: [80 + 80 * Math.cos(a), 105 - 80 * Math.sin(a)] }, "OA OB", { goc: x === 90 ? [] : [["AOB", ""]], vuong: x === 90 ? ["AOB"] : [] }); };
+const K = { "khối lập phương": ["lapphuong", 8, 12, 6], "khối hộp chữ nhật": ["hop", 8, 12, 6] };
+TOAN.chuong(3, {
+  bai: ["Điểm ở giữa, trung điểm", "Hình tròn. Tâm, bán kính, đường kính", "Góc vuông, góc không vuông", "Tam giác, tứ giác, khối lập phương, khối hộp chữ nhật"],
+  the: [
+    { b: 0, ten: "Trung điểm", ghi: "M là trung điểm của AB khi M nằm giữa A, B và AM = MB.", hinh: td("4 cm", "4 cm") },
+    { b: 1, ten: "Hình tròn", ghi: "Tâm O. Bán kính là đoạn nối tâm với một điểm trên đường tròn (OA, OM). Đường kính đi qua tâm (AB). Đường kính <b>gấp đôi</b> bán kính.", hinh: tron1(1) },
+    { b: 2, ten: "Góc vuông", ghi: "Dùng ê ke để kiểm tra. Góc vuông có kí hiệu ô vuông nhỏ ở đỉnh.", hinh: goc(90) },
+    { b: 3, ten: "Hình chữ nhật, hình vuông", ghi: "Hình chữ nhật có 4 góc vuông, hai cạnh dài bằng nhau, hai cạnh ngắn bằng nhau. Hình vuông có 4 góc vuông và 4 cạnh bằng nhau." },
+    { b: 3, ten: "Khối lập phương, khối hộp chữ nhật", ghi: "Đều có <b>8 đỉnh, 12 cạnh, 6 mặt</b>.", hinh: khoi("hop") }
+  ],
+  dang: [
+    d("trungdiem", 0, () => { const a = ng(2, 9), b = Math.random() < .5 ? a : a + ng(1, 3); return DS("M là trung điểm của đoạn thẳng AB.", a === b, a === b ? "M nằm giữa A, B và AM = MB = " + a + " cm nên đúng." : "AM = " + a + " cm, MB = " + b + " cm không bằng nhau nên M không phải trung điểm.", { hinh: td(a + " cm", b + " cm") }); }),
+    d("nua", 0, () => { const a = ng(2, 20), x = Math.random() < .5; return S(x ? "Đoạn thẳng AB dài " + 2 * a + " cm, M là trung điểm của AB. Đoạn AM dài bao nhiêu xăng-ti-mét?" : "M là trung điểm của AB, AM dài " + a + " cm. Đoạn AB dài bao nhiêu xăng-ti-mét?", x ? a : 2 * a, x ? "AM bằng nửa AB: " + 2 * a + " : 2 = <b>" + a + "</b> (cm)." : "AB gấp đôi AM: " + a + " × 2 = <b>" + 2 * a + "</b> (cm).", { dv: "cm" }); }),
+    d("banduong", 1, () => { const r = ng(2, 30), x = Math.random() < .5; return S("Hình tròn có " + (x ? "bán kính " + r : "đường kính " + 2 * r) + " cm. " + (x ? "Đường kính" : "Bán kính") + " dài bao nhiêu xăng-ti-mét?", x ? 2 * r : r, x ? "Đường kính gấp đôi bán kính: " + r + " × 2 = <b>" + 2 * r + "</b> (cm)." : "Bán kính bằng nửa đường kính: " + 2 * r + " : 2 = <b>" + r + "</b> (cm).", { dv: "cm" }); }),
+    d("goiten", 1, () => { const v = mot([["Đoạn thẳng OM gọi là gì?", "Bán kính"], ["Đoạn thẳng AB gọi là gì?", "Đường kính"], ["Điểm O gọi là gì?", "Tâm"], ["Đoạn thẳng OA gọi là gì?", "Bán kính"]]); return Ch(v[0], v[1], ["Bán kính", "Đường kính", "Tâm", "Cạnh"].filter(x => x !== v[1]), "O là tâm; OA, OB, OM là bán kính; AB đi qua tâm O là đường kính.", { hinh: tron1(1) }); }),
+    d("goc", 2, () => { const x = mot([90, 90, 45, 60, 120, 135, 75]); return Gi("Góc đỉnh O; cạnh OA, OB là góc gì?", ["Góc vuông", "Góc không vuông"], x === 90 ? "Góc vuông" : "Góc không vuông", x === 90 ? "Góc này khớp với góc vuông của ê ke." : "Đặt ê ke vào thấy góc này " + (x < 90 ? "hẹp" : "rộng") + " hơn góc vuông.", { hinh: goc(x) }); }),
+    bang("demgoc", 2, [["Hình vuông có mấy góc vuông?", "4 góc", ["1 góc", "2 góc", "3 góc"], "Cả 4 góc của hình vuông đều vuông."], ["Hình chữ nhật có mấy góc vuông?", "4 góc", ["1 góc", "2 góc", "3 góc"], "Cả 4 góc của hình chữ nhật đều vuông."], ["Lúc mấy giờ thì hai kim đồng hồ tạo thành góc vuông?", "3 giờ", ["6 giờ", "12 giờ", "1 giờ"], "Lúc 3 giờ (và 9 giờ) hai kim tạo thành góc vuông."], ["Dụng cụ nào dùng để kiểm tra góc vuông?", "Ê ke", ["Com pa", "Bút chì", "Cân"], "Ê ke có sẵn một góc vuông."], ["Dụng cụ nào dùng để vẽ hình tròn?", "Com pa", ["Ê ke", "Thước thẳng", "Cân"], "Com pa giữ khoảng cách từ tâm không đổi."]]),
+    d("khoi", 3, () => { const k = mot(Object.keys(K)), i = ng(1, 3), t = ["", "đỉnh", "cạnh", "mặt"][i]; return S(k[0].toUpperCase() + k.slice(1) + " có mấy " + t + "?", K[k][i], "Có 8 đỉnh, 12 cạnh, 6 mặt.", { hinh: khoi(K[k][0]) }); }),
+    d("canhhinh", 3, () => { const a = ng(6, 20), b = ng(2, a - 1), x = Math.random() < .5; return S("Hình chữ nhật ABCD có AB = " + a + " cm, BC = " + b + " cm. Cạnh " + (x ? "CD" : "AD") + " dài bao nhiêu xăng-ti-mét?", x ? a : b, "Hai cạnh đối diện của hình chữ nhật bằng nhau: " + (x ? "CD = AB = <b>" + a : "AD = BC = <b>" + b) + "</b> cm.", { dv: "cm", hinh: ve(230, 140, { A: [30, 25], B: [200, 25], C: [200, 115], D: [30, 115] }, "AB BC CD DA", { vuong: ["DAB"] }) }); }),
+    dung("dshinh", 3, [["Hình vuông có 4 cạnh bằng nhau.", true, "Hình vuông có 4 góc vuông và 4 cạnh bằng nhau."], ["Hình chữ nhật nào cũng có 4 cạnh bằng nhau.", false, "Hình chữ nhật có hai cạnh dài và hai cạnh ngắn."], ["Hình tam giác có 3 đỉnh, 3 cạnh, 3 góc.", true, "Đúng, đếm trên hình là thấy."], ["Hình tứ giác có 5 cạnh.", false, "Hình tứ giác có 4 cạnh."], ["Các mặt của khối lập phương đều là hình vuông.", true, "Khối lập phương có 6 mặt là hình vuông."], ["Trong một hình tròn, các bán kính đều bằng nhau.", true, "Mọi điểm trên đường tròn cách đều tâm."], ["Bán kính dài gấp đôi đường kính.", false, "Ngược lại: đường kính gấp đôi bán kính."], ["Đường kính luôn đi qua tâm hình tròn.", true, "Đường kính nối hai điểm trên đường tròn và đi qua tâm."]]),
+    d("hopque", 3, () => { const a = ng(2, 9); return S("Dùng các que tre dài " + a + " cm làm một khung khối lập phương, mỗi cạnh một que. Cần tất cả bao nhiêu xăng-ti-mét que?", 12 * a, "Khối lập phương có 12 cạnh: " + a + " × 12 = <b>" + 12 * a + "</b> (cm).", { dv: "cm" }); }, true)
+  ],
+  cap: () => { const r = []; for (let a = 2; a < 25; a++) r.push([2 * a + " cm", "Bán kính " + a + ", đường kính?", "d"], [a + " cm", "Đường kính " + 2 * a + ", bán kính?", "d"]); return r; }
+});
+}
