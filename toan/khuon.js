@@ -21,7 +21,7 @@ window.TOAN = (function () {
   var tron = A.tron = function (a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = ng(0, i), t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
   /* số khác 0 trong khoảng */
   A.nk = function (a, b) { var n; do { n = ng(a, b); } while (!n); return n; };
-  A.so = function (n) { return String(n).replace("-", "−").replace(".", ","); };
+  A.so = function (n) { return String(n).replace("-", "−").replace(".", ",").replace(/^(−?)(\d{4,})/, function (_, d, s) { return d + s.replace(/\B(?=(\d{3})+$)/g, "\u00a0"); }); };   /* 12 345,6 */
   A.ng1 = function (n) { return n < 0 ? "(" + A.so(n) + ")" : A.so(n); };                              /* số âm thì đóng ngoặc */
   /* 3 đáp án sai: lấy lần lượt các ứng viên khác nhau và khác đáp án */
   A.sai = function (dap, ds, n) { var r = []; ds.forEach(function (x) { x = String(x); if (r.length < (n || 3) && x !== String(dap) && r.indexOf(x) < 0) r.push(x); }); return r; };
@@ -173,7 +173,7 @@ window.TOAN = (function () {
       var bam = function (p) {
         if (p === "xoa") go = go.slice(0, -1); else if (p === "−") go = go[0] === "−" ? go.slice(1) : "−" + go;
         else if (p === "nop") { if (!/\d/.test(go)) return; document.removeEventListener("keydown", phim); var so = function (s) { return parseFloat(String(s).replace("−", "-").replace(",", ".")); }, ok = so(go) === so(q.dap); tl.querySelector(".kqua").classList.add(ok ? "ok" : "no"); tl.querySelector(".phimso").remove(); return het(ok); }
-        else if (go.replace(/\D/g, "").length < 7 && !(p === "," && (go.indexOf(",") >= 0 || !/\d/.test(go)))) go += p;
+        else if (go.replace(/\D/g, "").length < 10 && !(p === "," && (go.indexOf(",") >= 0 || !/\d/.test(go)))) go += p;
         hien();
       };
       var phim = function (e) { if (!tl.isConnected || !tl.querySelector(".phimso")) return document.removeEventListener("keydown", phim); var p = /^\d$/.test(e.key) ? e.key : { Backspace: "xoa", Enter: "nop", "-": lop < 6 ? "" : "−", ",": lop < 5 ? "" : ",", ".": lop < 5 ? "" : "," }[e.key]; if (p) { e.preventDefault(); bam(p); } };

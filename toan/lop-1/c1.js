@@ -22,7 +22,7 @@ TOAN.chuong(1, {
     d("lientruoc", 2, () => { const n = ng(1, 9), s = Math.random() < .5; return S("Số nào đứng ngay " + (s ? "sau" : "trước") + " số " + n + "?", s ? n + 1 : n - 1, "Đếm: " + (n - 1) + ", " + n + ", " + (n + 1) + "."); }),
     d("daythieu", 2, () => { const a = ng(0, 7), k = ng(1, 2), t = [0, 1, 2, 3].map(i => a + i); return S(t.map((x, i) => i === k ? "?" : x).join(", "), t[k], "Đếm lần lượt: " + t.join(", ") + ".", { viec: "Tìm số còn thiếu" }); }),
     xep("xep", 2, () => ng(0, 10), "Đếm từ 0, số nào đọc trước thì bé hơn."),
-    d("lonnhat", 2, () => { const t = tron([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]).slice(0, 4), l = Math.random() < .5, k = Math[l ? "max" : "min"](...t); return Ch("Số nào " + (l ? "lớn" : "bé") + " nhất?", k, t.filter(x => x !== k), "Xếp từ bé đến lớn: " + t.slice().sort((a, b) => a - b).join(", ") + "."); }),
+    d("lonnhat", 2, () => { const t = tron([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]).slice(0, 4), l = Math.random() < .5, k = Math[l ? "max" : "min"](...t); return Ch("Số nào " + (l ? "lớn" : "bé") + " nhất trong các số " + t.join(", ") + "?", k, t.filter(x => x !== k), "Xếp từ bé đến lớn: " + t.slice().sort((a, b) => a - b).join(", ") + "."); }),
     d("mayvamay", 3, () => { const n = ng(3, 10), a = ng(1, n - 1); return S(n + " gồm " + a + " và mấy?", n - a, "Có " + n + ", tách ra " + a + " thì còn " + (n - a) + ".", { hinh: TOAN.khung10(a, n - a) }); })
   ],
   cap: () => { const r = []; for (let n = 0; n <= 10; n++) { r.push([ti(n), "số " + CHU[n], "s"]); if (n && n < 10) r.push([ti(n), "đứng giữa " + (n - 1) + " và " + (n + 1), "s"]); } return r; }

@@ -17,7 +17,7 @@ TOAN.chuong(8, {
     tinh("tru1", 2, t1), tinh("tru2", 2, t2), dst("dstru", 2, t2), ss("ss", 2, () => { const [a, o, b] = mot([c2, t2])(), v = o === "+" ? a + b : a - b, c = Math.max(0, v + mot([0, 1, -1, 10, -10])); return [pt(a, o, b), v, ti(c), c]; }),
     d("them", 3, () => { const [a, , b] = c2(), v = mot(DO), [x, y] = hai(); return S(x + " có " + a + " " + v + ", " + y + " có " + b + " " + v + ". Hỏi hai bạn có tất cả bao nhiêu " + v + "?", a + b, "Có tất cả thì cộng: " + pt(a, "+", b) + " = <b>" + (a + b) + "</b>.", { dv: v }); }),
     d("bot", 3, () => { const [a, , b] = t2(), v = mot(DO), [x] = hai(); return S(x + " có " + a + " " + v + ", " + x + " cho bạn " + b + " " + v + ". Hỏi " + x + " còn lại bao nhiêu " + v + "?", a - b, "Còn lại thì trừ: " + pt(a, "-", b) + " = <b>" + (a - b) + "</b>.", { dv: v }); }),
-    d("ba", 3, () => { const a = ng(2, 5) * 10, b = ng(1, 3) * 10, c = ng(1, 4) * 10; return S(a + " + " + b + " − " + c + " = ?", a + b - c, "Tính từ trái sang phải: " + a + " + " + b + " = " + (a + b) + ", rồi " + (a + b) + " − " + c + " = <b>" + (a + b - c) + "</b>."); }, true)
+    d("ba", 3, () => { const a = ng(3, 5) * 10, b = ng(1, 4) * 10, c = ng(1, 4) * 10; return S(a + " + " + b + " − " + c + " = ?", a + b - c, "Tính từ trái sang phải: " + a + " + " + b + " = " + (a + b) + ", rồi " + (a + b) + " − " + c + " = <b>" + (a + b - c) + "</b>."); }, true)
   ],
   cap: () => cap(Array.from({ length: 50 }, () => mot([c1, c2, t1, t2])()))
 });
