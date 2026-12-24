@@ -1,0 +1,122 @@
+/* Dạng câu và hình dùng chung cho các lớp. Nạp sau khuon.js, trước cN.js. Trong cN.js: const {…} = TOAN.D.
+   d(id, bài, hàm tạo câu, khó?) = một dạng. Hàm tạo câu dùng S(đề, đáp số, giải, thêm) hoặc Ch(đề, đáp án, [sai], giải, thêm); thêm = {dv, hinh, viec}. */
+TOAN.D = (function (A) {
+  const { ng, nk, mot, tron, so } = A, D = { ng, nk, mot, tron, so, ng1: A.ng1, dt: A.dt, tri: A.tri, bbt: A.bbt, doThi: A.doThi, svg: A.svg, trucSo: A.trucSo, khung10: A.khung10, soDo: A.soDo }, abs = Math.abs, lop = () => TOAN_LOP.lop;
+  const tron6 = D.tron6 = x => Math.round(x * 1e6) / 1e6;
+  /* số viết kiểu Việt Nam: 12 345,6 */
+  const ti = D.ti = n => { if (typeof n !== "number") return String(n); n = tron6(n); const [a, b] = String(abs(n)).split("."); return (n < 0 ? "−" : "") + (a.length > 3 ? a.replace(/\B(?=(\d{3})+$)/g, "\u00a0") : a) + (b ? "," + b : ""); };
+  D.ucln = (a, b) => b ? D.ucln(b, a % b) : abs(a); D.bcnn = (a, b) => abs(a * b) / D.ucln(a, b);
+  /* phân số a/b dạng $\f{a}{b}$; rg = rút gọn */
+  D.ps = (a, b) => (a < 0 !== b < 0 && a ? "$-" : "$") + "\\f{" + abs(a) + "}{" + abs(b) + "}$";
+  D.rg = (a, b) => { const g = D.ucln(a, b); a /= g; b /= g; if (b < 0) { a = -a; b = -b; } return b === 1 ? "$" + a + "$" : D.ps(a, b); };
+  D.gt = (a, b) => a > b ? "&gt;" : a < b ? "&lt;" : "=";
+
+  const d = D.d = (id, b, tao, kho) => ({ id, b, tao, kho: !!kho });
+  const S = D.S = (de, dap, giai, o) => Object.assign({ k: "so", de, dap: typeof dap === "number" ? String(tron6(dap)).replace(".", ",") : dap, giai }, o);
+  /* đáp án sai: bỏ trùng, thiếu thì thêm số lân cận */
+  const Ch = D.Ch = (de, dap, nhieu, giai, o) => {
+    const v = ti(dap), r = []; nhieu.concat(typeof dap === "number" ? [dap + 1, dap - 1, dap + 2, dap + 3, dap + 4].filter(x => dap < 0 || x >= 0 || nhieu.some(y => y < 0)) : []).forEach(x => { x = ti(x); if (r.length < 3 && x !== v && r.indexOf(x) < 0) r.push(x); });
+    return Object.assign({ k: "chon", de, dap: v, nhieu: r, giai }, o);
+  };
+  const Gi = D.Gi = (de, ds, dap, giai, o) => Object.assign({ k: "chon", giu: true, ds, de, dap, giai }, o);   /* giữ thứ tự lựa chọn */
+  const DS = D.DS = (de, dap, giai, o) => Object.assign({ k: "ds", de, dap, giai }, o);
+  const X = D.X = (de, ds, giai, o) => Object.assign({ k: "xep", de, ds: ds.slice().sort((a, b) => a - b), giai }, o);
+  /* ngân hàng câu soạn sẵn: [đề, đáp án, [sai], giải, hình] và [câu, đúng?, giải] */
+  D.bang = (id, b, ds, kho) => d(id, b, () => { const x = mot(ds); return Ch(x[0], x[1], x[2], x[3] || "", x[4] ? { hinh: x[4] } : {}); }, kho);
+  D.dung = (id, b, ds, kho) => d(id, b, () => { const x = mot(ds); return DS(x[0], x[1], x[2]); }, kho);
+
+  /* ---- bốn phép tính ---- */
+  const nhan = () => lop() < 6 ? "×" : "·";
+  D.pt = (a, o, b) => ti(a) + " " + (o === "*" ? nhan() : o === "-" ? "−" : o === "/" ? ":" : o) + " " + (b < 0 ? "(" + ti(b) + ")" : ti(b));
+  const tinh = D.tinhra = (a, o, b) => tron6(o === "+" ? a + b : o === "-" ? a - b : o === "*" ? a * b : a / b);
+  const HANG = ["đơn vị", "chục", "trăm", "nghìn", "chục nghìn", "trăm nghìn", "triệu", "chục triệu", "trăm triệu"], cs = (n, i) => Math.floor(n / Math.pow(10, i)) % 10;
+  const gtinh = D.gtinh = (a, o, b) => {
+    const r = tinh(a, o, b), kq = "<br>Vậy " + D.pt(a, o, b) + " = <b>" + ti(r) + "</b>."; let t = [], nho = 0, i;
+    if ([a, b, r].some(x => x % 1)) {   /* số thập phân */
+      if (o === "+" || o === "-") return "Đặt dấu phẩy thẳng cột với dấu phẩy, rồi " + (o === "+" ? "cộng" : "trừ") + " như số tự nhiên." + kq;
+      if (o === "*") { const l = x => (String(tron6(x)).split(".")[1] || "").length, n = l(a) + l(b), m = Math.round(a * Math.pow(10, l(a))), p = Math.round(b * Math.pow(10, l(b))); return "Nhân như số tự nhiên: " + ti(m) + " × " + ti(p) + " = " + ti(m * p) + ". Hai thừa số có tất cả " + n + " chữ số ở phần thập phân nên tách " + n + " chữ số từ phải sang." + kq; }
+      return "Chuyển dấu phẩy để số chia là số tự nhiên rồi chia." + kq + "<br>Thử lại: " + D.pt(r, "*", b) + " = " + ti(a) + ".";
+    }
+    if (o === "+") {
+      if (r <= 20) { const l = Math.max(a, b), n = Math.min(a, b); return l < 10 && r > 10 ? "Tách " + n + " thành " + (10 - l) + " và " + (n - 10 + l) + ". " + l + " + " + (10 - l) + " = 10, thêm " + (n - 10 + l) + " được " + r + "." + kq : "Bắt đầu từ " + l + ", đếm thêm " + n + "." + kq; }
+      for (i = 0; i < String(r).length; i++) { const x = cs(a, i), y = cs(b, i), s = x + y + nho; if (!(x + y) && nho) { t.push("Hàng " + HANG[i] + ": thêm 1 nhớ."); } else if (x + y || i < String(Math.max(a, b)).length) t.push("Hàng " + HANG[i] + ": " + x + " + " + y + (nho ? " + 1 (nhớ)" : "") + " = " + s + (s > 9 ? ", viết " + s % 10 + " nhớ 1." : ".")); nho = s > 9 ? 1 : 0; }
+      return t.join("<br>") + kq;
+    }
+    if (o === "-") {
+      if (a <= 20 && b < 10) { const e = a - 10; return a > 10 && b > e && e ? "Tách " + b + " thành " + e + " và " + (b - e) + ". " + a + " − " + e + " = 10, rồi 10 − " + (b - e) + " = " + r + "." + kq : "Bắt đầu từ " + a + ", đếm lùi " + b + "." + kq + " Thử lại: " + r + " + " + b + " = " + a + "."; }
+      for (i = 0; i < String(a).length; i++) { let x = cs(a, i), y = cs(b, i) + nho; const m = x < y; t.push("Hàng " + HANG[i] + ": " + (m ? x + 10 : x) + " − " + cs(b, i) + (nho ? " − 1 (nhớ)" : "") + " = " + (m ? x + 10 - y + ", nhớ 1." : x - y + ".")); nho = m ? 1 : 0; }
+      return t.join("<br>") + kq;
+    }
+    if (o === "*") {
+      if (a <= 10 && b <= 10) return "Theo bảng nhân " + a + ": " + a + " × " + b + " là " + b + " lần " + a + "." + kq;
+      if (b < 10) { for (i = 0; i < String(a).length; i++) { const s = cs(a, i) * b + nho; t.push(b + " × " + cs(a, i) + (nho ? " + " + nho + " (nhớ)" : "") + " = " + s + (s > 9 && i < String(a).length - 1 ? ", viết " + s % 10 + " nhớ " + Math.floor(s / 10) : "")); nho = Math.floor(s / 10); } return t.join("; ") + "." + kq; }
+      for (i = String(b).length - 1; i >= 0; i--) if (cs(b, i)) t.push(ti(a) + " × " + ti(cs(b, i) * Math.pow(10, i)) + " = " + ti(a * cs(b, i) * Math.pow(10, i)));
+      return t.join("<br>") + (t.length > 1 ? "<br>Cộng lại được " + ti(r) + "." : "") + kq;
+    }
+    if (r <= 10 && b <= 10) return "Vì " + ti(b) + " × " + ti(r) + " = " + ti(a) + "." + kq;
+    if (b < 10) { let du = 0, bd = false; String(a).split("").forEach(c => { const s = du * 10 + +c; if (s < b && !bd) { du = s; return; } bd = true; t.push(s + " chia " + b + " được " + Math.floor(s / b) + (s % b ? " dư " + s % b : "")); du = s % b; }); return "Chia từ trái sang phải: " + t.join("; ") + "." + kq; }
+    return "Đặt tính rồi chia." + kq + "<br>Thử lại: " + D.pt(r, "*", b) + " = " + ti(a) + ".";
+  };
+  const gan = D.gan = (r, o, a, b) => {   /* đáp án sai hay gặp */
+    const v = abs(r), m = v % 1 ? 0.1 : v >= 100 ? 10 : 1, k = [r + m, r - m, r + 10 * m, r - 10 * m, r + 2 * m, r - 2 * m]; if (v % 1) k.push(r * 10, r / 10); if (o === "*" && b > 1) k.push(r + a, r - a); if (o === "/" && v > 2) k.push(r * 10);
+    return tron(k.map(tron6).filter(x => x > 0));
+  };
+  /* gen() → [a, phép, b] */
+  D.tinh = (id, b, gen, o) => d(id, b, () => { const [x, p, y] = gen(), r = tinh(x, p, y), de = D.pt(x, p, y) + " = ?", g = gtinh(x, p, y); return Math.random() < 0.5 || (o && o.so) ? S(de, r, g) : Ch(de, r, gan(r, p, x, y), g); }, o && o.kho);
+  D.thieu = (id, b, gen) => d(id, b, () => {
+    const [x, p, y] = gen(), r = tinh(x, p, y), dau = Math.random() < 0.5, P = p === "*" ? " " + nhan() + " " : p === "-" ? " − " : p === "/" ? " : " : " + ", tim = dau ? x : y;
+    const g = p === "+" ? "Lấy tổng trừ số hạng đã biết: " + D.pt(r, "-", dau ? y : x) : p === "*" ? "Lấy tích chia cho thừa số đã biết: " + D.pt(r, "/", dau ? y : x) : p === "-" ? (dau ? "Lấy hiệu cộng số trừ: " + D.pt(r, "+", y) : "Lấy số bị trừ trừ hiệu: " + D.pt(x, "-", r)) : dau ? "Lấy thương nhân số chia: " + D.pt(r, "*", y) : "Lấy số bị chia chia cho thương: " + D.pt(x, "/", r);
+    return S((dau ? "?" : ti(x)) + P + (dau ? ti(y) : "?") + " = " + ti(r), tim, g + " = <b>" + ti(tim) + "</b>.", { viec: "Tìm số còn thiếu" });
+  });
+  /* gen() → [chữ trái, giá trị, chữ phải, giá trị, lời giải?] */
+  D.ss = (id, b, gen) => d(id, b, () => { const [t1, v1, t2, v2, g] = gen(); return Gi(t1 + ' <span class="o">?</span> ' + t2, ["&gt;", "&lt;", "="], D.gt(v1, v2), g || "Ta có " + (t1 === ti(v1) ? "" : t1 + " = ") + ti(v1) + (t2 === ti(v2) ? "" : " và " + t2 + " = " + ti(v2)) + "; " + ti(v1) + (v1 > v2 ? " lớn hơn " : v1 < v2 ? " bé hơn " : " bằng ") + ti(v2) + ".", { viec: "Chọn dấu đúng" }); });
+  D.dst = (id, b, gen) => d(id, b, () => { const [x, p, y] = gen(), r = tinh(x, p, y), k = Math.random() < 0.5; return DS(D.pt(x, p, y) + " = " + ti(k ? r : gan(r, p, x, y)[0]), k, gtinh(x, p, y)); });
+  D.xep = (id, b, gen, g) => d(id, b, () => { const s = []; while (s.length < 4) { const x = gen(); if (s.indexOf(x) < 0) s.push(x); } return X("Xếp các số từ bé đến lớn", s, g || "Số có nhiều chữ số hơn thì lớn hơn. Cùng số chữ số thì so từng hàng từ trái sang phải."); });
+  /* biểu thức viết sẵn: gen() → [chữ, giá trị, giải] */
+  D.bt = (id, b, gen, kho) => d(id, b, () => { const [t, v, g] = gen(); return S(t + " = ?", v, g + "<br>Kết quả <b>" + ti(v) + "</b>."); }, kho);
+  /* cặp cho trò chơi từ danh sách [a, phép, b] */
+  D.cap = ds => { const r = []; ds.forEach(([a, o, b]) => r.push([ti(tinh(a, o, b)), D.pt(a, o, b), o])); return r; };
+  D.capn = (n, gen) => D.cap(Array.from({ length: n }, gen));
+  /* cặp khái niệm: "kết quả | đề ngắn", mỗi dòng một cặp */
+  D.capchu = (s, loai) => s.trim().split("\n").map(x => x.split("|").map(y => y.trim())).map(x => [x[0], x[1], loai || "k"]);
+
+  D.THU = ["Thỏ", "Sóc", "Gấu", "Khỉ", "Mèo", "Rùa", "Vịt", "Nhím", "Cún", "Voi"]; D.hai = () => tron(D.THU).slice(0, 2);
+  D.DO = ["quả táo", "cái kẹo", "viên bi", "bông hoa", "quyển vở", "que tính", "con tem", "quả cam"];
+
+  /* ---- hình ---- */
+  const chu = (x, y, t, c, neo) => '<text x="' + x + '" y="' + y + '" text-anchor="' + (neo || "middle") + '"' + (c ? ' class="' + c + '"' : "") + ">" + t + "</text>", net = (p, c) => '<path d="' + p + '" class="' + (c || "net") + '"/>', svg = A.svg; D.chuS = chu; D.net = net;
+  D.dem = (n, h, cot) => { cot = cot || 5; const w = 46, r = Math.ceil(n / cot); let t = ""; for (let i = 0; i < n; i++) t += '<image href="../../starters/hinh/' + h + '.svg" x="' + (i % cot) * w + '" y="' + Math.floor(i / cot) * w + '" width="40" height="40"/>'; return svg(cot * w, r * w, t, "Hình để đếm"); };
+  D.dongHo = (h, m) => { let t = '<circle cx="80" cy="80" r="75" class="matdh"/>'; for (let i = 1; i <= 60; i++) { const a = i * Math.PI / 30, r = i % 5 ? 71 : 67; t += net("M" + (80 + 74 * Math.sin(a)).toFixed(1) + " " + (80 - 74 * Math.cos(a)).toFixed(1) + "L" + (80 + r * Math.sin(a)).toFixed(1) + " " + (80 - r * Math.cos(a)).toFixed(1)); if (i % 5 === 0) t += chu((80 + 56 * Math.sin(a)).toFixed(1), (85 - 56 * Math.cos(a)).toFixed(1), i / 5); } const kim = (g, l, c) => net("M80 80L" + (80 + l * Math.sin(g)).toFixed(1) + " " + (80 - l * Math.cos(g)).toFixed(1), c); return svg(160, 160, t + kim((h % 12 + m / 60) * Math.PI / 6, 33, "kimgio") + kim(m * Math.PI / 30, 50, "kimphut") + '<circle cx="80" cy="80" r="4" class="dd"/>', "Đồng hồ"); };
+  /* hình tổng quát: p = {A: [x, y]}, doan = "AB BC" (dut: nét đứt), o: {ten: chấm và tên đỉnh, vuong: ["ABC"], goc: [["ABC", chữ]], nhan: [[x, y, chữ]], canh: [["AB", chữ]], tron: [[tâm, r]], to: ["ABC"]} */
+  D.ve = (w, h, p, doan, o) => {
+    o = o || {}; let t = ""; const P = k => p[k], cx = w / 2, cy = h / 2;
+    (o.to || []).forEach(s => { t += '<path d="M' + s.split("").map(k => P(k).join(" ")).join("L") + 'Z" class="to"/>'; });
+    (o.tron || []).forEach(c => { t += '<circle cx="' + P(c[0])[0] + '" cy="' + P(c[0])[1] + '" r="' + c[1] + '" class="net"/>'; });
+    const ve1 = (s, c) => s.split(" ").filter(Boolean).forEach(k => { t += net("M" + P(k[0]).join(" ") + "L" + P(k[1]).join(" "), c); }); ve1(doan || "", "net"); ve1(o.dut || "", "dut");
+    const vec = (a, b) => { const x = P(b)[0] - P(a)[0], y = P(b)[1] - P(a)[1], l = Math.hypot(x, y) || 1; return [x / l, y / l]; };
+    (o.vuong || []).forEach(s => { const u = vec(s[1], s[0]), v = vec(s[1], s[2]), B = P(s[1]), q = 10; t += net("M" + (B[0] + u[0] * q) + " " + (B[1] + u[1] * q) + "l" + v[0] * q + " " + v[1] * q + "L" + (B[0] + v[0] * q) + " " + (B[1] + v[1] * q), "dogoc"); });
+    (o.goc || []).forEach(([s, n]) => { const u = vec(s[1], s[0]), v = vec(s[1], s[2]), B = P(s[1]), q = 18, f = u[0] * v[1] - u[1] * v[0] > 0 ? 1 : 0, m = [u[0] + v[0], u[1] + v[1]], l = Math.hypot(m[0], m[1]) || 1; t += net("M" + (B[0] + u[0] * q) + " " + (B[1] + u[1] * q) + "A" + q + " " + q + " 0 0 " + f + " " + (B[0] + v[0] * q) + " " + (B[1] + v[1] * q), "dogoc"); if (n) t += chu((B[0] + m[0] / l * 36).toFixed(1), (B[1] + m[1] / l * 34 + 5).toFixed(1), n, "do1"); });
+    (o.canh || []).forEach(([s, n]) => { const a = P(s[0]), b = P(s[1]), m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], v = vec(s[0], s[1]); let nx = -v[1], ny = v[0]; if ((m[0] + nx - cx) * nx + (m[1] + ny - cy) * ny < 0) { nx = -nx; ny = -ny; } t += chu((m[0] + nx * (14 + abs(nx) * String(n).length * 2.6)).toFixed(1), (m[1] + ny * 14 + 5).toFixed(1), n, "nho1"); });
+    if (o.ten !== false) for (const k in p) if (/[A-Z]/.test(k)) { const a = P(k), x = a[0] - cx, y = a[1] - cy, l = Math.hypot(x, y) || 1; t += (o.cham ? '<circle cx="' + a[0] + '" cy="' + a[1] + '" r="3" class="dd"/>' : "") + chu((a[0] + x / l * 13).toFixed(1), (a[1] + y / l * 13 + 5).toFixed(1), k, "ten1"); }
+    (o.nhan || []).forEach(n => { t += chu(n[0], n[1], n[2], n[3] || "nho1"); }); return svg(w, h, t + (o.them || ""), o.mota || "Hình vẽ");
+  };
+  D.cn = (a, b, n1, n2) => { const w = 200, h = Math.max(50, Math.min(150, 200 * b / a)); return D.ve(w + 90, h + 50, { a: [40, 16], b: [40 + w, 16], c: [40 + w, 16 + h], d: [40, 16 + h] }, "ab bc cd da", { ten: false, vuong: ["dab"], nhan: [[40 + w / 2, h + 36, n1]], them: chu(48 + w, 21 + h / 2, n2, "nho1", "start") }); };
+  D.vuong = n => D.ve(170, 160, { a: [30, 10], b: [140, 10], c: [140, 120], d: [30, 120] }, "ab bc cd da", { ten: false, vuong: ["dab", "bcd"], nhan: [[85, 140, n]] });
+  /* hình khối: lapphuong, hop, tru, cau, non, chop */
+  D.khoi = (l, n) => {
+    n = n || []; let t = "", w = 180, h = 150;
+    if (l === "lapphuong" || l === "hop") { const a = l === "hop" ? 100 : 74, b = l === "hop" ? 58 : 74, k = 30, x = 24, y = 46; t = '<path d="M' + x + " " + y + "h" + a + "v" + b + "h-" + a + "zM" + x + " " + y + "l" + k + "-" + k + "h" + a + "l-" + k + " " + k + "M" + (x + a) + " " + (y + b) + "l" + k + "-" + k + "v-" + b + '" class="net"/>' + net("M" + x + " " + (y + b) + "l" + k + "-" + k + "h" + a + "M" + (x + k) + " " + (y + b - k) + "v-" + b, "khuat"); t += chu(x + a / 2, y + b + 18, n[0] || "", "nho1") + chu(x + a + 20, y + b - 2, n[1] || "", "nho1", "start") + chu(x + a + k + 5, y - k + b / 2 + 5, n[2] || "", "nho1", "start"); w = 210; h = y + b + 26; }
+    else if (l === "tru") t = net("M40 30v80a45 14 0 0 0 90 0v-80") + '<ellipse cx="85" cy="30" rx="45" ry="14" class="net"/>' + net("M40 110a45 14 0 0 1 90 0", "khuat") + (n[0] ? net("M85 110h45", "dogoc") + chu(107, 105, n[0], "do1") : "") + chu(136, 75, n[1] || "", "nho1", "start");
+    else if (l === "cau") t = '<circle cx="85" cy="70" r="55" class="net"/>' + net("M30 70a55 17 0 0 0 110 0") + net("M30 70a55 17 0 0 1 110 0", "khuat") + (n[0] ? net("M85 70h55", "dogoc") + chu(112, 65, n[0], "do1") : "");
+    else if (l === "non") t = net("M40 115L85 15L130 115a45 14 0 0 1-90 0") + net("M40 115a45 14 0 0 1 90 0", "khuat") + (n[0] || n[1] ? net("M85 15v100h45", "dogoc") + chu(107, 111, n[0] || "", "do1") + chu(72, 75, n[1] || "", "do1") : "") + chu(120, 60, n[2] || "", "nho1", "start");
+    else t = net("M25 110L80 15L145 110L100 135ZM80 15L100 135") + net("M25 110L70 92L145 110M80 15L70 92", "khuat") + (n[0] ? chu(55, 138, n[0], "nho1") : "") + (n[1] ? net("M80 15L85 112", "dogoc") + chu(94, 80, n[1], "do1") : "");
+    return svg(w, h, t, "Hình khối");
+  };
+  /* biểu đồ cột, bảng số liệu, hình quạt tròn, phần tô màu của phân số */
+  D.cot = (ds, max, dv) => { const w = 60 + ds.length * 54, H = 130; max = max || Math.max(...ds.map(x => x[1])); let t = net("M44 8V" + (H + 10) + "H" + w); const b = max <= 10 ? (max > 5 ? 2 : 1) : Math.ceil(max / 50) * 10; for (let v = 0; v <= max; v += b) { const y = H + 10 - v / max * H; t += net("M44 " + y + "H" + w, "luoi") + chu(39, y + 4, ti(v), "so1", "end"); } ds.forEach((x, i) => { const h = x[1] / max * H; t += '<rect x="' + (58 + i * 54) + '" y="' + (H + 10 - h) + '" width="32" height="' + h + '" class="cotb"/>' + chu(74 + i * 54, H + 5 - h, ti(x[1]), "nho1") + chu(74 + i * 54, H + 26, x[0], "nho1"); }); return svg(w + 4, H + 34, t + (dv ? chu(48, 18, dv, "so1", "start") : ""), "Biểu đồ cột"); };
+  D.bangSo = hang => '<table class="bs">' + hang.map(h => "<tr>" + h.map((x, i) => (i ? "<td>" : "<th>") + (typeof x === "number" ? ti(x) : x) + (i ? "</td>" : "</th>")).join("") + "</tr>").join("") + "</table>";
+  D.quat = ds => { let a = 0, t = ""; ds.forEach((x, i) => { const g = x[1] / 100 * 2 * Math.PI, P = z => (90 + 80 * Math.sin(z)).toFixed(1) + " " + (90 - 80 * Math.cos(z)).toFixed(1), m = a + g / 2; t += '<path d="M90 90L' + P(a) + "A80 80 0 " + (g > Math.PI ? 1 : 0) + " 1 " + P(a + g) + 'Z" class="q' + i + '"/>' + chu((90 + 50 * Math.sin(m)).toFixed(1), (94 - 50 * Math.cos(m)).toFixed(1), x[2] || x[1] + "%", "qc") + '<rect x="185" y="' + (22 + i * 26) + '" width="16" height="16" class="q' + i + '"/>' + chu(207, 35 + i * 26, x[0], "nho1", "start"); a += g; }); return svg(300, 180, t, "Biểu đồ hình quạt tròn"); };
+  D.phan = (n, k) => { const c = n <= 6 ? n : n % 2 ? n : n / 2, r = Math.ceil(n / c), u = Math.min(44, 260 / c); let t = ""; for (let i = 0; i < n; i++) t += '<rect x="' + (2 + (i % c) * u) + '" y="' + (2 + Math.floor(i / c) * u) + '" width="' + u + '" height="' + u + '" class="' + (i < k ? "c1" : "o1") + '"/>'; return svg(c * u + 4, r * u + 4, t, "Hình chia " + n + " phần, tô màu " + k + " phần"); };
+  D.thuoc = (n, a, b, h) => { const u = 300 / n, X0 = i => 14 + i * u; let t = '<rect x="4" y="42" width="320" height="40" class="thuoc"/>'; for (let i = 0; i <= n; i++) t += net("M" + X0(i) + " 42v12") + chu(X0(i), 72, i, "nho1"); return svg(328, 86, t + '<rect x="' + X0(a) + '" y="22" width="' + (b - a) * u + '" height="13" rx="5" class="c1"/>' + net("M" + X0(a) + " 22V42M" + X0(b) + " 22V42", "dut"), "Thước đo từ vạch " + a + " đến vạch " + b); };
+  return D;
+})(window.TOAN);

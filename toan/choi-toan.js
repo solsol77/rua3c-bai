@@ -9,18 +9,19 @@
   if (!muc || !muc.san) {
     window.TRO = { mon: "toan", goc: "../../", lop: L, kieu: be ? "be" : "lon", ma: "toan-" + L, tu: [], muc: {}, tro: [], chon: danhSach }; tua("Trò chơi Toán lớp " + L, "Chọn " + chu + " muốn chơi"); return C.mo();
   }
-  var s = document.createElement("script"); s.src = "c" + c + ".js"; s.onload = mo; document.body.appendChild(s);
+  A.nap(c, mo);
 
-  function mo() {
-    var B = A.CH[c], T = { mon: "toan", goc: "../../", lop: L, kieu: be ? "be" : "lon", ma: "toan-" + L + "/c" + c, tu: [], muc: {}, nhanh: [], cap: [], doan: [], giay: be ? 60 : 90 };
+  function mo(B) {
+    var T = { mon: "toan", goc: "../../", lop: L, kieu: be ? "be" : "lon", ma: "toan-" + L + "/c" + c, tu: [], muc: {}, nhanh: [], cap: [], doan: [], giay: be ? 60 : 90 };
     /* số mới cho mỗi lượt: mỗi dạng 2 câu, và bộ phép tính ↔ kết quả */
     T.moi = function () {
       var cau = function (ds, n, src) { var r = [], da = []; ds.forEach(function (d) { for (var i = 0; i < n; i++) { var q = A.tao(d, da); q.src = src; q.goc = d.id; q.cau = d.id + (q.hinh ? A.ng(1, 1e9) : q.de); r.push(q); } }); return r; };
-      var thuong = B.dang.filter(function (d) { return !d.kho; }), dem = thuong.filter(function (d) { return d.id.indexOf("buoc") !== 0; });
+      var thuong = B.dang.filter(function (d) { return !d.kho; }), dem = thuong.filter(function (d) { return !/(^|\.)buoc/.test(d.id); });
       T.muc.toan = cau(dem, 2, "bai").concat(cau(B.dang.filter(function (d) { return d.kho; }), 1, "them"));
-      T.muc.buoc = cau(thuong.filter(function (d) { return d.id.indexOf("buoc") === 0; }), 12, "bai"); T.muc.buoc.forEach(function (q) { q.goc = ""; });
-      var co = {}; T.tu = A.tron(B.cap()).filter(function (x) { if (co[x[1]]) return false; co[x[1]] = 1; return true; }).map(function (x) { return { w: x[0], vi: x[1], dn: x[1], ipa: "", src: "bai", loai: x[2] || "", g: x[2] || "", noi: !/[=xy]/.test(x[0]) }; });
+      T.muc.buoc = cau(thuong.filter(function (d) { return /(^|\.)buoc/.test(d.id); }), 12, "bai"); T.muc.buoc.forEach(function (q) { q.goc = ""; });
+      var co = {}; T.tu = A.tron(B.cap ? B.cap() : []).filter(function (x) { if (co[x[1]]) return false; co[x[1]] = 1; return true; }).map(function (x) { return { w: x[0], vi: x[1], dn: x[1], ipa: "", src: "bai", loai: x[2] || "", g: x[2] || "", noi: /^[−\d\s,()]+$/.test(x[0]) && /[-+−×·:]/.test(x[1]) && !/[a-zA-ZÀ-ỹ]/.test(x[1]) }; });
     };
+    T.moi();
     T.giai = function (q) { var m = q.m; if (q.w) return [C.ghiTu(q.w), "", A.chu(C.ghiTu(q.w))]; return ["<b>" + A.dapChu(m) + "</b>", A.M(m.giai), A.chu(A.M(m.de)).slice(0, 70) + " → " + A.chu(A.dapChu(m))]; };
     T.loi = { ban: "Bắn kết quả của", dao: "Đào kết quả của", gach: "Kết quả này hợp với cột nào?", noi: "Nối phép tính với kết quả", giay: "Kết quả nào đúng?", bn: "Không sao, đây là câu khó mà:" };
     T.duoi = '<a class="cu" href="./?c=' + c + '">📒 Ghi nhớ và phiếu 10 câu</a> <a class="cu" href="tro-choi.html">📚 Chọn ' + chu + " khác</a>";
@@ -34,8 +35,11 @@
       { ma: "noicap", ten: "Nối cặp", bt: "🧩", mau: "#ffc9a3", ta: "Nối phép tính với kết quả", dau: be ? "🎈 Tính nhanh" : "🧠 Thử tài tính nhanh" },
       { ma: "bancung", ten: "Bắn cung", bt: "🏹", mau: "#ffd9d2", ta: "Bắn rơi các kết quả sai", dang: ["bancung"] },
       { ma: "giay", ten: "Thử thách " + T.giay + " giây", bt: "⏱", mau: "#ff9d8a", ta: "Phá kỷ lục của chính mình" }];
-    if (B.dang.some(function (d) { return d.id.indexOf("buoc") === 0; })) T.tro.push({ ma: "buocsai", ten: "Tìm bước sai", bt: "🔍", mau: "#d9b8ff", ta: "Bài giải có đúng một dòng sai", dang: ["buoc"] });
-    window.TRO = T; T.moi(); tua(muc.ten, "Trò chơi Toán lớp " + L); C.mo();
+    /* chương ít cặp phép tính ↔ kết quả: chỉ có lượt chơi trộn */
+    var kq = {}; T.tu.forEach(function (x) { kq[x.w] = 1; });
+    if (Object.keys(kq).length < 9) T.tro = T.tro.slice(0, 1);
+    if (T.muc.buoc.length) T.tro.push({ ma: "buocsai", ten: "Tìm bước sai", bt: "🔍", mau: "#d9b8ff", ta: "Bài giải có đúng một dòng sai", dang: ["buoc"] });
+    window.TRO = T;  tua(muc.ten, "Trò chơi Toán lớp " + L); C.mo();
   }
   function danhSach() {
     var ky = C.p().ky;

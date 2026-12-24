@@ -119,11 +119,18 @@ window.TOAN = (function () {
     return svg(W, 146, t, "Bảng biến thiên");
   };
 
+  if ("speechSynthesis" in window) speechSynthesis.getVoices();
   /* ---- vẽ một câu vào ô đề và ô trả lời, gọi xong(đúng?) một lần ---- */
   var VIEC = { chon: "Chọn đáp án đúng", so: "Bấm số để trả lời", ds: "Đúng hay sai?", ds4: "Mỗi ý đúng hay sai?", xep: "Bấm lần lượt từ bé đến lớn", buoc: "Bấm vào dòng bị sai" };
   A.viec = function (q) { return q.viec || VIEC[q.k]; };
   A.ve = function (q, de, tl, xong) {
     de.innerHTML = '<div class="dt">' + M(q.de) + "</div>" + (q.hinh ? '<div class="hinhde">' + q.hinh + "</div>" : "");
+    /* lớp 1, 2 chưa đọc nhanh: máy nào có giọng tiếng Việt thì thêm nút đọc đề */
+    var giong = (window.TOAN_LOP || {}).lop < 3 && "speechSynthesis" in window && speechSynthesis.getVoices().filter(function (v) { return /^vi/i.test(v.lang); })[0];
+    if (giong) {
+      de.insertAdjacentHTML("beforeend", '<p class="giua"><button class="nghede" type="button">🔊 Nghe đề</button></p>');
+      de.querySelector(".nghede").onclick = function () { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(A.chu(M(q.de)).replace(/ \+ /g, " cộng ").replace(/ − /g, " trừ ").replace(/ × /g, " nhân ").replace(/ : /g, " chia ").replace(/ = \?/, " bằng mấy").replace(/ = /g, " bằng ").replace(/ \? /, " so với ")); u.voice = giong; u.lang = giong.lang; u.rate = 0.9; speechSynthesis.speak(u); };
+    }
     var het = function (ok) { tl.onclick = null; xong(ok); };
     var chon = function (dap) {
       tl.onclick = function (e) {
@@ -180,6 +187,17 @@ window.TOAN = (function () {
   };
 
   A.chuong = function (n, nd) { A.CH[n] = nd; };
+  /* nạp một chương; chương ôn tập ({gop: [số chương]}) thì ghép dạng câu và cặp trò chơi của các chương đó */
+  A.nap = function (c, xong) {
+    var L = TOAN_LOP, C = L.chuong[c - 1], ds = C.gop || [c], con = ds.length;
+    ds.forEach(function (n) {
+      var s = document.createElement("script"); s.src = "c" + n + ".js"; s.onload = function () {
+        if (--con) return; if (!C.gop) return xong(A.CH[c]);
+        var cap = ds.filter(function (n) { return A.CH[n].cap; });
+        xong({ gop: true, bai: ds.map(function (n) { return L.chuong[n - 1].ten; }), the: [], dang: [].concat.apply([], ds.map(function (n, i) { return A.CH[n].dang.map(function (d) { return { id: n + "." + d.id, b: i, kho: d.kho, tao: d.tao }; }); })), cap: cap.length ? function () { return [].concat.apply([], cap.map(function (n) { return tron(A.CH[n].cap()).slice(0, 40); })); } : null });
+      }; document.body.appendChild(s);
+    });
+  };
   /* tạo một câu của một dạng, tránh trùng các câu đã ra trong phiếu */
   A.tao = function (d, da) { var q, k, i = 0; do { q = d.tao(); k = q.de + (q.hinh || "") + (q.buoc || q.ds || "") + (q.y || ""); } while (da && da.indexOf(k) >= 0 && ++i < 30); if (da) da.push(k); q.d = d; return q; };
 
@@ -189,14 +207,14 @@ window.TOAN = (function () {
     var tua = function (t, p) { $("tenbai").innerHTML = t; $("phubai").innerHTML = p; };
     if (!C || !C.san) {
       tua("Toán lớp " + L.lop, "Chọn " + (L.lop < 6 ? "chủ đề" : "chương") + " muốn học"); $("lui").href = "../"; $("lui").textContent = "← Chọn lớp khác";
-      $("app").innerHTML = '<div class="dsch">' + L.chuong.map(function (x, i) { var t = '<span class="ic1">' + x.bt + "</span><span><b>" + (i + 1) + ". " + x.ten + "</b><small>" + (x.san ? x.phu : "Đang soạn") + "</small></span>"; return x.san ? '<a href="?c=' + (i + 1) + '">' + t + "</a>" : "<div>" + t + "</div>"; }).join("") + "</div>";
+      $("app").innerHTML = '<div class="dsch">' + L.chuong.map(function (x, i) { var t = '<span class="ic1">' + x.bt + "</span><span><b>" + (x.gop && L.lop > 5 ? "" : (i + 1) + ". ") + x.ten + "</b><small>" + (x.san ? x.phu || "Câu hỏi trộn từ các " + (L.lop < 6 ? "chủ đề" : "chương") + " đã học" : "Đang soạn") + "</small></span>"; return x.san ? '<a href="?c=' + (i + 1) + '">' + t + "</a>" : "<div>" + t + "</div>"; }).join("") + "</div>";
       return;
     }
-    document.title = C.ten + " – Toán lớp " + L.lop; tua(C.bt + " " + C.ten, "Toán lớp " + L.lop + " · " + C.phu);
-    var s = document.createElement("script"); s.src = "c" + c + ".js"; s.onload = function () { mot1(L, c, A.CH[c], $); }; document.body.appendChild(s);
+    document.title = C.ten + " – Toán lớp " + L.lop; tua(C.bt + " " + C.ten, "Toán lớp " + L.lop + " · " + (C.phu || "câu hỏi trộn nhiều " + (L.lop < 6 ? "chủ đề" : "chương")));
+    A.nap(c, function (B) { mot1(L, c, B, $); });
   };
   function mot1(L, c, B, $) {
-    var N = 10, KEY = "toan-" + L.lop + "-c" + c, bai = -1, Q, vt, dung, sai, em = L.lop < 10 ? "em" : "bạn", Em = L.lop < 10 ? "Em" : "Bạn";
+    var da, N = 10, KEY = "toan-" + L.lop + "-c" + c, bai = -1, Q, vt, dung, sai, em = L.lop < 10 ? "em" : "bạn", Em = L.lop < 10 ? "Em" : "Bạn";
     var lay = function () { try { return JSON.parse(localStorage.getItem(KEY)) || { sai: {}, lan: [] }; } catch (e) { return { sai: {}, lan: [] }; } }, luu = function (s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} };
     $("app").innerHTML = '<a class="nutchoi" href="tro-choi.html?c=' + c + '">🎮 Chơi trò chơi, tích sao</a><div class="tabs"><button id="t1" class="on">📒 Ghi nhớ</button><button id="t2">✏️ Luyện tập</button></div><section id="the"></section><section id="luyen" hidden><div class="box giua" id="dau"></div><div class="box" id="hoi" hidden></div><div class="box giua" id="cuoi" hidden></div></section>';
     $("the").innerHTML = B.bai.map(function (t, i) { return "<h2>" + t + "</h2>" + B.the.filter(function (x) { return x.b === i; }).map(function (x) { return '<div class="box np"><b>' + x.ten + "</b><p>" + M(x.ghi) + "</p>" + (x.hinh ? '<div class="hinhde">' + x.hinh + "</div>" : "") + (x.vd || []).map(function (v) { return '<p class="vd1">' + M(v) + "</p>"; }).join("") + "</div>"; }).join("") + '<p class="giua"><button class="nut phu" data-b="' + i + '">✏️ Luyện bài này</button></p>'; }).join("");
@@ -204,6 +222,7 @@ window.TOAN = (function () {
     var lam = function () { document.body.classList.toggle("danglam", !$("luyen").hidden && !$("hoi").hidden); };   /* đang làm phiếu thì thu gọn đầu trang */
     var tab = function (i) { $("the").hidden = i !== 1; $("luyen").hidden = i !== 2; $("t1").className = i === 1 ? "on" : ""; $("t2").className = i === 2 ? "on" : ""; if (i === 2 && $("hoi").hidden) moDau(); lam(); window.scrollTo(0, 0); };
     $("t1").onclick = function () { tab(1); }; $("t2").onclick = function () { tab(2); };
+    if (B.gop) { $("t1").hidden = true; tab(2); }
     var dang = function () { return B.dang.filter(function (d) { return bai < 0 ? true : d.b === bai; }); };
     function moDau() {
       var s = lay(), yeu = B.dang.filter(function (d) { return s.sai[d.id] > 0; });
@@ -215,7 +234,6 @@ window.TOAN = (function () {
       $("dau").hidden = false; $("hoi").hidden = true; $("cuoi").hidden = true;
       $("b1").onclick = function () { batDau(dang()); }; $("b2").onclick = function () { batDau(yeu); };
     }
-    var da;
     function batDau(ds) {
       /* đi hết các dạng rồi mới lặp lại; câu khó để về cuối phiếu, nhiều nhất 2 câu */
       var th = ds.filter(function (d) { return !d.kho; }), kho = tron(ds.filter(function (d) { return d.kho; })).slice(0, 2), r = []; if (!th.length) th = ds, kho = [];

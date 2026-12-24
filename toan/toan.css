@@ -33,3 +33,8 @@
 .fb .loa{display:none}#san .dich{font-size:28px}
 .dsch.hai{grid-template-columns:1fr 1fr}@media(max-width:480px){.dsch.hai>*{gap:10px;padding:10px}.dsch.hai .ic1{width:42px;height:42px;font-size:23px}}
 .danglam .nutchoi,.danglam #phubai{display:none}.danglam .hero{padding:6px 16px 8px}.danglam .hero .ten{margin-top:2px}.danglam .hero img{width:34px;height:34px;border-width:2px}.danglam .hero h1{font-size:17px}
+.hv .matdh{fill:var(--knen);stroke:var(--k2);stroke-width:4}.hv .kimgio{stroke:var(--k2);stroke-width:6;stroke-linecap:round}.hv .kimphut{stroke:var(--kd);stroke-width:3.5;stroke-linecap:round}
+.hv .khuat{fill:none;stroke:var(--k2);stroke-width:1.3;stroke-dasharray:4 4;opacity:.7}.hv .dogoc{fill:none;stroke:var(--kd);stroke-width:1.6}.hv .to{fill:var(--kv);opacity:.45}.hv .cotb{fill:var(--kx)}.hv .thuoc{fill:var(--knhat);stroke:var(--k1)}.hv .ten1{font-size:14px;font-weight:700}
+.hv .q0{fill:#4a90e2}.hv .q1{fill:#ffc531}.hv .q2{fill:#5fbf8a}.hv .q3{fill:#f2857b}.hv .q4{fill:#b79cf0}.hv .qc{fill:#14183a;font-size:13px;font-weight:700}
+.bs{border-collapse:collapse;margin:0 auto;font-size:16px;background:var(--knen)}.bs th,.bs td{border:1px solid var(--k1);padding:5px 9px;text-align:center}.bs th{background:var(--knhat);text-align:left}.hinhde:has(.bs){overflow-x:auto}
+.nghede{border:0;border-radius:99px;background:var(--knhat);color:var(--kchu);font-weight:700;font-size:16px;padding:8px 18px;min-height:44px}#de .giua{margin:0 0 10px}
