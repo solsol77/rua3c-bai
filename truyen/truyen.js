@@ -6,7 +6,7 @@
    Ô: { canh: hàm vẽ, vat: [[hình, x, y, rộng, {lat, xoay, cd}]], dan: lời dẫn, loi: [[bên t/p/g, lời, nghĩa, đuôi bong bóng (px)]],
         cao: phần cảnh phải nhìn thấy dưới lời thoại, tính theo bề rộng ô (mặc định 0.44) }
    Câu hỏi: { viec, de, cau (câu tiếng Anh, bấm để nghe), minh (hình), goiy, giai (HTML), sai: ô tranh rẽ nhầm hoặc hàm(lựa chọn), roi: lời khi đúng }
-     + ds: [{v, chu, hinh, svg}], dap   |   + xep: "bike"   |   + so: "−5"   |   + ma: [{de, so, goiy, giai}] (mỗi kết quả là một chữ cái)
+     + ds: [{v, chu, hinh, svg}], dap   |   + xep: "bike"   |   + ve: hình SVG, de: đề toán, dai: true nếu đề là câu chữ dài  |  + so: "−5"   |   + ma: [{de, so, goiy, giai}] (mỗi kết quả là một chữ cái)
    Lưu ở người chơi của lõi: p.truyen[mã] = {ket: [mã kết thúc đã tìm ra], dang: chỗ đang đọc}. */
 (function (C, K) {
   var $ = C.$, esc = C.esc, tron = C.tron, A = window.TRUYEN, S, t;
@@ -26,6 +26,9 @@
   var chep = function (x) { return JSON.parse(JSON.stringify(x)); };
   var tru = function (s) { return String(s).replace(/-/g, "−"); };
   var noi = function (s) { if (S.noi) C.doc(s); };
+
+  /* đề dài thì chữ nhỏ lại cho vừa màn hình hẹp */
+  var vua = function (de) { return String(de).replace(/<[^>]*>/g, "").length > 20 ? " vua" : ""; };
 
   function khung(o) {
     var c = '<div class="khung"><svg viewBox="0 0 400 300" aria-hidden="true">' + o.canh() + (o.vat || []).map(K.vat).join("") + (o.truoc ? o.truoc() : "") + '</svg><div class="tren2"' + (o.cao ? ' style="--cao:' + o.cao + '"' : "") + ">" + (o.dan ? "<" + (S.noi ? 'button data-doc="' + esc(anh(o.dan)) + '"' : "div") + ' class="dan">' + dich(o.dan) + "</" + (S.noi ? "button" : "div") + ">" : "");
@@ -82,7 +85,7 @@
     }
     function re() {
       $("day").innerHTML = ""; t.da[ma] = 1;
-      var ds = typeof n.chon === "function" ? n.chon(t) : n.chon, x = them('<div class="box nga"><h3>' + (n.hoiRe ? dich(n.hoiRe) : ch("nga")) + '</h3><div class="lua ' + (ds[0].hinh ? "doi" : "dai") + '">' + ds.map(function (c, j) { return '<button data-j="' + j + '">' + (c.hinh ? '<img src="' + K.goc + c.hinh + '.svg" alt="">' : "") + c.chu + (c.nghia ? '<small class="nghia">' + c.nghia + "</small>" : "") + "</button>"; }).join("") + "</div></div>");
+      var ds = typeof n.chon === "function" ? n.chon(t) : n.chon, x = them('<div class="box nga"><h3>' + (n.hoiRe ? dich(n.hoiRe) : ch("nga")) + '</h3><div class="lua ' + (ds[0].hinh ? "doi" : "dai") + '">' + ds.map(function (c, j) { return '<button data-j="' + j + '">' + (c.hinh ? '<img src="' + K.duong_hinh(c.hinh) + '" alt="">' : "") + c.chu + (c.nghia ? '<small class="nghia">' + c.nghia + "</small>" : "") + "</button>"; }).join("") + "</div></div>");
       cuon(x);
       x.onclick = function (e) { var b = e.target.closest("[data-j]"); if (!b) return; var c = ds[+b.dataset.j]; t.re = null; t.re = { nut: ma, t: chep(t) }; C.keu("lat"); noi(c.chu); di(c.toi); };
     }
@@ -91,7 +94,7 @@
 
   /* ---- câu hỏi: sai lần 1 truyện rẽ nhầm và có gợi ý, sai lần 2 xem lời giải rồi truyện đi tiếp ---- */
   function cauHoi(q, xong) {
-    var lan = 0, h = them('<div class="box hoi"><p class="viec">' + dich(q.viec) + "</p>" + (q.minh ? '<div class="minhhoa"><img src="' + K.goc + q.minh + '.svg" alt=""></div>' : "") + (q.cau ? '<button class="cautruyen" data-doc="' + esc(q.cau.replace(/_+/g, "…")) + '">' + esc(q.cau).replace(/_+/, '<span class="trongc" id="cho">&nbsp;</span>') + (q.cau.indexOf("_") < 0 ? ' <span class="l">🔊</span>' : "") + "</button>" : "") + '<div id="de2"></div><div id="tl2"></div><div id="ra2" aria-live="polite"></div></div>');
+    var lan = 0, h = them('<div class="box hoi"><p class="viec">' + dich(q.viec) + "</p>" + (q.ve || "") + (q.minh ? '<div class="minhhoa"><img src="' + K.duong_hinh(q.minh) + '" alt=""></div>' : "") + (q.cau ? '<button class="cautruyen" data-doc="' + esc(q.cau.replace(/_+/g, "…")) + '">' + esc(q.cau).replace(/_+/, '<span class="trongc" id="cho">&nbsp;</span>') + (q.cau.indexOf("_") < 0 ? ' <span class="l">🔊</span>' : "") + "</button>" : "") + '<div id="de2"></div><div id="tl2"></div><div id="ra2" aria-live="polite"></div></div>');
     cuon(h); if (q.cau && q.cau.indexOf("_") < 0) noi(q.cau);
     function dung(loi) {
       C.keu("dung"); $("ra2").innerHTML = '<div class="dungroi"><p><b>✔ ' + (loi || q.roi ? dich(loi || q.roi) : ch("dung")) + '</b></p><button class="nut" id="toi">' + ch("lat") + '</button></div>'; $("toi").onclick = xong; $("ra2").scrollIntoView({ block: "nearest" });
@@ -107,7 +110,8 @@
 
     if (q.ds) {
       var ds = q.giu ? q.ds : tron(q.ds);
-      $("tl2").innerHTML = '<div class="lua' + (ds[0].svg ? " doi" : "") + '">' + ds.map(function (x) { return '<button data-v="' + esc(x.v) + '" aria-label="' + esc(x.chu || x.ten || x.v) + '">' + (x.hinh ? '<img src="' + K.goc + x.hinh + '.svg" alt="">' : "") + (x.svg || "") + (x.chu || "") + "</button>"; }).join("") + "</div>";
+      if (q.de) $("de2").innerHTML = '<div class="de' + (q.dai ? " loi" : vua(q.de)) + '">' + q.de + "</div>";
+      $("tl2").innerHTML = '<div class="lua' + (ds[0].svg ? " doi" : ds.some(function (x) { return x.chu && x.chu.replace(/<[^>]+>/g, "").length > 11; }) ? " dai" : "") + '">' + ds.map(function (x) { return '<button data-v="' + esc(x.v) + '" aria-label="' + esc(x.ten || x.chu || x.v) + '">' + (x.hinh ? '<img src="' + K.duong_hinh(x.hinh) + '" alt="">' : "") + (x.svg || "") + (x.chu || "") + "</button>"; }).join("") + "</div>";
       var khoa = false; $("tl2").onclick = function (e) {
         var b = e.target.closest("[data-v]"), v; if (!b || khoa) return; v = b.dataset.v; khoa = true;
         if (v === q.dap) { b.className = "duoc"; if ($("cho")) $("cho").textContent = q.dap; if (q.noi) noi(q.noi); return dung(); }
@@ -135,7 +139,7 @@
       var chuCai = function (n) { return String.fromCharCode(64 + Number(n)); };
       function ve() {
         var c = ds[buoc]; go = "";
-        $("de2").innerHTML = (q.ma ? '<div class="bangma">' + Array.apply(0, Array(26)).map(function (x, i) { return "<span><b>" + chuCai(i + 1) + "</b>" + (i + 1) + "</span>"; }).join("") + '</div><div class="chuma">' + ds.map(function (x, i) { return '<b class="' + (i === buoc ? "nay2" : "") + '">' + (chu[i] || "") + "</b>"; }).join("") + "</div>" : "") + '<div class="de' + (c.de.length > 32 ? " loi" : "") + '">' + c.de + "</div>";
+        $("de2").innerHTML = (q.ma ? '<div class="bangma">' + Array.apply(0, Array(26)).map(function (x, i) { return "<span><b>" + chuCai(i + 1) + "</b>" + (i + 1) + "</span>"; }).join("") + '</div><div class="chuma">' + ds.map(function (x, i) { return '<b class="' + (i === buoc ? "nay2" : "") + '">' + (chu[i] || "") + "</b>"; }).join("") + "</div>" : "") + '<div class="de' + ((q.dai === undefined ? c.de.length > 32 : q.dai) ? " loi" : vua(c.de)) + '">' + c.de + "</div>";
         $("tl2").innerHTML = '<output class="o-so" id="go" aria-label="Số đã gõ"></output><div class="so-phim">' + ["1", "2", "3", "4", "5", "6", "7", "8", "9", q.am ? "−" : "", "0", "⌫"].map(function (x) { return x ? '<button data-p="' + x + '"' + (x === "⌫" ? ' aria-label="Xóa"' : "") + ">" + x + "</button>" : "<i></i>"; }).join("") + '</div><p class="giua"><button class="nut" id="gui" disabled>Trả lời</button></p>';
         nghe();
       }

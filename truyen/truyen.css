@@ -10,15 +10,15 @@ body.lon .khung{box-shadow:0 0 0 2px #596096}
 .dan{align-self:flex-start;background:#ffe27a;color:#22304a;border:2.5px solid #22304a;padding:3px 10px;font:20px/1.25 TruyenTranh,system-ui;max-width:100%}
 .bong{position:relative;align-self:flex-start;max-width:86%;background:#fff;color:#17223a;border:2.5px solid #22304a;border-radius:22px;padding:7px 15px;font:21px/1.22 TruyenTranh,system-ui;text-align:left;margin:0}
 .bong.p{align-self:flex-end}.bong.g{align-self:center}
-.bong:after{content:"";position:absolute;bottom:-9px;left:var(--duoi,30px);width:14px;height:14px;background:#fff;border:solid #22304a;border-width:0 2.5px 2.5px 0;transform:skewX(-20deg) rotate(45deg)}
-.bong.p:after{left:auto;right:var(--duoi,30px);transform:skewX(20deg) rotate(45deg)}
+.bong:after{content:"";position:absolute;bottom:-9px;left:min(var(--duoi,30px),calc(100% - 38px));width:14px;height:14px;background:#fff;border:solid #22304a;border-width:0 2.5px 2.5px 0;transform:skewX(-20deg) rotate(45deg)}
+.bong.p:after{left:auto;right:min(var(--duoi,30px),calc(100% - 38px));transform:skewX(20deg) rotate(45deg)}
 body.be .bong{font-size:27px}.bong small{display:block;font:15.5px/1.3 system-ui;color:#4a5f78}
 .annghia .nghia{display:none!important}
 small.nghia{display:block;text-align:inherit;font:15.5px/1.3 system-ui;color:var(--mo);margin:2px 0 0}.dan small.nghia{color:#5b4a12}button.dan{text-align:left}.nut small{display:none}
 .bong .l{font-size:17px;margin-left:6px}.lien{white-space:nowrap}
 .thanhtruyen{display:flex;gap:8px}.thanhtruyen button{border:0;border-radius:99px;background:var(--the);min-height:40px;padding:0 14px;font-size:15.5px;font-weight:700}
 .hoi{border:3px solid var(--vang)}
-.hoi .viec{font-size:18px;margin:0 0 10px}.hoi .de{font-size:29px;font-weight:800;text-align:center;margin:8px 0 12px;line-height:1.25}.hoi .de.loi{font-size:21px;text-align:left}
+.hoi .viec{font-size:18px;margin:0 0 10px}.hoi .de{font-size:29px;font-weight:800;text-align:center;margin:8px 0 12px;line-height:1.25}.hoi .de.vua{font-size:23px}.hoi .de.loi{font-size:21px;text-align:left}
 .cautruyen{font:30px/1.2 TruyenTranh,system-ui;text-align:center;margin:4px 0 12px;border:0;background:none;display:block;width:100%;color:inherit}
 .trongc{display:inline-block;min-width:80px;border-bottom:4px solid var(--vang)}
 .minhhoa{text-align:center}.minhhoa img{width:120px;height:104px;object-fit:contain}
@@ -43,3 +43,9 @@ small.nghia{display:block;text-align:inherit;font:15.5px/1.3 system-ui;color:var
 .cd-bay{animation:bay3 2.4s ease-in-out infinite alternate}@keyframes bay3{to{transform:translate(12px,-12px)}}
 .cd-lac{transform-box:fill-box;transform-origin:50% 90%;animation:lac .5s ease-in-out infinite alternate}@keyframes lac{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
 @media(prefers-reduced-motion:reduce){.khung,[class^=cd-]{animation:none}}
+/* công thức toán (toan/khuon.js vẽ) */
+.ct{white-space:nowrap;font-family:Cambria,"Times New Roman",serif;font-size:1.08em}.ct i{font-style:italic}.ct sup,.ct sub{font-size:.7em;line-height:0}
+.ps{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;margin:0 .15em}.ps>span{padding:0 .25em}.ps>span+span{border-top:1.5px solid currentColor}
+.can>span{border-top:1.5px solid currentColor;padding:0 .1em}.vec{position:relative;display:inline-block;padding-top:.36em;line-height:1}.vec:before{content:"";position:absolute;left:0;right:1px;top:.06em;border-top:1.4px solid currentColor}.vec:after{content:"";position:absolute;right:0;top:calc(.06em - 2px);width:4px;height:4px;border-top:1.4px solid currentColor;border-right:1.4px solid currentColor;transform:rotate(45deg)}.lim{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;line-height:1.1;margin-right:.25em}.lim span+span{font-size:.62em}
+.hinhve{display:block;width:100%;max-width:290px;margin:0 auto 8px}.hinhve path,.hinhve circle{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.hinhve .to{stroke:var(--vang);stroke-width:4}.hinhve text{fill:currentColor;font:700 17px system-ui;text-anchor:middle}
+.lua button .ct{font-size:1.15em}
