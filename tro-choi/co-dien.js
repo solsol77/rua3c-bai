@@ -92,7 +92,7 @@
     var ban = function (e) { if (G.go && e.key.length === 1 && e.key !== " " && !e.ctrlKey && !e.metaKey && !e.altKey) { if (!dung && !xong) { e.preventDefault(); G.go(e.key); } return; } var t = { ArrowLeft: "trai", ArrowRight: "phai", ArrowUp: "len", ArrowDown: "xuong", " ": "ban" }[e.key]; if (!t || dung || xong || !G.phim || (t === "ban" && e.target.tagName === "BUTTON")) return; e.preventDefault(); G.phim(t); };
     document.addEventListener("keydown", ban);
     C.khiRoi(function () { xong = true; cancelAnimationFrame(ma); document.removeEventListener("keydown", ban); C.G = null; });
-    window.scrollTo(0, o.cao && document.documentElement.scrollHeight > window.innerHeight + 4 ? $("cau2").getBoundingClientRect().top + window.pageYOffset - 4 : 0);   /* máy nhỏ: nhường chỗ cho bàn phím */
+    window.scrollTo(0, o.cao && document.documentElement.scrollHeight > window.innerHeight + 4 ? $(window.innerHeight < 640 ? "cau2" : "phai").getBoundingClientRect().top + window.pageYOffset - 6 : 0);   /* máy nhỏ: nhường chỗ cho bàn phím */
   }
   /* vật rơi, mảnh nổ cho vui mắt */
   function hieuUng() {
@@ -318,24 +318,38 @@
     } });
   };
 
-  /* 🍉 cắt trái cây: vuốt qua trái mang đáp án khớp với đề, né trái sai, đừng để trái đúng rơi mất */
+  /* 🍉 cắt trái cây: vuốt qua trái mang đáp án khớp với đề, né trái sai, đừng để trái đúng rơi mất.
+     Toán có thêm kiểu cắt hết đáp án sai, chừa đáp án đúng. Chương có TRO.cauCat() thì đề là câu hỏi có hình, đáp án sai đi theo từng câu. */
+  /* đáp án sai sát với số đúng, để không đoán được bằng mắt */
+  var saiGan = function (t) { if (!/^\d+$/.test(t.replace(/\s/g, ""))) return []; var n = +t.replace(/\s/g, ""), r = [n - 1, n + 1, n - 2, n + 2]; if (n > 19) r.push(n - 10, n + 10); return tron(r.filter(function (x) { return x >= 0; })).map(function (x) { return String(x).replace(/\B(?=(\d{3})+$)/g, x > 999 ? " " : ""); }); };
   C.BANG.cattrai = function (tro) {
-    mo(tro, { viec: "Cắt đúng trái cây hợp với đề", cach: "Trái cây rơi từ trên xuống. Vuốt ngón tay ngang qua trái đúng để cắt đôi. Có lượt tới hai trái đúng, nhớ cắt đủ. Cắt nhầm hoặc để rơi mất trái đúng thì mất một tim.", tao: function (tt) {
-      var L = C.T.lop, tu = layTu(9, 10, 18), QUA = traiCay(), SO = L < 3 ? 10 : 12, lau = C.T.mon ? (L < 3 ? 8.5 : L < 8 ? 10 : 13) : L < 3 ? 8.5 : 7.5, roi = [], manh = [], vet = [], hang = [], nay, n = 0, dung = 0, lo = 0, tim = 5, nghi = 0, mien = 0, qua = 0, nhan1 = false, dai = 0, gio = 0, het = false, hu = hieuUng();
+    var hoi = !!C.T.cauCat, toan = !!C.T.mon;
+    mo(tro, { viec: hoi ? "Cắt hết trái mang đáp án sai" : toan ? "Cắt trái cây theo đáp án" : "Cắt đúng trái cây hợp với đề", cao: hoi ? 100 : 0, thap: hoi ? 320 : 0,
+      chon: toan && !hoi ? { ten: "Kiểu chơi", khoa: "catkieu", ds: ["Cắt đáp án sai", "Cắt đáp án đúng"] } : null,
+      cach: hoi ? "Vuốt ngón tay ngang qua trái mang đáp án sai để cắt đôi. Chừa lại trái mang đáp án đúng. Cắt nhầm trái đúng hoặc để sót trái sai thì mất một tim." : toan ? "Vuốt ngón tay ngang qua trái để cắt đôi. Kiểu “Cắt đáp án sai”: cắt hết các trái sai, chừa lại trái đúng. Kiểu “Cắt đáp án đúng”: chỉ cắt trái đúng. Cắt nhầm hoặc để sót thì mất một tim." : "Trái cây rơi từ trên xuống. Vuốt ngón tay ngang qua trái đúng để cắt đôi. Có lượt tới hai trái đúng, nhớ cắt đủ. Cắt nhầm hoặc để rơi mất trái đúng thì mất một tim.", tao: function (tt) {
+      var L = C.T.lop, tu = layTu(9, 10, 18), QUA = traiCay(), boSai = hoi || (toan && !C.p().catkieu), SO = L < 3 || boSai ? 10 : 12, lau = hoi ? 17 : toan ? (L < 3 ? 8.5 : L < 8 ? 10 : 13) : L < 3 ? 8.5 : 7.5, roi = [], manh = [], vet = [], hang = [], nay, n = 0, dung = 0, lo = 0, tim = 5, nghi = 0, mien = 0, qua = 0, nhan1 = false, dai = 0, gio = 0, het = false, hu = hieuUng();
       function luot() {
-        if (n >= SO) { het = true; return tt.het(lo <= 1 ? 3 : lo <= 3 ? 2 : 1, "Cắt đúng " + dung + " trái, nhầm hoặc để rơi " + lo + " lần"); }
-        n++; if (!hang.length) hang = tron(tu.filter(function (w) { return w !== nay; })); nay = hang.pop();
+        if (n >= SO) { het = true; return tt.het(lo <= 1 ? 3 : lo <= 3 ? 2 : 1, "Cắt đúng " + dung + " trái, nhầm hoặc để " + (boSai ? "sót " : "rơi ") + lo + " lần"); }
+        n++; if (boSai) return luotSai(); if (!hang.length) hang = tron(tu.filter(function (w) { return w !== nay; })); nay = hang.pop();
         var so = L < 3 ? 3 : n < 4 ? 4 : 5, hai = n > 2 && Math.random() < 0.4, ds = tron(tron(tu.filter(function (w) { return w !== nay; })).slice(0, so - (hai ? 2 : 1)).concat(nay, hai ? nay : [])), cot = tron([0, 1, 2]).concat(tron([0, 1, 2]));
         roi = ds.map(function (w, i) { return { w: w, x: 60 + cot[i] * 120, y: -30 - (i % 3) * 38 - Math.floor(i / 3) * 215, a: QUA[qua++ % QUA.length], l: Math.random() * 6 }; });
         de({ w: nay.w, vi: nay.vi, h: nay.h, n: nay.n }, nh ? "Cắt hình của từ" : C.loi("cat", "Cắt từ có nghĩa"));
       }
-      var con = function () { return roi.some(function (q) { return q.w === nay; }); };
+      function luotSai() {
+        var so = L < 3 ? 2 : 3, sai, ds, cot = tron([0, 1, 2]).concat(tron([0, 1, 2])), co = {};
+        if (hoi) { ds = C.T.cauCat(); nay = { w: ds.dap, vi: ds.chu, src: "bai" }; sai = tron(ds.sai || saiGan(ds.dap)); }
+        else { if (!hang.length) hang = tron(tu.filter(function (w) { return w !== nay; })); nay = hang.pop(); sai = saiGan(nay.w).slice(0, 2).concat(tron(tu.filter(function (w) { return w !== nay; })).map(function (w) { return w.w; })); }
+        co[nay.w] = 1; sai = sai.filter(function (t) { if (co[t]) return false; co[t] = 1; return true; }).slice(0, so).map(function (t) { return { w: t, vi: "", src: "bai" }; });
+        roi = tron(sai.concat(nay)).map(function (w, i) { return { w: w, x: 60 + cot[i] * 120, y: -30 - (i % 3) * 34 - Math.floor(i / 3) * 190, a: QUA[qua++ % QUA.length], l: Math.random() * 6 }; });
+        if (hoi) { $("cau2").className = "cau2 cocau"; $("cau2").innerHTML = "<small>Cắt các đáp án sai</small><b>" + ds.de + "</b>" + (ds.hinh ? '<div class="hinhde">' + ds.hinh + "</div>" : ""); } else de(nay, "Cắt các đáp án sai của");
+      }
+      var nenCat = function (q) { return (q.w === nay) !== boSai; }, con = function () { return roi.some(nenCat); };
       function hong(t) { lo++; tim--; mien = 0.6; tt.sai(nay, t); if (tim <= 0) { het = true; tt.het(n - 1 >= SO / 2 ? 1 : 0, "Hết tim rồi. Cắt đúng " + dung + " trái"); } }
       function cat(q, goc) {
-        if (q.w !== nay && mien > 0) return; roi.splice(roi.indexOf(q), 1); [-1, 1].forEach(function (s) { manh.push({ a: q.a, x: q.x, y: q.y + (nh ? -41 : -27), g: goc, s: s, t: 1, sai: q.w !== nay }); }); hu.no(q.x, q.y - 20, q.w === nay ? "#ff6b8a" : "#97a1ad");
-        if (q.w !== nay) return hong("Đó là " + ghi(q.w)); dung++; if (con()) return C.keu("ban"); tt.dung(nay); xongLuot();
+        if (!nenCat(q) && mien > 0) return; roi.splice(roi.indexOf(q), 1); [-1, 1].forEach(function (s) { manh.push({ a: q.a, x: q.x, y: q.y + (nh ? -41 : -27), g: goc, s: s, t: 1, sai: !nenCat(q) }); }); hu.no(q.x, q.y - 20, nenCat(q) ? "#ff6b8a" : "#97a1ad");
+        if (!nenCat(q)) { if (!boSai) return hong("Đó là " + ghi(q.w)); hong("Trái này đúng mà, phải chừa lại: " + ghi(nay)); if (!het) xongLuot(); return; } dung++; if (con()) return C.keu("ban"); tt.dung(nay); xongLuot();
       }
-      function xongLuot() { roi.forEach(function (q) { q.bo = true; }); nghi = 0.9; }
+      function xongLuot() { roi.forEach(function (q) { q.bo = true; }); nghi = boSai ? 1.5 : 0.9; }
       /* đoạn vuốt a→b chạm trái nào thì cắt trái đó */
       function vuot(a, b) {
         var dx = b[0] - a[0], dy = b[1] - a[1], l2 = dx * dx + dy * dy, goc = Math.atan2(dy, dx);
@@ -346,13 +360,13 @@
           hu.buoc(d); gio += d; mien = Math.max(0, mien - d); vet = vet.filter(function (p) { return gio - p[2] < 0.16; });
           manh = manh.filter(function (m) { m.t -= d; m.x += m.s * -Math.sin(m.g) * 70 * d; m.y += (m.s * Math.cos(m.g) * 50 + (1 - m.t) * 330) * d; return m.t > 0; });
           if (het) return; tt.phai("❤️".repeat(tim) + " " + n + "/" + SO);
-          var v = H / lau * tt.toc * (1 + n * 0.015), rot = null; roi.forEach(function (q) { q.y += (q.bo ? 420 : v) * d; if (q.y > H + 20) { if (q.w === nay && !q.bo) rot = q; q.y = 1e4; } }); roi = roi.filter(function (q) { return q.y < 1e4; });
-          if (rot) { hong("Rơi mất rồi: " + ghi(nay)); if (!het && !con()) xongLuot(); }
+          var v = H / lau * tt.toc * (1 + n * 0.015), rot = null; roi.forEach(function (q) { q.y += (q.bo ? (boSai && q.w === nay ? 60 : 420) : v) * d; if (q.y > H + 20) { if (nenCat(q) && !q.bo) rot = q; q.y = 1e4; } }); roi = roi.filter(function (q) { return q.y < 1e4; });
+          if (rot) { hong((boSai ? "Còn sót đáp án sai. " : "Rơi mất rồi: ") + ghi(nay)); if (!het && (boSai || !con())) xongLuot(); }
           if (nghi > 0 && !het) { nghi -= d; if (nghi <= 0) luot(); }
         },
         ve: function () {
           nen("#5b4b9a", "#f7a98b"); tronTo(290, H - 74, 34, "#ffe3a3"); [[60, 100, "#8a5f93"], [220, 120, "#79528a"], [370, 95, "#8a5f93"]].forEach(function (q) { g.beginPath(); g.ellipse(q[0], H + 40, 150, q[1], 0, 0, 2 * PI); g.fillStyle = q[2]; g.fill(); });
-          roi.forEach(function (q) { veTrai(q, q.bo ? 0.35 : 1); });
+          roi.forEach(function (q) { var o = boSai && q.bo && q.w === nay; if (o) tronTo(q.x, q.y - 18, 54, "rgba(143,227,176,.75)", "#fff"); veTrai(q, q.bo && !o ? 0.35 : 1); });
           manh.forEach(function (m) { if (!m.a.complete || !m.a.naturalWidth) return; g.save(); g.globalAlpha = Math.min(1, m.t * 1.6) * (m.sai ? 0.6 : 1); g.translate(m.x, m.y); g.rotate(m.g + m.s * (1 - m.t) * 0.9); g.beginPath(); g.rect(-60, m.s > 0 ? 0 : -60, 120, 60); g.clip(); g.rotate(-m.g); g.drawImage(m.a, -37, -37, 74, 74); g.restore(); }); hu.ve();
           for (var i = 1; i < vet.length; i++) { g.beginPath(); g.moveTo(vet[i - 1][0], vet[i - 1][1]); g.lineTo(vet[i][0], vet[i][1]); g.lineCap = "round"; g.lineWidth = 2 + 9 * i / vet.length; g.strokeStyle = "rgba(255,255,255,.85)"; g.stroke(); }
         },
@@ -361,7 +375,7 @@
           if (t === "len") { nhan1 = false; if (dai < 10) vuot([x, y], [x + 1, y]); return; }   /* chạm nhẹ một cái cũng cắt được */
           if (l < 3) return; vet.push([x, y, gio]); if (dai >= 10) vuot(p, [x, y]);
         },
-        thu: function () { return { roi: roi, nay: nay, lo: lo }; } };
+        thu: function () { return { roi: roi, nay: nay, lo: lo, nenCat: nenCat, boSai: boSai }; } };
     } });
   };
 

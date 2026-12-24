@@ -20,7 +20,15 @@
       T.muc.toan = cau(dem, 2, "bai").concat(cau(B.dang.filter(function (d) { return d.kho; }), 1, "them"));
       T.muc.buoc = cau(thuong.filter(function (d) { return /(^|\.)buoc/.test(d.id); }), 12, "bai"); T.muc.buoc.forEach(function (q) { q.goc = ""; });
       var co = {}; T.tu = A.tron(B.cap ? B.cap() : []).filter(function (x) { if (co[x[1]]) return false; co[x[1]] = 1; return true; }).map(function (x) { return { w: x[0], vi: x[1], dn: x[1], ipa: "", src: "bai", loai: x[2] || "", g: x[2] || "", noi: /^[−\d\s,()]+$/.test(x[0]) && /[-+−×·:]/.test(x[1]) && !/[a-zA-ZÀ-ỹ]/.test(x[1]) }; });
+      khaiBang();
     };
+    var DV = { mm: ["d", 1], cm: ["d", 10], dm: ["d", 100], m: ["d", 1e3], km: ["d", 1e6], "cm²": ["s", 1], "dm²": ["s", 100], "m²": ["s", 1e4], ha: ["s", 1e8], "km²": ["s", 1e10], "cm³": ["v", 1], ml: ["v", 1], "dm³": ["v", 1e3], l: ["v", 1e3], "m³": ["v", 1e6], g: ["k", 1], kg: ["k", 1e3], "yến": ["k", 1e4], "tạ": ["k", 1e5], "tấn": ["k", 1e6], "giây": ["t", 1], "phút": ["t", 60], "giờ": ["t", 3600] };
+    /* hai đáp án viết khác nhau mà bằng nhau (90 dm và 900 cm, 1/2 và 0,5) thì không được đứng chung một lượt */
+    function giaTri(s) {
+      var m = /^(−?)([\d\s]+)(?:,(\d+))?(?:\/(\d+))?\s*(%|\S*)$/.exec(s), v, u; if (!m) return ""; v = +(m[2].replace(/\s/g, "") + "." + (m[3] || 0)) / (m[4] || 1) * (m[1] ? -1 : 1);
+      if (!m[5] || m[5] === "%") return "n" + (m[5] ? v / 100 : v).toFixed(6); u = DV[m[5]]; return u ? u[0] + (v * u[1]).toFixed(3) : "";
+    }
+    function khaiBang() { var o = {}; T.tu.forEach(function (w) { var k = giaTri(w.w); if (k) (o[k] = o[k] || []).push(w); }); Object.keys(o).forEach(function (k) { o[k].forEach(function (w) { w.tranh = o[k].map(function (x) { return x.w; }); }); }); }
     T.moi();
     T.giai = function (q) { var m = q.m; if (q.w) return [C.ghiTu(q.w), "", A.chu(C.ghiTu(q.w))]; return ["<b>" + A.dapChu(m) + "</b>", A.M(m.giai), A.chu(A.M(m.de)).slice(0, 70) + " → " + A.chu(A.dapChu(m))]; };
     T.loi = { ban: "Bắn đáp án của", dao: "Đào đáp án của", heo: "Heo thèm đáp án của", cat: "Cắt đáp án của", gach: "Đáp án này hợp với cột nào?", noi: "Nối hai ô đi với nhau", giay: "Đáp án nào đúng?", bn: "Không sao, đây là câu khó mà:" };
@@ -29,7 +37,7 @@
     C.DANG.toan = { viec: "", muc: true, ve: veToan }; C.DANG.buoc = { viec: "", muc: true, ve: veToan }; C.DANG.bancung.viec = "Bắn rơi 3 đáp án sai";
     T.tro = [{ ma: "tron", ten: "Chơi trộn 10 câu", bt: be ? "🎲" : "🎯", mau: be ? "#ffd84d" : "#ffc531", ta: "Đủ dạng trong " + chu + ", có câu bất ngờ", dang: ["toan"] },
       { ma: "heo", ten: "Heo ăn trái cây", bt: "🐷", mau: "#ffd0dc", ta: "Bụng heo hiện đề, cho heo ăn đúng trái mang đáp án", dau: "🕹️ Trò kinh điển" },
-      { ma: "cattrai", ten: "Cắt trái cây", bt: "🍉", mau: "#ffc4cf", ta: "Vuốt tay cắt trái mang đáp án đúng" },
+      { ma: "cattrai", ten: "Cắt trái cây", bt: "🍉", mau: "#ffc4cf", ta: "Cắt các đáp án sai, chừa đáp án đúng" },
       { ma: "camap", ten: "Cá mập gõ số", bt: "🦈", mau: "#bfe3ff", ta: "Gõ đáp án trước khi cá mập bơi tới" },
       { ma: "bantrung", ten: "Bắn trứng", bt: "🥚", mau: "#ffe08a", ta: "Ngắm, bắn vỡ chùm trứng đúng đáp án" },
       { ma: "coc", ten: "Cóc bắn trứng", bt: "🐸", mau: "#c4e8b4", ta: "Chặn chuỗi trứng bò về hang" },
@@ -40,7 +48,18 @@
       { ma: "giay", ten: "Thử thách " + T.giay + " giây", bt: "⏱", mau: "#ff9d8a", ta: "Phá kỷ lục của chính mình" }];
     /* chương ít cặp phép tính ↔ kết quả: chỉ có lượt chơi trộn */
     var kq = {}; T.tu.forEach(function (x) { kq[x.w] = 1; });
-    if (Object.keys(kq).length < 9) T.tro = T.tro.slice(0, 1);
+    if (Object.keys(kq).length < 9) {
+      var cat = T.tro.filter(function (t) { return t.ma === "cattrai"; })[0]; T.tro = T.tro.slice(0, 1);
+      if (cauCat().length > 5) { cat.dau = "🕹️ Trò kinh điển"; T.tro.push(cat); var chuaHoi = []; T.cauCat = function () { if (!chuaHoi.length) { T.moi(); chuaHoi = A.tron(cauCat()); } return chuaHoi.pop(); }; }
+    }
+    /* câu hỏi cho trò cắt trái cây: câu chọn đáp án có từ 2 đáp án sai, hoặc câu điền số tự nhiên */
+    function cauCat() {
+      return T.muc.toan.map(function (q) {
+        var ch = function (t) { return A.chu(A.M(String(t))); }, sai = q.k === "chon" ? (q.nhieu || q.ds || []).filter(function (t) { return t !== q.dap; }) : null;
+        if (q.k !== "chon" && q.k !== "so") return null; if (sai ? sai.length < 2 || sai.concat(q.dap).some(function (t) { return /\\f/.test(t) || ch(t).length > 26; }) : !/^\d+$/.test(q.dap)) return null;
+        return { de: A.M(q.de), chu: ch(q.de), hinh: q.hinh, dap: sai ? ch(q.dap) : A.so(q.dap), sai: sai && sai.map(ch) };
+      }).filter(Boolean);
+    }
     if (T.tu.filter(C.goSo).length < 8) T.tro = T.tro.filter(function (t) { return t.ma !== "camap"; });   /* đáp án không gõ được bằng phím số */
     if (T.muc.buoc.length) T.tro.push({ ma: "buocsai", ten: "Tìm bước sai", bt: "🔍", mau: "#d9b8ff", ta: "Bài giải có đúng một dòng sai", dang: ["buoc"] });
     window.TRO = T;  tua(muc.ten, "Trò chơi Toán lớp " + L); C.mo();
