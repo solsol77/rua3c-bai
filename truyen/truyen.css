@@ -13,7 +13,8 @@ body.lon .khung{box-shadow:0 0 0 2px #596096}
 .bong:after{content:"";position:absolute;bottom:-9px;left:var(--duoi,30px);width:14px;height:14px;background:#fff;border:solid #22304a;border-width:0 2.5px 2.5px 0;transform:skewX(-20deg) rotate(45deg)}
 .bong.p:after{left:auto;right:var(--duoi,30px);transform:skewX(20deg) rotate(45deg)}
 body.be .bong{font-size:27px}.bong small{display:block;font:15.5px/1.3 system-ui;color:#4a5f78}
-.annghia .bong small,.annghia .nghia{display:none}
+.annghia .nghia{display:none!important}
+small.nghia{display:block;text-align:inherit;font:15.5px/1.3 system-ui;color:var(--mo);margin:2px 0 0}.dan small.nghia{color:#5b4a12}button.dan{text-align:left}.nut small{display:none}
 .bong .l{font-size:17px;margin-left:6px}.lien{white-space:nowrap}
 .thanhtruyen{display:flex;gap:8px}.thanhtruyen button{border:0;border-radius:99px;background:var(--the);min-height:40px;padding:0 14px;font-size:15.5px;font-weight:700}
 .hoi{border:3px solid var(--vang)}

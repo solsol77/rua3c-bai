@@ -1,5 +1,5 @@
 /* Truyện bé chọn đường đi – phần chạy truyện. Dùng lõi tro-choi/choi.js (sao, người chơi, tiếng), cảnh ở canh.js.
-   Mỗi truyện: TRUYEN.push({ ma, ten, vi, bt, mau, ta, bia: ô tranh, noi: true = đọc tiếng Anh, dau: nút đầu, sao: [số lỗi tối đa để được 3 sao, 2 sao],
+   Mỗi truyện: TRUYEN.push({ ma, ten, vi, bt, mau, ta, bia: ô tranh, noi: true = truyện Tiếng Anh, mọi lời viết "English|nghĩa" và đọc thành tiếng, dau: nút đầu, sao: [số lỗi tối đa để được 3 sao, 2 sao],
      manh: {mã: câu ghi sổ tay}, ket: {mã: {bt, ten, goi: gợi ý khi chưa tìm ra, sao: số sao cao nhất của cái kết này (mặc định 3)}}, nut: {mã: nút hoặc hàm(t) trả về nút} })
    t = {manh: [mã manh mối], da: {nút đã qua}}
    Nút: { tranh: [ô], hoi: hàm trả về câu hỏi, chon: [{chu, nghia, hinh, toi}] (ngã rẽ, không có đúng sai), hoiRe: lời ở ngã rẽ, toi: nút sau, manh: mã manh mối nhận được, ket: mã kết thúc }
@@ -9,32 +9,44 @@
      + ds: [{v, chu, hinh, svg}], dap   |   + xep: "bike"   |   + so: "−5"   |   + ma: [{de, so, goiy, giai}] (mỗi kết quả là một chữ cái)
    Lưu ở người chơi của lõi: p.truyen[mã] = {ket: [mã kết thúc đã tìm ra], dang: chỗ đang đọc}. */
 (function (C, K) {
-  var $ = C.$, esc = C.esc, tron = C.tron, A = window.TRUYEN, S, t, anNghia = false;
+  var $ = C.$, esc = C.esc, tron = C.tron, A = window.TRUYEN, S, t;
+  /* truyện Tiếng Anh: mọi chữ là tiếng Anh, viết "English|nghĩa tiếng Việt"; nghĩa chỉ hiện khi em bấm nút Tiếng Việt */
+  var dich = function (x) { if (!S.noi || !x) return x || ""; x = String(x).split("|"); return x[0] + (x[1] ? '<small class="nghia">' + x[1] + "</small>" : ""); };
+  var anh = function (x) { return S.noi ? String(x || "").split("|")[0] : x || ""; };
+  /* chữ trên nút */
+  var CHU = { tiep: ["Tiếp ▶", "Next ▶"], lat: ["Lật trang ▶", "Turn the page ▶"], dung: ["Đúng rồi!", "Yes! Well done!|Đúng rồi!"], nga: ["Em chọn đường nào?", "Which way?|Em chọn đường nào?"], lai: ["↩ Thử lại", "↩ Try again"], hieu: ["Hiểu rồi, đi tiếp ▶", "OK, go on ▶"], nham: ["Rẽ nhầm mất rồi! Quay lại thử lần nữa nhé.", "Oops! Try again.|Rẽ nhầm mất rồi! Thử lại nhé."], giai: ["Cùng xem lời giải nhé", "Let's look at the answer.|Cùng xem đáp án nhé."], doctiep: ["Đọc tiếp chỗ dở ▶", "Go on reading ▶"], docdau: ["Đọc lại từ đầu", "Start again"], mo: ["Mở truyện ▶", "Open the story ▶"], tim: ["Đã tìm ra # cái kết", "Endings: #|Số cái kết đã tìm ra"], chua: ["Chưa tìm ra", "Not yet"], moi: [" (mới!)", " (new!)"], het: ["Em đã đọc hết mọi ngả của truyện!", "You found all the endings!|Em đã đọc hết mọi ngả của truyện!"], nhan: ["Nhận sao", "Get your stars"], ve: ["Về bìa truyện", "Back to the cover"], quay: ["↩ Quay lại ngã rẽ trước", "↩ Choose another way"], traloi: ["Trả lời", "OK"] };
+  var ch = function (k) { return dich(CHU[k][S.noi ? 1 : 0]); };
+  var hienNghia = function () { return !!C.p().hienNghia; };
+  var nutNghia = function () { return S.noi ? '<button id="nghia" aria-pressed="false"></button>' : ""; };
+  function noiNghia() {
+    var v = function () { document.body.classList.toggle("annghia", !hienNghia()); $("nghia").textContent = hienNghia() ? "🇻🇳 Ẩn nghĩa" : "🇻🇳 Xem nghĩa"; $("nghia").setAttribute("aria-pressed", hienNghia()); };
+    if (!$("nghia")) return; v(); $("nghia").onclick = function () { C.p().hienNghia = !hienNghia(); C.luu(); v(); };
+  }
   var kho = function () { var p = C.p(); p.truyen = p.truyen || {}; return p.truyen[S.ma] = p.truyen[S.ma] || { ket: [], dang: null }; };
   var chep = function (x) { return JSON.parse(JSON.stringify(x)); };
   var tru = function (s) { return String(s).replace(/-/g, "−"); };
   var noi = function (s) { if (S.noi) C.doc(s); };
 
   function khung(o) {
-    var c = '<div class="khung"><svg viewBox="0 0 400 300" aria-hidden="true">' + o.canh() + (o.vat || []).map(K.vat).join("") + (o.truoc ? o.truoc() : "") + '</svg><div class="tren2"' + (o.cao ? ' style="--cao:' + o.cao + '"' : "") + ">" + (o.dan ? '<div class="dan">' + o.dan + "</div>" : "");
+    var c = '<div class="khung"><svg viewBox="0 0 400 300" aria-hidden="true">' + o.canh() + (o.vat || []).map(K.vat).join("") + (o.truoc ? o.truoc() : "") + '</svg><div class="tren2"' + (o.cao ? ' style="--cao:' + o.cao + '"' : "") + ">" + (o.dan ? "<" + (S.noi ? 'button data-doc="' + esc(anh(o.dan)) + '"' : "div") + ' class="dan">' + dich(o.dan) + "</" + (S.noi ? "button" : "div") + ">" : "");
     (o.loi || []).forEach(function (l) {
       var the = S.noi ? "button" : "p";
-      c += "<" + the + ' class="bong ' + l[0] + '"' + (S.noi ? ' data-doc="' + esc(l[1]) + '"' : "") + (l[3] ? ' style="--duoi:' + l[3] + 'px"' : "") + ">" + (S.noi ? l[1].replace(/(\S+)$/, '<span class="lien">$1<span class="l">🔊</span></span>') : l[1]) + (l[2] ? "<small>" + l[2] + "</small>" : "") + "</" + the + ">";
+      c += "<" + the + ' class="bong ' + l[0] + '"' + (S.noi ? ' data-doc="' + esc(l[1]) + '"' : "") + (l[3] ? ' style="--duoi:' + l[3] + 'px"' : "") + ">" + (S.noi ? l[1].replace(/(\S+)$/, '<span class="lien">$1<span class="l">🔊</span></span>') : l[1]) + (l[2] ? '<small class="nghia">' + l[2] + "</small>" : "") + "</" + the + ">";
     });
     return c + "</div></div>";
   }
-  var docO = function (o) { if (S.noi && o.loi) noi(o.loi.map(function (l) { return l[1]; }).join(" ")); };
+  var docO = function (o) { if (S.noi) noi([anh(o.dan)].concat((o.loi || []).map(function (l) { return l[1]; })).join(" ")); };
   var cuon = function (x) { var y = x.getBoundingClientRect().top + window.scrollY - 8; window.scrollTo({ top: y, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); };
   function them(h, o) { var x = document.createElement("div"); x.innerHTML = h; x = x.firstElementChild; (o || $("trang")).appendChild(x); return x; }
 
   /* ---- bìa truyện ---- */
   function kets(co, moi) {
-    return '<div class="kets">' + Object.keys(S.ket).map(function (k) { var c = co.indexOf(k) >= 0; return '<span class="' + (c ? "co" : "") + '"><b>' + (c ? S.ket[k].bt : "❔") + "</b>" + (c ? S.ket[k].ten + (k === moi ? " (mới!)" : "") : "Chưa tìm ra") + "</span>"; }).join("") + "</div>";
+    return '<div class="kets">' + Object.keys(S.ket).map(function (k) { var c = co.indexOf(k) >= 0; return '<span class="' + (c ? "co" : "") + '"><b>' + (c ? S.ket[k].bt : "❔") + "</b>" + (c ? dich(S.ket[k].ten) + (k === moi ? ch("moi") : "") : ch("chua")) + "</span>"; }).join("") + "</div>";
   }
   function bia(x) {
     S = x; var k = kho(), n = k.ket.length, tong = Object.keys(S.ket).length;
-    C.man(C.thanh(S.vi || S.ten) + '<div class="biatruyen">' + khung(S.bia) + '<div class="box"><h2>' + S.ten + "</h2>" + (S.vi ? '<p class="giua nho">' + S.vi + "</p>" : "") + '<p class="giua">' + S.ta + '</p><div class="giua">' + (k.dang ? '<button class="nut" id="tiep">Đọc tiếp chỗ dở ▶</button><button class="nut phu" id="dau">Đọc lại từ đầu</button>' : '<button class="nut" id="dau">Mở truyện ▶</button>') + "</div><h3>Đã tìm ra " + n + "/" + tong + " cái kết</h3>" + kets(k.ket) + "</div></div>");
-    C.noiLui();
+    C.man(C.thanh(S.noi ? "" : S.ten, '<span class="thanhtruyen">' + nutNghia() + "</span>") + '<div class="biatruyen">' + khung(S.bia) + '<div class="box"><h2>' + S.ten + "</h2>" + (S.vi ? '<p class="giua nho nghia">' + S.vi + "</p>" : "") + '<p class="giua">' + dich(S.doan || S.ta) + '</p><div class="giua">' + (k.dang ? '<button class="nut" id="tiep">' + ch("doctiep") + '</button><button class="nut phu" id="dau">' + ch("docdau") + '</button>' : '<button class="nut" id="dau">' + ch("mo") + '</button>') + "</div><h3>" + ch("tim").replace("#", n + "/" + tong) + "</h3>" + kets(k.ket) + "</div></div>");
+    C.noiLui(); noiNghia(); C.khiRoi(function () { document.body.classList.remove("annghia"); });
     $("dau").onclick = function () { t = { manh: [], da: {}, loi: 0, hoi: 0, re: null, lui: false }; di(S.dau); };
     if (k.dang) $("tiep").onclick = function () { t = chep(k.dang.t); di(k.dang.nut); };
   }
@@ -46,9 +58,8 @@
     var n = S.nut[ma], i = 0;
     kho().dang = { nut: ma, t: chep(t) }; C.luu();
     if (typeof n === "function") n = n(t);
-    C.man(C.thanh(S.vi || S.ten, '<span class="thanhtruyen">' + (S.noi ? '<button id="nghia"></button>' : "") + (S.manh ? '<button id="sotay" aria-label="Sổ tay thám tử">📒 ' + t.manh.length + "/" + Object.keys(S.manh).length + "</button>" : "") + "</span>") + '<div id="trang"></div><p class="day2" id="day"></p>');
-    C.noiLui(); C.khiRoi(function () { if (S.noi && C.coLoa) speechSynthesis.cancel(); });
-    if ($("nghia")) { var vn = function () { $("nghia").textContent = anNghia ? "🇻🇳 Hiện nghĩa" : "🇻🇳 Ẩn nghĩa"; $("trang").classList.toggle("annghia", anNghia); }; vn(); $("nghia").onclick = function () { anNghia = !anNghia; vn(); }; }
+    C.man(C.thanh(S.ten, '<span class="thanhtruyen">' + nutNghia() + (S.manh ? '<button id="sotay" aria-label="Sổ tay thám tử">📒 ' + t.manh.length + "/" + Object.keys(S.manh).length + "</button>" : "") + "</span>") + '<div id="trang"></div><p class="day2" id="day"></p>');
+    C.noiLui(); noiNghia(); C.khiRoi(function () { document.body.classList.remove("annghia"); if (S.noi && C.coLoa) speechSynthesis.cancel(); });
     if ($("sotay")) $("sotay").onclick = function () {
       var x = $("so-mo"); if (x) return x.remove();
       x = document.createElement("div"); x.id = "so-mo"; x.className = "soi";
@@ -59,7 +70,7 @@
     var nut = function (chu, f) { $("day").innerHTML = '<button class="nut" id="toi">' + chu + "</button>"; $("toi").onclick = f; };
     function o() {
       var x = them(khung(n.tranh[i])); docO(n.tranh[i]); if (i) cuon(x); i++;
-      if (i < n.tranh.length) nut("Tiếp ▶", o); else if (n.hoi) nut("Tiếp ▶", hoi); else if (n.chon) nut("Tiếp ▶", re); else xong();
+      if (i < n.tranh.length) nut(ch("tiep"), o); else if (n.hoi) nut(ch("tiep"), hoi); else if (n.chon) nut(ch("tiep"), re); else xong();
     }
     function hoi() { $("day").innerHTML = ""; if (S.noi && C.coLoa) speechSynthesis.cancel(); t.hoi++; cauHoi(n.hoi(t), xong); }
     function xong() {
@@ -67,11 +78,11 @@
       t.da[ma] = 1;
       if (n.ket) return ketThuc(n.ket);
       if (n.chon) return re();
-      if (n.hoi) di(n.toi); else nut("Lật trang ▶", function () { di(n.toi); });
+      if (n.hoi) di(n.toi); else nut(ch("lat"), function () { di(n.toi); });
     }
     function re() {
       $("day").innerHTML = ""; t.da[ma] = 1;
-      var ds = typeof n.chon === "function" ? n.chon(t) : n.chon, x = them('<div class="box nga"><h3>' + (n.hoiRe || "Em chọn đường nào?") + '</h3><div class="lua ' + (ds[0].hinh ? "doi" : "dai") + '">' + ds.map(function (c, j) { return '<button data-j="' + j + '">' + (c.hinh ? '<img src="' + K.goc + c.hinh + '.svg" alt="">' : "") + c.chu + (c.nghia ? '<small class="nghia">' + c.nghia + "</small>" : "") + "</button>"; }).join("") + "</div></div>");
+      var ds = typeof n.chon === "function" ? n.chon(t) : n.chon, x = them('<div class="box nga"><h3>' + (n.hoiRe ? dich(n.hoiRe) : ch("nga")) + '</h3><div class="lua ' + (ds[0].hinh ? "doi" : "dai") + '">' + ds.map(function (c, j) { return '<button data-j="' + j + '">' + (c.hinh ? '<img src="' + K.goc + c.hinh + '.svg" alt="">' : "") + c.chu + (c.nghia ? '<small class="nghia">' + c.nghia + "</small>" : "") + "</button>"; }).join("") + "</div></div>");
       cuon(x);
       x.onclick = function (e) { var b = e.target.closest("[data-j]"); if (!b) return; var c = ds[+b.dataset.j]; t.re = null; t.re = { nut: ma, t: chep(t) }; C.keu("lat"); noi(c.chu); di(c.toi); };
     }
@@ -80,16 +91,16 @@
 
   /* ---- câu hỏi: sai lần 1 truyện rẽ nhầm và có gợi ý, sai lần 2 xem lời giải rồi truyện đi tiếp ---- */
   function cauHoi(q, xong) {
-    var lan = 0, h = them('<div class="box hoi"><p class="viec">' + q.viec + "</p>" + (q.minh ? '<div class="minhhoa"><img src="' + K.goc + q.minh + '.svg" alt=""></div>' : "") + (q.cau ? '<button class="cautruyen" data-doc="' + esc(q.cau.replace(/_+/g, "…")) + '">' + esc(q.cau).replace(/_+/, '<span class="trongc" id="cho">&nbsp;</span>') + (q.cau.indexOf("_") < 0 ? ' <span class="l">🔊</span>' : "") + "</button>" : "") + '<div id="de2"></div><div id="tl2"></div><div id="ra2" aria-live="polite"></div></div>');
+    var lan = 0, h = them('<div class="box hoi"><p class="viec">' + dich(q.viec) + "</p>" + (q.minh ? '<div class="minhhoa"><img src="' + K.goc + q.minh + '.svg" alt=""></div>' : "") + (q.cau ? '<button class="cautruyen" data-doc="' + esc(q.cau.replace(/_+/g, "…")) + '">' + esc(q.cau).replace(/_+/, '<span class="trongc" id="cho">&nbsp;</span>') + (q.cau.indexOf("_") < 0 ? ' <span class="l">🔊</span>' : "") + "</button>" : "") + '<div id="de2"></div><div id="tl2"></div><div id="ra2" aria-live="polite"></div></div>');
     cuon(h); if (q.cau && q.cau.indexOf("_") < 0) noi(q.cau);
     function dung(loi) {
-      C.keu("dung"); $("ra2").innerHTML = '<div class="dungroi"><p><b>✔ ' + (loi || q.roi || "Đúng rồi!") + '</b></p><button class="nut" id="toi">Lật trang ▶</button></div>'; $("toi").onclick = xong; $("ra2").scrollIntoView({ block: "nearest" });
+      C.keu("dung"); $("ra2").innerHTML = '<div class="dungroi"><p><b>✔ ' + (loi || q.roi ? dich(loi || q.roi) : ch("dung")) + '</b></p><button class="nut" id="toi">' + ch("lat") + '</button></div>'; $("toi").onclick = xong; $("ra2").scrollIntoView({ block: "nearest" });
     }
     /* chua = {goiy, giai, sai}; lai = làm lại; hien = điền đáp án rồi đi tiếp */
     function sai(v, chua, lai, hien) {
       lan++; if (lan === 1) t.loi++; C.keu("sai");
       var o = typeof chua.sai === "function" ? chua.sai(v) : chua.sai, het = lan > 1;
-      $("ra2").innerHTML = '<div class="renham">' + (o && !het ? khung(o) : "") + '<div class="goiy2"><p><b>' + (het ? "Cùng xem lời giải nhé" : "Rẽ nhầm mất rồi! Quay lại thử lần nữa nhé.") + "</b></p><p>" + (het ? chua.giai : chua.goiy) + '</p></div><p class="giua"><button class="nut" id="toi">' + (het ? "Hiểu rồi, đi tiếp ▶" : "↩ Thử lại") + "</button></p></div>";
+      $("ra2").innerHTML = '<div class="renham">' + (o && !het ? khung(o) : "") + '<div class="goiy2"><p><b>' + ch(het ? "giai" : "nham") + "</b></p><p>" + dich(het ? chua.giai : chua.goiy) + '</p></div><p class="giua"><button class="nut" id="toi">' + ch(het ? "hieu" : "lai") + "</button></p></div>";
       if (o && !het) docO(o);
       cuon($("ra2")); $("toi").onclick = function () { $("ra2").innerHTML = ""; if (het) hien(); else { lai(); cuon(h); } };
     }
@@ -159,8 +170,8 @@
     /* đọc lại từ ngã rẽ: chỉ có sao khi ra cái kết mới, để không cày sao bằng một trang cuối */
     var coSao = !lui || moi;
     $("day").innerHTML = ""; C.keu("thang");
-    x = them('<div class="box giua"><h2>' + S.ket[ma].bt + " " + S.ket[ma].ten + "</h2><h3>Đã tìm ra " + k.ket.length + "/" + Object.keys(S.ket).length + " cái kết</h3>" + kets(k.ket, moi ? ma : "") + (con.length ? '<p class="nho">💡 ' + S.ket[con[0]].goi + "</p>" : "<p><b>Em đã đọc hết mọi ngả của truyện!</b></p>") + "<div>" + (coSao ? '<button class="nut" id="nhan">Nhận sao</button>' : '<button class="nut" id="nhan">Về bìa truyện</button>') + (re ? '<button class="nut phu" id="quay">↩ Quay lại ngã rẽ trước</button>' : "") + "</div></div>");
-    var truyen = S, nhan = function () { C.het(truyen.ma, lui ? 1 : sao, cong, { dem: lui ? "Cái kết mới: " + truyen.ket[ma].ten : t.loi ? "Rẽ nhầm " + t.loi + " lần" : "Không rẽ nhầm lần nào", choiLai: function () { bia(truyen); } }); };
+    x = them('<div class="box giua"><h2>' + S.ket[ma].bt + " " + dich(S.ket[ma].ten) + "</h2><h3>" + ch("tim").replace("#", k.ket.length + "/" + Object.keys(S.ket).length) + "</h3>" + kets(k.ket, moi ? ma : "") + (con.length ? '<p class="nho">💡 ' + dich(S.ket[con[0]].goi) + "</p>" : "<p><b>" + ch("het") + "</b></p>") + "<div>" + (coSao ? '<button class="nut" id="nhan">' + ch("nhan") + '</button>' : '<button class="nut" id="nhan">' + ch("ve") + '</button>') + (re ? '<button class="nut phu" id="quay">' + ch("quay") + '</button>' : "") + "</div></div>");
+    var truyen = S, nhan = function () { C.het(truyen.ma, lui ? 1 : sao, cong, { dem: lui ? "Cái kết mới: " + String(truyen.ket[ma].ten).split("|")[0] : t.loi ? "Rẽ nhầm " + t.loi + " lần" : "Không rẽ nhầm lần nào", choiLai: function () { bia(truyen); } }); };
     $("nhan").onclick = function () { if (coSao) nhan(); else bia(truyen); };
     if (re) $("quay").onclick = function () {
       /* chưa nhận sao mà quay lại thì cộng sao luôn, rồi mới về ngã rẽ */
