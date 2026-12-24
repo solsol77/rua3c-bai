@@ -1,0 +1,29 @@
+/* Lớp 5, chủ đề 9: Diện tích và thể tích của một số hình khối */
+{
+const { d, S, Ch, khoi, bang, ng, mot, ti, tron6 } = TOAN.D;
+const H = (a, b, c, u) => khoi("hop", [a + " " + u, b + " " + u, c + " " + u]), L = (a, u) => khoi("lapphuong", [a + " " + u]);
+const bo = () => { const a = ng(4, 12), b = ng(2, a - 1), c = ng(2, 10); return [a, b, c]; };
+TOAN.chuong(9, {
+  bai: ["Diện tích xung quanh, diện tích toàn phần", "Thể tích hình hộp chữ nhật, hình lập phương", "Hình trụ và bài toán thực tế"],
+  the: [
+    { b: 0, ten: "Hình hộp chữ nhật", ghi: "Diện tích xung quanh = chu vi đáy × chiều cao. Toàn phần = xung quanh + 2 lần diện tích đáy.", hinh: H("a", "b", "c", ""), vd: ["Dài 5, rộng 3, cao 4 (cm): xung quanh (5 + 3) × 2 × 4 = <b>64</b> (cm²), toàn phần 64 + 5 × 3 × 2 = <b>94</b> (cm²)"] },
+    { b: 0, ten: "Hình lập phương", ghi: "Xung quanh = diện tích một mặt × 4. Toàn phần = diện tích một mặt × 6." },
+    { b: 1, ten: "Thể tích", ghi: "Hình hộp chữ nhật: dài × rộng × cao (cùng đơn vị). Hình lập phương: cạnh × cạnh × cạnh.", vd: ["5 × 3 × 4 = <b>60</b> (cm³)"] },
+    { b: 2, ten: "Hình trụ", ghi: "Có hai mặt đáy là hai hình tròn bằng nhau và một mặt xung quanh.", hinh: khoi("tru") }
+  ],
+  dang: [
+    d("xqhop", 0, () => { const [a, b, c] = bo(); return S("Tính diện tích xung quanh hình hộp chữ nhật dài " + a + " cm, rộng " + b + " cm, cao " + c + " cm", 2 * (a + b) * c, "Chu vi đáy: (" + a + " + " + b + ") × 2 = " + 2 * (a + b) + " (cm). Xung quanh: " + 2 * (a + b) + " × " + c + " = <b>" + 2 * (a + b) * c + "</b> (cm²).", { dv: "cm²", hinh: H(a, b, c, "cm") }); }),
+    d("tphop", 0, () => { const [a, b, c] = bo(), x = 2 * (a + b) * c; return S("Tính diện tích toàn phần hình hộp chữ nhật dài " + a + " cm, rộng " + b + " cm, cao " + c + " cm", x + 2 * a * b, "Xung quanh: " + x + " cm². Hai đáy: " + a + " × " + b + " × 2 = " + 2 * a * b + " (cm²). Toàn phần: <b>" + (x + 2 * a * b) + "</b> (cm²).", { dv: "cm²", hinh: H(a, b, c, "cm") }); }),
+    d("lp", 0, () => { const a = ng(2, 15), k = mot([4, 6]); return S("Hình lập phương cạnh " + a + " cm có diện tích " + (k === 4 ? "xung quanh" : "toàn phần") + " là bao nhiêu?", a * a * k, "Một mặt: " + a + " × " + a + " = " + a * a + " (cm²). " + a * a + " × " + k + " = <b>" + a * a * k + "</b> (cm²).", { dv: "cm²", hinh: L(a, "cm") }); }),
+    d("vhop", 1, () => { const [a, b, c] = bo(); return S("Tính thể tích hình hộp chữ nhật dài " + a + " cm, rộng " + b + " cm, cao " + c + " cm", a * b * c, a + " × " + b + " × " + c + " = <b>" + ti(a * b * c) + "</b> (cm³).", { dv: "cm³", hinh: H(a, b, c, "cm") }); }),
+    d("vlp", 1, () => { const a = ng(2, 12); return S("Tính thể tích hình lập phương cạnh " + a + " dm", a * a * a, a + " × " + a + " × " + a + " = <b>" + ti(a * a * a) + "</b> (dm³).", { dv: "dm³", hinh: L(a, "dm") }); }),
+    d("vtp", 1, () => { const a = ng(11, 40) / 10, b = ng(2, 9) / 10 + 1, c = ng(2, 5); return S("Hình hộp chữ nhật dài " + ti(a) + " m, rộng " + ti(b) + " m, cao " + c + " m có thể tích bao nhiêu mét khối?", tron6(a * b * c), ti(a) + " × " + ti(b) + " × " + c + " = <b>" + ti(a * b * c) + "</b> (m³).", { dv: "m³" }); }),
+    d("cao", 1, () => { const [a, b, c] = bo(); return S("Hình hộp chữ nhật có thể tích " + ti(a * b * c) + " cm³, đáy dài " + a + " cm, rộng " + b + " cm. Chiều cao là bao nhiêu xăng-ti-mét?", c, "Diện tích đáy: " + a * b + " cm². Chiều cao: " + ti(a * b * c) + " : " + a * b + " = <b>" + c + "</b> (cm).", { dv: "cm" }); }),
+    bang("tru", 2, [["Hình trụ có mấy mặt đáy?", "2 mặt", ["1 mặt", "4 mặt", "6 mặt"], "Hai mặt đáy là hai hình tròn bằng nhau."], ["Hai mặt đáy của hình trụ là hình gì?", "Hình tròn", ["Hình vuông", "Hình thang", "Hình tam giác"], "Hai hình tròn bằng nhau."], ["Vật nào có dạng hình trụ?", "Lon nước ngọt", ["Quả bóng", "Hộp giày", "Con xúc xắc"], "Lon nước ngọt có hai đáy tròn."], ["Hình khai triển của hình lập phương gồm mấy hình vuông?", "6 hình", ["4 hình", "5 hình", "8 hình"], "Hình lập phương có 6 mặt vuông."], ["Khai triển mặt xung quanh của hình trụ được hình gì?", "Hình chữ nhật", ["Hình tròn", "Hình tam giác", "Hình thang"], "Trải mặt xung quanh ra được hình chữ nhật."]]),
+    d("beca", 2, () => { const a = ng(5, 12), b = ng(3, 6), c = ng(2, 5); return S("Bể cá dạng hình hộp chữ nhật dài " + a + " dm, rộng " + b + " dm, mực nước cao " + c + " dm. Trong bể có bao nhiêu lít nước?", a * b * c, a + " × " + b + " × " + c + " = " + a * b * c + " (dm³) = <b>" + a * b * c + "</b> (l).", { dv: "l" }); }),
+    d("quet", 2, () => { const a = ng(5, 9), b = ng(4, 5), c = ng(3, 4), k = ng(5, 15); return S("Phòng học dài " + a + " m, rộng " + b + " m, cao " + c + " m. Người ta quét vôi trần và bốn bức tường, trừ " + k + " m² cửa. Diện tích cần quét là bao nhiêu mét vuông?", 2 * (a + b) * c + a * b - k, "Bốn tường: " + 2 * (a + b) * c + " m². Trần: " + a * b + " m². Cần quét: " + 2 * (a + b) * c + " + " + a * b + " − " + k + " = <b>" + (2 * (a + b) * c + a * b - k) + "</b> (m²).", { dv: "m²" }); }),
+    d("hondadang", 2, () => { const a = ng(4, 9), b = ng(3, 6), h = ng(2, 4), k = ng(1, 3); return S("Bể có đáy " + a + " dm × " + b + " dm, mực nước cao " + h + " dm. Thả hòn đá vào chìm hẳn, mực nước dâng lên " + (h + k) + " dm. Thể tích hòn đá là bao nhiêu đề-xi-mét khối?", a * b * k, "Phần nước dâng lên: " + (h + k) + " − " + h + " = " + k + " (dm). Thể tích hòn đá: " + a + " × " + b + " × " + k + " = <b>" + a * b * k + "</b> (dm³).", { dv: "dm³" }); }, true)
+  ],
+  cap: () => { const r = []; for (let a = 2; a < 11; a++) r.push([ti(a * a * a), "V lập phương cạnh " + a, "v"], [ti(a * a * 6), "Stp lập phương cạnh " + a, "s"], [ti(a * a * 4), "Sxq lập phương cạnh " + a, "s"]); for (let i = 0; i < 25; i++) { const [a, b, c] = bo(); r.push([ti(a * b * c), "V hộp " + a + " × " + b + " × " + c, "v"]); } return r; }
+});
+}

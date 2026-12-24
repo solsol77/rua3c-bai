@@ -3,7 +3,7 @@
 const { d, S, Ch, Gi, doi, doi2, ssdv, tinhdv, bang, ng, mot, ti } = TOAN.D;
 const LM = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX", "XXI"];
 const KL = [["yến", "kg", 10, 50], ["tạ", "kg", 100, 30], ["tấn", "kg", 1000, 9], ["tạ", "yến", 10, 40], ["tấn", "tạ", 10, 40]], DT = [["dm²", "cm²", 100, 50], ["m²", "dm²", 100, 50], ["cm²", "mm²", 100, 50], ["m²", "cm²", 10000, 9]], TG = [["phút", "giây", 60, 9], ["giờ", "phút", 60, 9], ["thế kỉ", "năm", 100, 20]];
-const pt = () => { const a = ng(12, 60); return mot([[a, "+", ng(5, 40)], [a + ng(10, 30), "-", ng(5, 40)], [a, "*", ng(2, 5)], [a * 4, "/", 4]]); };
+const pt = () => { const a = ng(12, 60); return mot([[a, "+", ng(5, 40)], [a + ng(30, 50), "-", ng(5, 40)], [a, "*", ng(2, 5)], [a * 4, "/", 4]]); };
 TOAN.chuong(4, {
   bai: ["Yến, tạ, tấn", "Đề-xi-mét vuông, mét vuông, mi-li-mét vuông", "Giây, thế kỉ"],
   the: [
