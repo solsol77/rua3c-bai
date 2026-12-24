@@ -139,7 +139,7 @@ window.TOAN = (function () {
       };
     };
     if (q.k === "chon") {
-      var ds = q.giu ? q.ds : tron([q.dap].concat(q.nhieu)), dai = ds.some(function (x) { var t = A.chu(M(x)); return t.length > 14 || (/^[\d ]+$/.test(t) && t.length > 9); });
+      var ds = q.giu ? q.ds : tron([q.dap].concat(q.nhieu)), dai = ds.some(function (x) { var t = A.chu(M(x)); return t.length > (/\$/.test(x) && !/\\f/.test(x) ? 10 : 14) || (/^[\d ]+$/.test(t) && t.length > 9); });
       tl.innerHTML = '<div class="chon' + (dai ? " mot" : ds.length === 3 ? " ba" : "") + '">' + ds.map(function (x, i) { return '<button data-w="' + i + '">' + M(x) + "</button>"; }).join("") + "</div>";
       chon(String(ds.indexOf(q.dap)));
     } else if (q.k === "ds") {
