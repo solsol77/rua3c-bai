@@ -1,0 +1,33 @@
+/* Lớp 10, chương VIII: Đại số tổ hợp */
+{
+const { d, S, Ch, Gi, DS, dt, bang, dung, ng, nk, mot, tron, ti } = TOAN.D;
+const gt = n => n < 2 ? 1 : n * gt(n - 1), A = (n, k) => gt(n) / gt(n - k), C = (n, k) => A(n, k) / gt(k), cc = (n, k) => "C(" + n + ", " + k + ")", tA = (n, k) => Array.from({ length: k }, (_, i) => n - i).join(" · ");
+const kc = (n, k) => "$C_{" + n + "}^{" + k + "}$", ka = (n, k) => "$A_{" + n + "}^{" + k + "}$";
+TOAN.chuong(8, {
+  bai: ["Quy tắc đếm", "Hoán vị, chỉnh hợp, tổ hợp", "Nhị thức Newton"],
+  the: [
+    { b: 0, ten: "Quy tắc cộng, quy tắc nhân", ghi: "Chọn phương án này <b>hoặc</b> phương án kia: <b>cộng</b>. Làm lần lượt nhiều công đoạn: <b>nhân</b>.", vd: ["3 áo, 4 quần: 3 · 4 = 12 bộ; chọn một áo hoặc một quần: 3 + 4 = 7 cách"] },
+    { b: 1, ten: "Hoán vị", ghi: "Xếp thứ tự <b>tất cả</b> n phần tử: $P_n = n! = n(n - 1)…2 * 1$.", vd: ["4! = 24"] },
+    { b: 1, ten: "Chỉnh hợp", ghi: "Lấy k trong n phần tử và <b>có xếp thứ tự</b>: $A_n^k = \\f{n!}{(n - k)!}$.", vd: ["Chọn lớp trưởng, lớp phó trong 10 bạn: 10 · 9 = 90"] },
+    { b: 1, ten: "Tổ hợp", ghi: "Lấy k trong n phần tử, <b>không kể thứ tự</b>: $C_n^k = \\f{n!}{k!(n - k)!}$.", vd: ["Chọn 2 trong 10 bạn trực nhật: 10 · 9 : 2 = 45"] },
+    { b: 2, ten: "Nhị thức Newton", ghi: "$(a + b)^4 = a^4 + 4a^3b + 6a^2b^2 + 4ab^3 + b^4$<br>$(a + b)^5 = a^5 + 5a^4b + 10a^3b^2$ $+ 10a^2b^3 + 5ab^4 + b^5$" }
+  ],
+  dang: [
+    d("congnhan", 0, () => { const a = ng(3, 9), b = ng(3, 9), k = Math.random() < .5; return S("Có " + a + " quyển sách Toán và " + b + " quyển sách Văn khác nhau. Có bao nhiêu cách chọn " + (k ? "một quyển sách bất kì" : "một quyển Toán và một quyển Văn") + "?", k ? a + b : a * b, k ? "Toán hoặc Văn: " + a + " + " + b + " = <b>" + (a + b) + "</b>." : "Hai công đoạn: " + a + " · " + b + " = <b>" + a * b + "</b>.", { dv: "cách" }); }),
+    d("duongdi", 0, () => { const a = ng(2, 5), b = ng(2, 5), c = ng(2, 4); return S("Từ A đến B có " + a + " con đường, từ B đến C có " + b + " con đường, từ C đến D có " + c + " con đường. Có bao nhiêu cách đi từ A đến D qua B và C?", a * b * c, a + " · " + b + " · " + c + " = <b>" + a * b * c + "</b>.", { dv: "cách" }); }),
+    d("lapso", 0, () => { const n = ng(4, 7), k = ng(2, 3), l = Math.random() < .5; return S("Từ các chữ số 1 đến " + n + " lập được bao nhiêu số có " + k + " chữ số" + (l ? " khác nhau?" : " (các chữ số có thể giống nhau)?"), l ? A(n, k) : Math.pow(n, k), (l ? tA(n, k) : Array(k).fill(n).join(" · ")) + " = <b>" + (l ? A(n, k) : Math.pow(n, k)) + "</b>.", { dv: "số" }); }),
+    d("so0", 0, () => { const n = ng(4, 7); return S("Từ các chữ số 0; 1; …; " + n + " lập được bao nhiêu số có ba chữ số khác nhau?", n * n * (n - 1), "Chữ số đầu khác 0: " + n + " cách; hai chữ số sau: " + n + " · " + (n - 1) + ". Tích: <b>" + n * n * (n - 1) + "</b>.", { dv: "số" }); }, true),
+    d("hoanvi", 1, () => { const n = ng(3, 6); return S("Có bao nhiêu cách xếp " + n + " bạn thành một hàng dọc?", gt(n), n + "! = " + tA(n, n) + " = <b>" + gt(n) + "</b>.", { dv: "cách" }); }),
+    d("tinhA", 1, () => { const n = ng(5, 12), k = ng(2, n > 8 ? 2 : 3); return S("Tính " + ka(n, k), A(n, k), tA(n, k) + " = <b>" + ti(A(n, k)) + "</b>."); }),
+    d("tinhC", 1, () => { const n = ng(5, 12), k = ng(2, n > 9 ? 2 : 3); return S("Tính " + kc(n, k), C(n, k), "(" + tA(n, k) + ") : " + gt(k) + " = <b>" + C(n, k) + "</b>."); }),
+    d("chonloai", 1, () => { const n = ng(8, 15), k = ng(2, 4), [t, i] = mot([["Chọn " + k + " bạn trong " + n + " bạn đi dự đại hội", 0], ["Chọn " + k + " bạn trong " + n + " bạn rồi xếp vào " + k + " ghế đánh số", 1], ["Trao " + k + " giải nhất, nhì" + [", ba", ", ba, tư"].slice(0, k - 2).slice(-1).join("") + " cho " + k + " trong " + n + " bạn", 1], ["Số tập con " + k + " phần tử của tập hợp có " + n + " phần tử", 0]]); return Ch(t + ". Số cách (hoặc số tập con) là", [kc, ka][i](n, k), [[ka, kc][i](n, k), "$" + k + "!$", "$" + n + "^" + k + "$"], i ? "Có kể thứ tự nên dùng chỉnh hợp." : "Không kể thứ tự nên dùng tổ hợp."); }),
+    d("chonnamnu", 1, () => { const a = ng(4, 7), b = ng(3, 6), i = ng(1, 2), j = ng(1, 2); return S("Lớp có " + a + " bạn nam và " + b + " bạn nữ trong đội văn nghệ. Có bao nhiêu cách chọn " + i + " nam và " + j + " nữ?", C(a, i) * C(b, j), C(a, i) + " · " + C(b, j) + " = <b>" + C(a, i) * C(b, j) + "</b>.", { dv: "cách" }); }),
+    d("trandau", 1, () => { const n = ng(5, 14), k = Math.random() < .5; return S(n + " đội bóng đá vòng tròn, hai đội bất kì gặp nhau đúng " + (k ? "một trận" : "hai trận (lượt đi và lượt về)") + ". Có tất cả bao nhiêu trận?", k ? C(n, 2) : A(n, 2), n + " · " + (n - 1) + (k ? " : 2" : "") + " = <b>" + (k ? C(n, 2) : A(n, 2)) + "</b>.", { dv: "trận" }); }),
+    dung("dsth", 1, [["$C_{10}^{3} = C_{10}^{7}$", true, "$C_n^k = C_n^{n - k}$."], ["$0! = 1$", true, "Quy ước."], ["$A_{5}^{2} = C_{5}^{2}$", false, "$A_{5}^{2} = 20$ còn $C_{5}^{2} = 10$."], ["$5! = 5 * 4!$", true, "5! = 5 · 4 · 3 · 2 · 1."], ["$C_{6}^{0} = 0$", false, "$C_{6}^{0} = 1$."]]),
+    d("khaitrien", 2, () => { const a = nk(-3, 3), n = 4, h = [0, 1, 2, 3, 4].map(k => C(n, k) * Math.pow(a, k)); return Ch("Khai triển $(" + dt([1, a]) + ")^4$", "$" + dt(h) + "$", ["$" + dt(h.map((x, i) => i % 2 ? -x : x)) + "$", "$" + dt([1, 4 * a, 4 * a * a + 1, 4 * a * a * a, a * a * a * a]) + "$", "$" + dt([1, 0, 0, 0, a * a * a * a]) + "$"], "Hệ số 1, 4, 6, 4, 1 nhân với lũy thừa của " + ti(a) + "."); }),
+    d("heso", 2, () => { const n = mot([4, 5]), a = nk(-2, 3), k = ng(1, n - 1), h = C(n, k) * Math.pow(a, k); return S("Tìm hệ số của $x" + (n - k > 1 ? "^" + (n - k) : "") + "$ trong khai triển $(" + dt([1, a]) + ")^" + n + "$", h, "$C_{" + n + "}^{" + k + "}$ · " + (a < 0 ? "(" + ti(a) + ")" : a) + (k > 1 ? "<sup>" + k + "</sup>" : "") + " = " + C(n, k) + " · " + (a < 0 && k % 2 ? "(" + ti(Math.pow(a, k)) + ")" : Math.pow(a, k)) + " = <b>" + ti(h) + "</b>."); }),
+    d("tonghs", 2, () => { const n = mot([4, 5]), a = ng(1, 3), b = nk(-2, 2); return a + b ? S("Tổng các hệ số trong khai triển $(" + dt([a, b]) + ")^" + n + "$ bằng", Math.pow(a + b, n), "Thay x = 1: (" + ti(a + b) + ")" + "<sup>" + n + "</sup> = <b>" + Math.pow(a + b, n) + "</b>.") : S("Khai triển $(a + b)^" + n + "$ có bao nhiêu số hạng?", n + 1, "Có n + 1 = <b>" + (n + 1) + "</b> số hạng."); }, true)
+  ],
+  cap: () => { const r = []; for (let n = 3; n < 13; n++) for (let k = 2; k < 4; k++) if (k < n) { r.push([ti(C(n, k)), "Chọn " + k + " trong " + n + " bạn", "c"]); if (A(n, k) < 1000) r.push([ti(A(n, k)), "Chọn và xếp " + k + " trong " + n, "a"]); } for (let n = 3; n < 7; n++) r.push([ti(gt(n)), n + "!", "g"]); return r; }
+});
+}

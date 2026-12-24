@@ -26,7 +26,7 @@ window.TOAN = (function () {
   /* 3 đáp án sai: lấy lần lượt các ứng viên khác nhau và khác đáp án */
   A.sai = function (dap, ds, n) { var r = []; ds.forEach(function (x) { x = String(x); if (r.length < (n || 3) && x !== String(dap) && r.indexOf(x) < 0) r.push(x); }); return r; };
 
-  /* ---- công thức: chữ trong $…$; \f{tử}{mẫu}, \r{căn}, \lim{dưới}, ^ mũ, _ chỉ số ---- */
+  /* ---- công thức: chữ trong $…$; \f{tử}{mẫu}, \r{căn}, \lim{dưới}, \bar{gạch trên}, \vec{vectơ}, ^ mũ, _ chỉ số ---- */
   var HAM = ["sin", "cos", "tan", "cot", "ln", "log", "max", "min"];
   function nhom(s, i) {   /* đọc {…} hoặc một ký tự; trả về [bên trong, vị trí sau] */
     if (s[i] !== "{") return [s[i], i + 1];
@@ -42,8 +42,10 @@ window.TOAN = (function () {
         if (m[1] === "f") { g = nhom(s, i); h = nhom(s, g[1]); i = h[1]; r += '<span class="ps"><span>' + tex(g[0]) + "</span><span>" + tex(h[0]) + "</span></span>"; }
         else if (m[1] === "r") { g = nhom(s, i); i = g[1]; r += '<span class="can">√<span>' + tex(g[0]) + "</span></span>"; }
         else if (m[1] === "lim") { g = nhom(s, i); i = g[1]; r += '<span class="lim"><span>lim</span><span>' + tex(g[0]) + "</span></span>"; }
+        else if (m[1] === "bar" || m[1] === "vec") { g = nhom(s, i); i = g[1]; r += '<span class="' + (m[1] === "bar" ? "gtr" : "vec") + '">' + tex(g[0]) + "</span>"; }
         else throw new Error("Lệnh lạ: " + m[0]);
       }
+      else if (c === "_" && s[(g = nhom(s, i + 1))[1]] === "^") { h = nhom(s, g[1] + 1); i = h[1]; r += '<span class="tds"><sup>' + tex(h[0]) + "</sup><sub>" + tex(g[0]) + "</sub></span>"; }
       else if (c === "^" || c === "_") { g = nhom(s, i + 1); i = g[1]; r += c === "^" ? "<sup>" + tex(g[0]) + "</sup>" : "<sub>" + tex(g[0]) + "</sub>"; }
       else if (/[a-zA-Z]/.test(c)) { m = /^[a-zA-Z]+/.exec(s.slice(i))[0]; i += m.length; r += HAM.indexOf(m) >= 0 ? m : "<i>" + m + "</i>"; }
       else { i++; r += { "-": "−", "*": "·", "<": "&lt;", ">": "&gt;", "'": "′", " ": "&nbsp;" }[c] || c; }
