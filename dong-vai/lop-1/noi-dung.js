@@ -19,7 +19,7 @@
 1 | Bye, Cat! | Tạm biệt Mèo! | Chữ <b>t</b> ở cuối <b>Cat</b> bật nhẹ, đừng bỏ mất.
 ` });
   DOAN({ ma: "doi-bung", ten: "I like fish!", vi: "Tớ thích cá!", bt: "🐟", mau: "#bfe8ff", ta: "Chim cánh cụt đói bụng", canh: K.tiem,
-    vai: [VAI("Penguin", "canhcut"), VAI("Cat", "meo")],
+    vai: [VAI("Penguin", "canhcut", [1, 0]), VAI("Cat", "meo")],
     vat: { 1: [[H + "drumstick", 136, 194, 44], [H + "chips", 180, 194, 44], [H + "fish", 224, 194, 44]], 3: function (c) { return [[H + (c.mon === "chicken" ? "drumstick" : c.mon), 162, 180, 76, { cd: "nhun" }]]; } },
     loi: `
 0 | Hello, Cat! | Chào Mèo! | Xoa bụng và nói như đang đói.
