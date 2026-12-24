@@ -39,7 +39,7 @@
   function bangNoi(tro, kieu, ten) {
     var L = C.T.lop, W = 4, n = L < 3 ? 8 : L < 6 ? 10 : 12, cap, i;
     if (kieu === "hinh" || kieu === "nghia") {
-      cap = C.bo(n, function (w) { return kieu === "hinh" ? w.h && w.w.length <= 22 : w.w.length <= 24 && w.vi.length <= 26 && vua(w.w); }).map(function (w) { return { w: w, a: w.w, b: w.vi, hinh: kieu === "hinh", ghi: C.ghiTu(w) }; });
+      cap = C.bo(n, function (w) { return kieu === "hinh" ? w.h && w.w.length <= 22 : w.w.length <= 24 && w.vi.length <= 25 && vua(w.w); }).map(function (w) { return { w: w, a: w.w, b: w.vi, hinh: kieu === "hinh", ghi: C.ghiTu(w) }; });
     } else cap = layCap(n, kieu === "dong");
     n = cap.length;
     var H = Math.ceil(n * 2 / W), o = [], conLai = n, chon = -1, lo = 0, gy = 0, chuoi = 0, cho = false, hen, xong = [];
