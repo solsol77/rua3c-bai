@@ -1,7 +1,6 @@
 /* Lớp 9, chương V: Đường tròn */
 {
-const { d, S, Ch, Gi, dtron, bang, dung, can, ps, rg, ucln, ng, mot, tron, ti, tron6 } = TOAN.D;
-const pi = (a, b) => { const g = ucln(a, b || 1); a /= g; b = (b || 1) / g; return "$" + (b === 1 ? (a === 1 ? "" : a) + "π" : "\\f{" + (a === 1 ? "" : a) + "π}{" + b + "}") + "$"; };
+const { d, S, Ch, Gi, dtron, bang, dung, can, ps, rg, ucln, ng, mot, tron, ti, tron6, pi } = TOAN.D;
 const P3 = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [9, 12, 15], [8, 15, 17]];
 const day = (n1, n2) => dtron({ A: 217, B: 323, H: [120, 145] }, "AB OA", { dut: "OH", vuong: ["OHB"], lechO: [0, -10], nhan: (n1 ? [[76, 118, n1, "do1"]] : []).concat(n2 ? [[136, 128, n2, "do1"]] : []) });
 const tt = o => dtron({ B: 60, C: 300, A: [270, 100] }, "OB OC AB AC", Object.assign({ dut: "OA", vuong: ["OBA", "OCA"], lechO: [-14, 5], rong: 300 }, o));

@@ -1,7 +1,6 @@
 /* Lớp 9, chương X: Một số hình khối trong thực tiễn */
 {
-const { d, S, Ch, Gi, khoi, bang, ucln, ng, mot, tron, ti } = TOAN.D;
-const pi = (a, b) => { const g = ucln(a, b || 1); a /= g; b = (b || 1) / g; return "$" + (b === 1 ? (a === 1 ? "" : a) + "π" : "\\f{" + a + "π}{" + b + "}") + "$"; };
+const { d, S, Ch, Gi, khoi, bang, ucln, ng, mot, tron, ti, pi } = TOAN.D;
 const P3 = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 6, 10], [9, 12, 15], [8, 15, 17], [12, 9, 15]], PI = " Kết quả bằng bao nhiêu lần π?";
 TOAN.chuong(10, {
   bai: ["Hình trụ và hình nón", "Hình cầu"],
