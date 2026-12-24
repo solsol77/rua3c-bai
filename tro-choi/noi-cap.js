@@ -25,6 +25,7 @@
 
   /* 🧩 nối cặp: màn chọn kiểu */
   C.BANG.noicap = function (tro) {
+    if (C.T.mon) return bangNoi(tro, "nghia", tro.ten);
     var L = C.T.lop, p = C.p(), k = C.T.ma + "/noicap-", kieu = [];
     kieu.push(L < 6 ? ["hinh", "🖼️", "Hình và từ", "Nối hình với tên của nó"] : ["nghia", "🇻🇳", "Từ và nghĩa", "Nối từ trong bài với nghĩa tiếng Việt"]);
     if (L > 2) kieu.push(["dong", "🟰", "Đồng nghĩa", "Nối hai từ có nghĩa giống nhau"]);
@@ -46,7 +47,7 @@
     cap.forEach(function (c, k) { o.push({ c: k, m: 0 }, { c: k, m: 1 }); }); o = tron(o); while (o.length < W * H) o.push(null);
     C.luu();
     var nhan = function (x) { var c = cap[x.c]; return x.m && c.hinh ? "Hình " + c.w.vi : x.m ? c.b : c.a; };
-    C.man(C.thanh(ten, "") + '<p class="viec giua">' + ({ hinh: "Nối hình với từ", nghia: "Nối từ với nghĩa", dong: "Nối hai từ cùng nghĩa", trai: "Nối hai từ trái nghĩa" })[kieu] + '</p><div class="noi" id="noi"></div><p class="ghinoi" id="ghinoi" aria-live="polite">Chưa nối cặp nào</p><p class="giua"><button class="goiy" id="goiy">💡 Chỉ một cặp</button></p>');
+    C.man(C.thanh(ten, "") + '<p class="viec giua">' + ({ hinh: "Nối hình với từ", nghia: C.loi("noi", "Nối từ với nghĩa"), dong: "Nối hai từ cùng nghĩa", trai: "Nối hai từ trái nghĩa" })[kieu] + '</p><div class="noi" id="noi"></div><p class="ghinoi" id="ghinoi" aria-live="polite">Chưa nối cặp nào</p><p class="giua"><button class="goiy" id="goiy">💡 Chỉ một cặp</button></p>');
     C.noiLui(); C.khiRoi(function () { clearTimeout(hen); });
     /* cỡ chữ vừa ô để không ngắt giữa một từ */
     var do1 = document.createElement("canvas").getContext("2d"), co = function (t) {

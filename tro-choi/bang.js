@@ -191,12 +191,12 @@
       ra();
     };
     function ra() {
-      var q, r = Math.random(), T = C.T, w, x, coOn = T.tu.some(function (y) { return y.src === "on"; });
+      var q, r = Math.random(), T = C.T, w, x, coOn = T.tu.some(function (y) { return y.src === "on"; }), coThem = T.tu.some(function (y) { return y.src === "them"; });
       do {
         if (r < 0.35 && T.nhanh.length) { w = T.nhanh[Math.floor(Math.random() * T.nhanh.length)]; q = { viec: "Chọn từ đúng cho chỗ trống", de: w[0], a: w[1], b: w[2 + Math.floor(Math.random() * (w.length - 2))], on: w[0].replace("___", w[1]) }; }
         else {
-          var src = Math.random(), ds = T.tu.filter(function (y) { return y.dn && y.src === (src < 0.7 || (src < 0.9 && !coOn) ? "bai" : src < 0.9 ? "on" : "them"); }); w = ds[Math.floor(Math.random() * ds.length)]; x = C.khac(w, 1, function (y) { return y.dn; })[0];
-          q = !x ? { de: truoc } : { viec: "Chọn từ đúng nghĩa", de: r < 0.65 ? w.vi : w.dn, a: w.w, b: x.w, on: w.w + " – " + w.vi, w: w };
+          var src = Math.random(), ds = T.tu.filter(function (y) { return y.dn && y.src === (src < 0.7 || (src < 0.9 && !coOn) || !coThem ? "bai" : src < 0.9 ? "on" : "them"); }); w = ds[Math.floor(Math.random() * ds.length)]; x = C.khac(w, 1, function (y) { return y.dn; })[0];
+          q = !x ? { de: truoc } : { viec: C.loi("giay", "Chọn từ đúng nghĩa"), de: r < 0.65 ? w.vi : w.dn, a: w.w, b: x.w, on: w.w + " – " + w.vi, w: w };
         }
       } while (q.de === truoc); truoc = q.de;
       $("viec").textContent = q.viec; $("de").innerHTML = '<p class="dn">' + esc(q.de) + "</p>"; $("tl").innerHTML = '<div class="chon">' + tron([q.a, q.b]).map(function (y) { return '<button data-w="' + esc(y) + '">' + esc(y) + "</button>"; }).join("") + "</div>";

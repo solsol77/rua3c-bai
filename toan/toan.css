@@ -1,0 +1,35 @@
+/* Phần riêng của mảng Toán. Trang phiếu nạp sau starters/app.css, trang trò chơi nạp sau tro-choi/choi.css. */
+:root{--k1:#cfd4f2;--k2:#2b2d6e;--kchu:#14183a;--knen:#fff;--knhat:#eef0ff;--kv:#ffc531;--kx:#4a90e2;--kd:#c2413a}
+.be{--k1:#b9d9ee;--k2:#1d7fc4;--kchu:#17304a;--knhat:#eaf6ff}
+.lon{--k1:#3d4369;--k2:#c9cff5;--kchu:#eef0ff;--knen:#232743;--knhat:#2e3358;--kd:#ff8f85;--kx:#7db5ff}
+/* công thức */
+.ct{white-space:nowrap;font-family:"Cambria Math",Cambria,"Times New Roman",serif;font-size:1.08em}.ct i{font-style:italic;padding-right:.03em}
+.ct sup,.ct sub{font-size:.7em;line-height:0}
+.ps{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;margin:0 .15em}.ps>span{padding:0 .25em}.ps>span+span{border-top:1.5px solid currentColor}
+.can>span{border-top:1.5px solid currentColor;padding:0 .1em}
+.lim{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1;margin-right:.25em}.lim>span+span{font-size:.65em}
+/* đề, hình */
+.dt{font-size:22px;line-height:1.5;text-align:center;margin:6px 0 14px;overflow-x:auto;overflow-y:hidden}.dt .o{display:inline-block;min-width:34px;border:2px dashed var(--k1);border-radius:8px}
+.lon .dt{font-size:20px}
+.hinhde{text-align:center;margin:0 0 14px}.hv{width:100%;height:auto;font:600 14px system-ui,sans-serif;fill:var(--kchu)}
+.hv .o1{fill:none;stroke:var(--k1);stroke-width:1.5}.hv .c1{fill:var(--kv);stroke:#c98f00}.hv .c2{fill:var(--kx);stroke:#2a66ad}.hv .gach{stroke:var(--kd);stroke-width:3;stroke-linecap:round}
+.hv .net{fill:none;stroke:var(--k2);stroke-width:1.8;stroke-linejoin:round}.hv .dut{fill:none;stroke:var(--kd);stroke-width:1.5;stroke-dasharray:5 4}.hv .luoi{stroke:var(--k1);stroke-width:.6;opacity:.7}
+.hv .dothi{fill:none;stroke:var(--kx);stroke-width:2.6;stroke-linejoin:round}.hv .dd{fill:var(--kd)}.hv .do1{fill:var(--kd);font-weight:800}.hv .nho1{font-size:13px;font-style:normal}.hv .so1{font-size:10.5px;font-weight:500}.hv .ng1{font-family:"Cambria Math",Cambria,"Times New Roman",serif;font-style:italic}
+/* trả lời */
+.chon.mot{grid-template-columns:1fr}.buoc button{text-align:left;font-weight:500}.chon button{overflow-x:auto}
+.kqua{text-align:center;font-size:32px;font-weight:800;margin:0 auto 10px;border:2px solid var(--k1);border-radius:14px;padding:4px 14px;min-width:130px;width:fit-content}.kqua small{font-size:17px;margin-left:8px;font-weight:600}.kqua.ok{background:#e0f5ea;color:#14613d;border-color:#1f8a5b}.kqua.no{background:#fdeae8;color:#a1302a;border-color:#c2413a}
+.phimso{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:330px;margin:0 auto}.phimso button{border:0;border-radius:12px;background:var(--knhat);color:var(--kchu);font-size:23px;font-weight:700;min-height:50px;padding:0}.phimso .nop{grid-column:1/-1;background:var(--k2);color:var(--knen);font-size:19px}
+.xep{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0;padding:6px;border-radius:14px}.xep button{border:2px solid var(--k1);background:var(--knen);color:var(--kchu);border-radius:12px;min-width:52px;min-height:52px;font-size:21px;font-weight:700;padding:0 6px}.xep .rong{border-style:dashed}.xep button:disabled{visibility:hidden}.xep.ok button{background:#e0f5ea;color:#14613d;border-color:#1f8a5b}.xep.no button{background:#fdeae8;color:#a1302a;border-color:#c2413a}
+.y4{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px;border-top:1px solid var(--k1);padding:8px 6px}.y4 p{grid-column:1/-1;margin:0;font-size:18px}.y4 button{border:2px solid var(--k1);background:var(--knen);color:var(--kchu);border-radius:12px;min-height:44px;font-weight:600}.y4 .on{background:var(--kv);color:#14183a;border-color:#c98f00}.y4.ok{box-shadow:inset 5px 0 #1f8a5b}.y4.no{box-shadow:inset 5px 0 #c2413a}
+/* thẻ cộng trừ số nguyên */
+.ths{display:inline-block;border-radius:8px;padding:0 9px;font-weight:800;margin:0 1px;line-height:1.5}.ths.am{background:#ffd9d4;color:#8f231c}.ths.duong{background:#cfe6ff;color:#0f4687}
+/* trang phiếu */
+.nutchoi{display:block;background:#ffc531;color:#1b1d33;font-weight:700;font-size:19px;text-align:center;text-decoration:none;border-radius:16px;padding:14px 12px;margin:0 0 14px;box-shadow:0 3px 0 #d79a00}
+.np>b{font-size:19px;color:var(--k2)}.np .vd1{background:var(--knhat);border-radius:10px;padding:7px 12px;margin:6px 0;overflow-x:auto}
+.giai{margin-top:4px;line-height:1.6;overflow-x:auto}
+.locbai{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}.locbai button{border:2px solid var(--k1);background:#fff;border-radius:99px;padding:7px 14px;font-size:15.5px;font-weight:600;min-height:44px}.locbai .on{background:var(--k2);color:#fff;border-color:var(--k2)}
+.dsch{display:grid;gap:10px}.dsch>*{display:flex;gap:14px;align-items:center;background:#fff;border-radius:16px;padding:12px 14px;text-decoration:none;color:inherit;box-shadow:0 3px 10px rgba(30,32,90,.08)}.dsch>div{opacity:.55;box-shadow:none}.dsch b{display:block;line-height:1.3}.dsch small{color:var(--mut)}.ic1{width:50px;height:50px;border-radius:14px;background:var(--knhat);display:grid;place-items:center;font-size:27px;flex:none}
+/* trang trò chơi: không có phần đọc tiếng */
+.fb .loa{display:none}#san .dich{font-size:28px}
+.dsch.hai{grid-template-columns:1fr 1fr}@media(max-width:480px){.dsch.hai>*{gap:10px;padding:10px}.dsch.hai .ic1{width:42px;height:42px;font-size:23px}}
+.danglam .nutchoi,.danglam #phubai{display:none}.danglam .hero{padding:6px 16px 8px}.danglam .hero .ten{margin-top:2px}.danglam .hero img{width:34px;height:34px;border-width:2px}.danglam .hero h1{font-size:17px}

@@ -3,6 +3,7 @@
      {ma, lop, kieu: "be" (lớp 1–5) | "lon" (lớp 6–12), phieu: link phiếu 10 câu, xepMax: số chữ tối đa khi xếp chữ, giay: số giây của thử thách,
       tu: [từ], muc: {tên dạng: [câu có sẵn]}, nhanh: [câu ngắn cho thử thách], doan: [đoạn văn], cap: [cặp đồng/trái nghĩa], tro: [các ô trò chơi]}
    Một từ: {w, ch: chỉ gồm chữ thường, ipa, vi, src, h: đường dẫn hình, n: số lần lặp hình, cau, cauvi, dn: định nghĩa tiếng Anh, loai, tranh: [từ dễ lẫn], g: nhóm}
+   Mảng Toán (toan/choi-toan.js) dùng chung lõi này: TRO.mon = "toan", w = kết quả, vi = phép tính; TRO.moi() đổi số mới mỗi lượt, TRO.loi = các lời dặn riêng, TRO.duoi = liên kết cuối thực đơn.
    src: "bai" = đang học, "on" = unit trước, "them" = từ ngoài sách. Lượt 10 câu = 7 bai + 2 on + 1 them; thiếu nguồn nào thì lấy nguồn còn lại. */
 window.CHOI = (function () {
   var C = {}, T, KHO = "rua3c-choi";
@@ -11,6 +12,7 @@ window.CHOI = (function () {
   var $ = C.$ = function (id) { return document.getElementById(id); };
   var daySo = function (d) { return Math.floor((d - d.getTimezoneOffset() * 6e4) / 864e5); };
   C.be = function () { return T.kieu === "be"; };
+  C.loi = function (k, t) { return (T.loi && T.loi[k]) || t; };   /* lời dặn: môn khác Tiếng Anh thì thay */
 
   /* ---- lưu trên máy: tối đa 4 người chơi, nhận nhau bằng con vật, không có tên ---- */
   C.VAT = ["🐢", "🦊", "🐼", "🐯"];
@@ -57,13 +59,14 @@ window.CHOI = (function () {
 
   /* hết một lượt: tro = mã trò, sao 0–3, them = [[số sao, lý do]], doi = {dem: dòng điểm, on: từ cần ôn, choiLai: hàm} */
   C.het = function (tro, sao, them, doi) {
+    if (T.moi) T.moi();
     var p = C.p(), cu = p.sao, moiMo = [], hom = daySo(new Date()), k = T.ma + "/" + tro;
     p.sao += sao + them.reduce(function (a, x) { return a + x[0]; }, 0); p.luot++;
     if (sao === 3) p.ba++;
     if (hom !== p.ngay) { p.chuoi = hom === p.ngay + 1 ? p.chuoi + 1 : 1; p.ngay = hom; p.dai = Math.max(p.dai, p.chuoi); }
     p.ky[k] = Math.max(p.ky[k] || 0, sao);
     if (C.be()) {
-      C.NHAN.forEach(function (n) { if (cu < n[0] && p.sao >= n[0]) moiMo.push('<span class="mo"><img src="../starters/hinh/' + n[1] + '.svg" alt="">Nhãn dán mới</span>'); });
+      C.NHAN.forEach(function (n) { if (cu < n[0] && p.sao >= n[0]) moiMo.push('<span class="mo"><img src="' + (T.goc || "../") + 'starters/hinh/' + n[1] + '.svg" alt="">Nhãn dán mới</span>'); });
       C.CUNG.forEach(function (n, i) { if (cu < n[0] && p.sao >= n[0]) { p.cung = i; moiMo.push('<span class="mo"><b style="color:' + n[1] + '">🏹</b>' + n[2] + "</span>"); } });
     } else {
       if (C.cap(p.sao) > C.cap(cu)) moiMo.push('<span class="mo"><b>⬆️</b>Lên cấp ' + C.CAP[C.cap(p.sao)][1] + "</span>");
@@ -117,10 +120,11 @@ window.CHOI = (function () {
 
   C.menu = function () {
     if (T.chon) { T.chon(); return; }
+    if (T.moi) T.moi();
     var p = C.p(), sao = function (n) { return '<span class="sm" aria-label="Cao nhất ' + n + ' sao">' + "★★★".slice(0, n) + "<i>" + "★★★".slice(n) + "</i></span>"; };
     man((meo() || "") + '<div class="tros">' + T.tro.map(function (t, i) {
       return (t.dau ? '<h3 class="dau">' + t.dau + "</h3>" : "") + '<button class="tro' + (i ? "" : " chinh") + '" data-i="' + i + '"><span class="bt" style="background:' + t.mau + '">' + t.bt + "</span><span><b>" + t.ten + "</b><small>" + t.ta + "</small>" + sao(p.ky[T.ma + "/" + t.ma] || 0) + "</span></button>";
-    }).join("") + '</div><button class="tro goc" id="goc"><span class="bt">' + (C.be() ? "🎁" : "🎖️") + "</span><span><b>" + (C.be() ? "Góc của em" : "Thành tích") + "</b><small>" + (C.be() ? "Nhãn dán, cung và bộ sưu tập từ" : "Cấp độ, huy hiệu và bộ sưu tập từ") + '</small></span></button><p class="giua"><a class="cu" href="' + T.phieu + '">📝 Thẻ từ và phiếu 10 câu</a> <a class="cu" href="tro-choi.html">📚 Chọn unit khác</a></p>');
+    }).join("") + '</div><button class="tro goc" id="goc"><span class="bt">' + (C.be() ? "🎁" : "🎖️") + "</span><span><b>" + (C.be() ? "Góc của em" : "Thành tích") + "</b><small>" + (T.mon ? (C.be() ? "Nhãn dán và cung" : "Cấp độ và huy hiệu") : C.be() ? "Nhãn dán, cung và bộ sưu tập từ" : "Cấp độ, huy hiệu và bộ sưu tập từ") + '</small></span></button><p class="giua">' + (T.duoi || '<a class="cu" href="' + T.phieu + '">📝 Thẻ từ và phiếu 10 câu</a> <a class="cu" href="tro-choi.html">📚 Chọn unit khác</a>') + "</p>");
     [].forEach.call($("san").querySelectorAll("[data-i]"), function (b) { b.onclick = function () { mo(T.tro[+b.dataset.i]); }; });
     $("goc").onclick = goc;
     if ($("dongmeo")) $("dongmeo").onclick = function () { S.meo = 1; luu(); C.menu(); };
@@ -140,11 +144,11 @@ window.CHOI = (function () {
   function goc() {
     var p = C.p(), b = C.be(), n = C.cap(p.sao), sau = C.CAP[n + 1], h;
     h = C.thanh(b ? "Góc của em" : "Thành tích") + '<div class="box"><div class="so"><span><b>' + p.sao + "</b>sao</span><span><b>" + p.chuoi + "</b>ngày liền</span><span><b>" + p.tu.length + "</b>từ sưu tập</span></div>" +
-      (b ? "<h3>Nhãn dán</h3><div class='nhans'>" + C.NHAN.map(function (x) { var co = p.sao >= x[0]; return '<span class="' + (co ? "co" : "") + '"><img src="../starters/hinh/' + x[1] + '.svg" alt="' + (co ? x[1] : "Chưa mở") + '"><small>' + (co ? x[1] : x[0] + " ⭐") + "</small></span>"; }).join("") + "</div><h3>Cung của em</h3><div class='nhanh chon1'>" +
+      (b ? "<h3>Nhãn dán</h3><div class='nhans'>" + C.NHAN.map(function (x) { var co = p.sao >= x[0]; return '<span class="' + (co ? "co" : "") + '"><img src="' + (T.goc || "../") + 'starters/hinh/' + x[1] + '.svg" alt="' + (co ? x[1] : "Chưa mở") + '"><small>' + (co ? x[1] : x[0] + " ⭐") + "</small></span>"; }).join("") + "</div><h3>Cung của em</h3><div class='nhanh chon1'>" +
         C.CUNG.map(function (x, i) { return '<button data-c="' + i + '"' + (p.sao < x[0] ? " disabled" : "") + ' class="' + (p.cung === i ? "on" : "") + '"><i style="background:' + x[1] + '"></i>' + (p.sao < x[0] ? x[0] + " ⭐" : x[2]) + "</button>"; }).join("") + "</div>"
         : "<h3>Cấp " + (n + 1) + ": " + C.CAP[n][1] + '</h3><div class="bar"><i style="width:' + (sau ? (p.sao - C.CAP[n][0]) / (sau[0] - C.CAP[n][0]) * 100 : 100) + '%"></i></div><p class="nho">' + (sau ? "Còn " + (sau[0] - p.sao) + " sao nữa lên cấp " + sau[1] : "Bạn đã ở cấp cao nhất") + "</p><h3>Huy hiệu</h3><div class='huys'>" +
         Object.keys(C.HUY).map(function (k) { return '<span class="' + (p.hh.indexOf(k) >= 0 ? "co" : "") + '"><b>' + C.HUY[k][0] + "</b><small>" + C.HUY[k][1] + "</small></span>"; }).join("") + "</div>") +
-      "<h3>Bộ sưu tập từ ngoài sách</h3>" + (p.tu.length ? '<div class="nhanh">' + p.tu.map(function (w) { var x = T.tu.find(function (y) { return y.w === w; }); return '<button data-w="' + esc(w) + '">🔊 ' + esc(w) + (x ? " – " + esc(x.vi) : "") + "</button>"; }).join("") + "</div>" : '<p class="nho">Trả lời đúng câu bất ngờ ⚡ để có từ đầu tiên.</p>') +
+      (T.mon ? "" : "<h3>Bộ sưu tập từ ngoài sách</h3>" + (p.tu.length ? '<div class="nhanh">' + p.tu.map(function (w) { var x = T.tu.find(function (y) { return y.w === w; }); return '<button data-w="' + esc(w) + '">🔊 ' + esc(w) + (x ? " – " + esc(x.vi) : "") + "</button>"; }).join("") + "</div>" : '<p class="nho">Trả lời đúng câu bất ngờ ⚡ để có từ đầu tiên.</p>')) +
       '</div><div class="box"><h3>Ai đang chơi?</h3><p class="nho">Dùng chung máy thì mỗi bạn chọn một con vật. Mỗi con vật có sao riêng.</p><div class="vats">' + C.VAT.map(function (v, i) { return '<button data-n="' + i + '" class="' + (i === S.nguoi ? "on" : "") + '">' + v + "<small>" + ((S.ds[i] || {}).sao || 0) + " ⭐</small></button>"; }).join("") +
       '</div></div><div class="box"><h3>Mã khôi phục</h3><p class="nho">Sao chỉ nằm trên máy này. Muốn đổi máy hoặc phòng khi mất, chép mã này cất đi. Trong mã chỉ có sao và từ, không có tên.</p><textarea id="ma" readonly rows="2" aria-label="Mã khôi phục">' + C.maRa() + '</textarea><button class="nut" id="chep">Chép mã</button><h3>Nhập mã đã cất</h3><textarea id="vao" rows="2" aria-label="Dán mã vào đây" placeholder="Dán mã R3C-… vào đây"></textarea><button class="nut phu" id="nhap">Lấy lại sao</button><p id="bao" aria-live="polite"></p></div>';
     man(h); C.noiLui();
@@ -234,9 +238,9 @@ window.CHOI = (function () {
     canh: { viec: "Từ in đậm trong câu nghĩa là gì?", du: function (w) { return w.canh; }, ve: function (q, xong) { chonTu(q.w.w, '<p class="cau trai">' + q.w.canh + "</p>", C.khac(q.w, 3).concat(q.w), function (x) { return esc(x.vi); }, xong); } },
     cum: { viec: "Chọn từ hợp thành cụm quen dùng", muc: true, ve: cauDien },
     ho: { viec: "Chọn dạng đúng của từ", muc: true, ve: cauDien },
-    bancung: { viec: "Bắn rơi 3 từ sai với hình", du: function (w) { return w.h; }, ve: function (q, xong) {
-      var ds = tron(C.khac(q.w, 3, function (x) { return x.h; }).concat(q.w)), con = 3, ban = false, mau = C.CUNG[C.p().cung][1];
-      $("de").innerHTML = hinh(q.w);
+    bancung: { viec: "Bắn rơi 3 từ sai với hình", du: function (w) { return w.h || T.mon; }, ve: function (q, xong) {
+      var ds = tron(C.khac(q.w, 3, function (x) { return x.h || T.mon; }).concat(q.w)), con = 3, ban = false, mau = C.CUNG[C.p().cung][1];
+      $("de").innerHTML = T.mon ? '<p class="dich">' + esc(q.w.vi) + "</p>" : hinh(q.w);
       $("tl").innerHTML = '<div class="truong" id="truong">' + ds.map(function (x, i) { return '<button class="bia" data-w="' + esc(x.w) + '" style="animation-delay:-' + i * 0.7 + 's"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="#fff" stroke="#c2413a" stroke-width="4"/><circle cx="40" cy="40" r="26" fill="#ff8a80"/><circle cx="40" cy="40" r="14" fill="#c2413a"/></svg><b>' + esc(x.w) + "</b></button>"; }).join("") +
         '<div class="cung" id="cung"><svg viewBox="0 0 120 70" aria-hidden="true"><path d="M8 60Q60-28 112 60" fill="none" stroke="' + mau + '" stroke-width="8" stroke-linecap="round"/><path d="M8 60L60 66 112 60" fill="none" stroke="#6b5b4a" stroke-width="2"/><path d="M60 66V6M53 15l7-11 7 11" fill="none" stroke="#3a3f5c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>';
       $("truong").onclick = function (e) {
@@ -286,6 +290,7 @@ window.CHOI = (function () {
   /* lời giải: [phần đậm, phần giải thích, câu để đọc] */
   function giai(q) {
     var m = q.m, w = q.w;
+    if (T.mon) return T.giai(q);
     if (w) return ["<b>" + esc(w.w) + '</b> <span class="ipa">' + w.ipa + "</span> – " + esc(w.vi), q.l === "dn" ? esc(w.dn) : w.cau ? esc(w.cau.replace(/[{}]/g, "")) + "<br><i>" + esc(w.cauvi) + "</i>" : "", w.w + ". " + (w.cau || "").replace(/[{}]/g, "")];
     if (q.l === "tuthua") { var c = m.cau.split(" ").filter(function (x) { return x !== m.thua; }).join(" "); return ["Từ thừa là <b>" + esc(m.thua) + "</b>", esc(c) + "<br><i>" + esc(m.vi) + "</i>", c]; }
     if (q.l === "xepcau") return ["<b>" + esc(m.cau) + "</b>", "<i>" + esc(m.vi) + "</i>", m.cau];
@@ -338,7 +343,7 @@ window.CHOI = (function () {
       if (q.khoa && !bn) C.nhoSai(q.khoa, !ok); luu();
       C.keu(ok ? "dung" : "sai"); $("phai").textContent = chuoi > 1 ? "🔥 " + chuoi : "";
       var f = document.createElement("div"); f.className = "fb " + (ok ? "ok" : "no"); f.setAttribute("aria-live", "polite");
-      f.innerHTML = '<div><p class="d">' + (ok ? "✔ Đúng rồi!" : bn ? "Không sao, giờ biết thêm một từ mới:" : "✘ Chưa đúng. Đáp án:") + "</p><p>" + g[0] + ' <button class="loa" id="loa" aria-label="Nghe">🔊</button></p><p class="g">' + g[1] + '</p><button class="nut" id="tiep">' + (vt + 1 < Q.length ? "Tiếp ▶" : "Xem sao ▶") + "</button></div>";
+      f.innerHTML = '<div><p class="d">' + (ok ? "✔ Đúng rồi!" : bn ? C.loi("bn", "Không sao, giờ biết thêm một từ mới:") : "✘ Chưa đúng. Đáp án:") + "</p><p>" + g[0] + ' <button class="loa" id="loa" aria-label="Nghe">🔊</button></p><p class="g">' + g[1] + '</p><button class="nut" id="tiep">' + (vt + 1 < Q.length ? "Tiếp ▶" : "Xem sao ▶") + "</button></div>";
       $("san").appendChild(f); setTimeout(function () { C.doc(g[2]); }, 250);
       $("loa").onclick = function () { C.doc(g[2]); };
       $("tiep").onclick = function () { vt++; if (vt < Q.length) ra(); else xongLuot(); };
