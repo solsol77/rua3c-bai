@@ -31,13 +31,14 @@
     function khaiBang() { var o = {}; T.tu.forEach(function (w) { var k = giaTri(w.w); if (k) (o[k] = o[k] || []).push(w); }); Object.keys(o).forEach(function (k) { o[k].forEach(function (w) { w.tranh = o[k].map(function (x) { return x.w; }); }); }); }
     T.moi();
     T.giai = function (q) { var m = q.m; if (q.w) return [C.ghiTu(q.w), "", A.chu(C.ghiTu(q.w))]; return ["<b>" + A.dapChu(m) + "</b>", A.M(m.giai), A.chu(A.M(m.de)).slice(0, 70) + " → " + A.chu(A.dapChu(m))]; };
-    T.loi = { ban: "Bắn đáp án của", dao: "Đào đáp án của", heo: "Heo thèm đáp án của", cat: "Cắt đáp án của", gach: "Đáp án này hợp với cột nào?", noi: "Nối hai ô đi với nhau", giay: "Đáp án nào đúng?", bn: "Không sao, đây là câu khó mà:" };
+    T.loi = { ban: "Bắn đáp án của", dao: "Đào đáp án của", heo: "Heo thèm đáp án của", cat: "Cắt đáp án của", hung: "Hứng đáp án của", gach: "Đáp án này hợp với cột nào?", noi: "Nối hai ô đi với nhau", giay: "Đáp án nào đúng?", bn: "Không sao, đây là câu khó mà:" };
     T.duoi = '<a class="cu" href="./?c=' + c + '">📒 Ghi nhớ và phiếu 10 câu</a> <a class="cu" href="tro-choi.html">📚 Chọn ' + chu + " khác</a>";
     var veToan = function (q, xong) { $("san").querySelector(".viec").textContent = A.viec(q.m); A.ve(q.m, $("de"), $("tl"), xong); };
     C.DANG.toan = { viec: "", muc: true, ve: veToan }; C.DANG.buoc = { viec: "", muc: true, ve: veToan }; C.DANG.bancung.viec = "Bắn rơi 3 đáp án sai";
     T.tro = [{ ma: "tron", ten: "Chơi trộn 10 câu", bt: be ? "🎲" : "🎯", mau: be ? "#ffd84d" : "#ffc531", ta: "Đủ dạng trong " + chu + ", có câu bất ngờ", dang: ["toan"] },
       { ma: "heo", ten: "Heo ăn trái cây", bt: "🐷", mau: "#ffd0dc", ta: "Bụng heo hiện đề, cho heo ăn đúng trái mang đáp án", dau: "🕹️ Trò kinh điển" },
       { ma: "cattrai", ten: "Cắt trái cây", bt: "🍉", mau: "#ffc4cf", ta: "Cắt các đáp án sai, chừa đáp án đúng" },
+      { ma: "hungtrung", ten: "Hứng trứng", bt: "🐔", mau: "#ffe7b0", ta: "Gà đẻ trứng, đưa rổ hứng đáp án đúng" },
       { ma: "camap", ten: "Cá mập gõ số", bt: "🦈", mau: "#bfe3ff", ta: "Gõ đáp án trước khi cá mập bơi tới" },
       { ma: "bantrung", ten: "Bắn trứng", bt: "🥚", mau: "#ffe08a", ta: "Ngắm, bắn vỡ chùm trứng đúng đáp án" },
       { ma: "coc", ten: "Cóc bắn trứng", bt: "🐸", mau: "#c4e8b4", ta: "Chặn chuỗi trứng bò về hang" },
@@ -49,10 +50,10 @@
     /* chương ít cặp phép tính ↔ kết quả: chỉ có lượt chơi trộn */
     var kq = {}; T.tu.forEach(function (x) { kq[x.w] = 1; });
     if (Object.keys(kq).length < 9) {
-      var cat = T.tro.filter(function (t) { return t.ma === "cattrai"; })[0]; T.tro = T.tro.slice(0, 1);
-      if (cauCat().length > 5) { cat.dau = "🕹️ Trò kinh điển"; T.tro.push(cat); var chuaHoi = []; T.cauCat = function () { if (!chuaHoi.length) { T.moi(); chuaHoi = A.tron(cauCat()); } return chuaHoi.pop(); }; }
+      var cat = T.tro.filter(function (t) { return t.ma === "cattrai" || t.ma === "hungtrung"; }); T.tro = T.tro.slice(0, 1);
+      if (cauCat().length > 5) { cat[0].dau = "🕹️ Trò kinh điển"; T.tro = T.tro.concat(cat); var chuaHoi = []; T.cauCat = function () { if (!chuaHoi.length) { T.moi(); chuaHoi = A.tron(cauCat()); } return chuaHoi.pop(); }; }
     }
-    /* câu hỏi cho trò cắt trái cây: câu chọn đáp án có từ 2 đáp án sai, hoặc câu điền số tự nhiên */
+    /* câu hỏi cho trò cắt trái cây và hứng trứng: câu chọn đáp án có từ 2 đáp án sai, hoặc câu điền số tự nhiên */
     function cauCat() {
       return T.muc.toan.map(function (q) {
         var ch = function (t) { return A.chu(A.M(String(t))); }, sai = q.k === "chon" ? (q.nhieu || q.ds || []).filter(function (t) { return t !== q.dap; }) : null;
