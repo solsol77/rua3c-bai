@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 120 100"><rect x="2" y="2" width="116" height="96" rx="8" fill="#ffefcf"/><path d="M2 76h116v14a8 8 0 0 1-8 8H10a8 8 0 0 1-8-8z" fill="#d9a970"/><svg x="6" y="22" width="54" height="54" viewBox="0 0 128 128">
+<path style="fill:#616161;" d="M124.17,27.95v87.49c0,4.82-3.91,8.73-8.73,8.73H12.56c-4.82,0-8.73-3.91-8.73-8.73V12.56
+	c0-4.82,3.91-8.73,8.73-8.73h89.64c3.56,0,6.94,1.59,9.21,4.34l10.04,12.19C123.21,22.5,124.17,25.18,124.17,27.95z"/>
+<path style="fill:#FFFFFF;" d="M103.94,124.17H24V71.25c0-1.81,1.47-3.28,3.28-3.28h73.39c1.81,0,3.28,1.47,3.28,3.28V124.17z"/>
+<rect y="111.92" style="fill:#039BE5;" width="79.94" height="12.25"/>
+<path style="fill:#424242;" d="M16.75,3.83v47.75c0,1.78,1.57,3.17,3.65,3.17h76.65c2.08,0,3.69-1.38,3.69-3.17V3.83H16.75z"/>
+<path style="fill:#E0E0E0;" d="M35,3.83v45.02c0,1.68,1.18,2.98,2.74,2.98H95.2c1.56,0,2.77-1.3,2.77-2.98V3.83H35z M85.97,46.52
+	c0,0.72-0.59,1.31-1.31,1.31H67.28c-0.72,0-1.31-0.59-1.31-1.31V9.14c0-0.72,0.59-1.31,1.31-1.31h17.38c0.72,0,1.31,0.59,1.31,1.31
+	V46.52z"/>
+</svg><g stroke="#3a3f5c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M72 18h26l12 12v52H72z" fill="#2468d8"/><path d="M78 24v10M86 24v10M94 24v10" stroke="#ffd21f" stroke-width="4"/></g><text x="91" y="60" font-family="system-ui,sans-serif" font-size="17" font-weight="800" fill="#fff" text-anchor="middle">64</text><text x="91" y="74" font-family="system-ui,sans-serif" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">GB</text></svg>
