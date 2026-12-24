@@ -12,6 +12,10 @@ TOAN.D = (function (A) {
   D.gt = (a, b) => a > b ? "&gt;" : a < b ? "&lt;" : "=";
 
   const d = D.d = (id, b, tao, kho) => ({ id, b, tao, kho: !!kho });
+  /* lũy thừa viết bằng chữ thường, dùng cho trò chơi */
+  D.mu = (a, n) => a + String(n).split("").map(c => "⁰¹²³⁴⁵⁶⁷⁸⁹"[+c] || "⁻").join("");
+  /* đa thức viết bằng chữ thường (x² − 3x + 2), dùng cho trò chơi */
+  D.dtc = (hs, x) => A.dt(hs, x).replace(/\^\{?(\d+)\}?/g, (_, n) => D.mu("", n)).replace(/ ?- ?/g, (m, i) => i ? " − " : "−");
   const S = D.S = (de, dap, giai, o) => Object.assign({ k: "so", de, dap: typeof dap === "number" ? String(tron6(dap)).replace(".", ",") : dap, giai }, o);
   /* đáp án sai: bỏ trùng, thiếu thì thêm số lân cận */
   const Ch = D.Ch = (de, dap, nhieu, giai, o) => {
