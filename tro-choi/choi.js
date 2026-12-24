@@ -1,10 +1,9 @@
 /* Trò chơi Tiếng Anh theo lứa tuổi – phần lõi: lưu sao trên máy, thực đơn, chạy lượt 10 câu và các dạng câu hỏi.
-   Trò chơi có bảng (lật thẻ, tìm từ, đoán từ, ô chữ, ghép, 60 giây) ở bang.js.
-   Mỗi trang đặt window.TRO rồi gọi CHOI.mo():
-     {ma, lop, kieu: "be" (lớp 1–5) | "lon" (lớp 6–12), phieu: link phiếu 10 câu cũ,
-      tu: [từ], muc: {tên dạng: [câu có sẵn]}, tro: [các ô trò chơi]}
-   Một từ: {w, ipa, vi, src, h: đường dẫn hình, cau, cauvi, nhieu, dn: định nghĩa tiếng Anh, loai: n|v|adj, tranh: [từ dễ lẫn], g: nhóm}
-   src: "bai" = unit đang học, "on" = unit trước, "them" = từ ngoài sách. Lượt 10 câu = 7 bai + 2 on + 1 them. */
+   Trò có bảng riêng ở bang.js và noi-cap.js. bo.js ghép nội dung của từng lớp thành window.TRO rồi gọi CHOI.mo():
+     {ma, lop, kieu: "be" (lớp 1–5) | "lon" (lớp 6–12), phieu: link phiếu 10 câu, xepMax: số chữ tối đa khi xếp chữ, giay: số giây của thử thách,
+      tu: [từ], muc: {tên dạng: [câu có sẵn]}, nhanh: [câu ngắn cho thử thách], doan: [đoạn văn], cap: [cặp đồng/trái nghĩa], tro: [các ô trò chơi]}
+   Một từ: {w, ch: chỉ gồm chữ thường, ipa, vi, src, h: đường dẫn hình, n: số lần lặp hình, cau, cauvi, dn: định nghĩa tiếng Anh, loai, tranh: [từ dễ lẫn], g: nhóm}
+   src: "bai" = đang học, "on" = unit trước, "them" = từ ngoài sách. Lượt 10 câu = 7 bai + 2 on + 1 them; thiếu nguồn nào thì lấy nguồn còn lại. */
 window.CHOI = (function () {
   var C = {}, T, KHO = "rua3c-choi";
   var esc = C.esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
@@ -30,8 +29,9 @@ window.CHOI = (function () {
 
   /* mã khôi phục: sao, kỷ lục, huy hiệu, bộ sưu tập. Nhập mã chỉ cộng gộp, không làm mất gì đang có. */
   var tong = function (s) { var h = 7; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 46656; return ("00" + h.toString(36)).slice(-3); };
+  var ngan = function (k) { var o = {}; Object.keys(k).forEach(function (x) { o[x.replace("tieng-anh-", "~")] = k[x]; }); return o; };
   C.maRa = function () {
-    var p = C.p(), s = btoa(unescape(encodeURIComponent(JSON.stringify([p.sao, p.luot, p.ba, p.dai, p.tu, p.ky, p.hh])))).replace(/=+$/, "");
+    var p = C.p(), s = btoa(unescape(encodeURIComponent(JSON.stringify([p.sao, p.luot, p.ba, p.dai, p.tu, ngan(p.ky), p.hh])))).replace(/=+$/, "");
     return "R3C-" + tong(s) + s;
   };
   C.maVao = function (t) {
@@ -40,19 +40,20 @@ window.CHOI = (function () {
     try { a = JSON.parse(decodeURIComponent(escape(atob(m[2])))); } catch (e) { return false; }
     var gop = function (x, y) { return x.concat((Array.isArray(y) ? y : []).map(String).filter(function (v) { return x.indexOf(v) < 0; })); }, so = function (x, y) { return Math.max(x, Number(y) || 0); };
     p.sao = so(p.sao, a[0]); p.luot = so(p.luot, a[1]); p.ba = so(p.ba, a[2]); p.dai = so(p.dai, a[3]); p.tu = gop(p.tu, a[4]); p.hh = gop(p.hh, a[6]);
-    Object.keys(a[5] || {}).forEach(function (k) { p.ky[k] = so(p.ky[k] || 0, a[5][k]); });
+    Object.keys(a[5] || {}).forEach(function (x) { var k = x.replace("~", "tieng-anh-"); p.ky[k] = so(p.ky[k] || 0, a[5][x]); });
     luu(); return true;
   };
 
   /* ---- phần thưởng ---- */
-  C.NHAN = [[3, "bear"], [6, "duck"], [10, "koala"], [15, "owl"], [21, "whale"], [28, "giraffe"], [36, "penguin"], [45, "octopus"], [55, "lion"], [66, "zebra"], [78, "dolphin"], [90, "robot"]];
-  C.CUNG = [[0, "#a4632a", "Cung gỗ"], [10, "#2468d8", "Cung biển xanh"], [30, "#8338c9", "Cung tím"], [60, "#e0a100", "Cung vàng"]];
-  C.CAP = [[0, "Tập sự"], [10, "Khám phá"], [30, "Vững vàng"], [60, "Tinh anh"], [100, "Bậc thầy"]];
-  C.HUY = { dau: ["🚀", "Lượt đầu tiên"], chuoi8: ["🔥", "Đúng 8 câu liền"], nhanh: ["⚡", "20 điểm trong 60 giây"], tham: ["🕵️", "Đoán ra từ trong 3 lượt"], ochu: ["✏️", "Giải ô chữ không gợi ý"], tu5: ["💎", "Sưu tập 5 từ ngoài sách"], ngay3: ["📅", "Học 3 ngày liền"], ba5: ["🏆", "5 lượt đạt 3 sao"] };
+  C.NHAN = [[3, "bear"], [6, "duck"], [10, "koala"], [15, "owl"], [21, "whale"], [28, "giraffe"], [36, "penguin"], [45, "octopus"], [55, "lion"], [66, "zebra"], [78, "dolphin"], [90, "robot"], [105, "panda"], [120, "kangaroo"], [140, "tiger"], [160, "elephant"], [180, "parrot"], [200, "turtle"], [225, "helicopter"], [250, "rainbow"], [280, "camel"], [310, "sandcastle"], [350, "polar-bear"], [400, "crown"]];
+  C.CUNG = [[0, "#a4632a", "Cung gỗ"], [10, "#2468d8", "Cung biển xanh"], [30, "#8338c9", "Cung tím"], [60, "#e0a100", "Cung vàng"], [120, "#1f8a5b", "Cung rừng xanh"], [200, "#e0457b", "Cung hồng"], [300, "#d9480f", "Cung lửa"]];
+  C.CAP = [[0, "Tập sự"], [10, "Khám phá"], [30, "Vững vàng"], [60, "Tinh anh"], [100, "Bậc thầy"], [160, "Siêu sao"], [250, "Huyền thoại"]];
+  C.HUY = { dau: ["🚀", "Lượt đầu tiên"], chuoi8: ["🔥", "Đúng 8 câu liền"], nhanh: ["⚡", "3 sao ở thử thách tính giờ"], tham: ["🕵️", "Đoán ra từ trong 3 lượt"], noicap: ["🧩", "Nối hết bảng không cần gợi ý"], ochu: ["✏️", "Giải ô chữ không gợi ý"], tu5: ["💎", "Sưu tập 5 từ ngoài sách"], ngay3: ["📅", "Học 3 ngày liền"], ba5: ["🏆", "5 lượt đạt 3 sao"] };
   C.huy = function (k) { var p = C.p(); if (p.hh.indexOf(k) < 0) { p.hh.push(k); return true; } return false; };
   C.cap = function (sao) { var n = 0; C.CAP.forEach(function (c, i) { if (sao >= c[0]) n = i; }); return n; };
   C.suuTap = function (w) { var p = C.p(); if (p.tu.indexOf(w) < 0) { p.tu.push(w); return true; } return false; };
-  C.nhoSai = function (id, sai) { var p = C.p(), k = T.ma + ":" + id; if (sai) p.sai[k] = Math.min(3, (p.sai[k] || 0) + 1); else if (p.sai[k] && !--p.sai[k]) delete p.sai[k]; };
+  C.khoaSai = function (id) { return "L" + T.lop + ":" + id; };
+  C.nhoSai = function (id, sai) { var p = C.p(), k = C.khoaSai(id); if (sai) p.sai[k] = Math.min(3, (p.sai[k] || 0) + 1); else if (p.sai[k] && !--p.sai[k]) delete p.sai[k]; };
 
   /* hết một lượt: tro = mã trò, sao 0–3, them = [[số sao, lý do]], doi = {dem: dòng điểm, on: từ cần ôn, choiLai: hàm} */
   C.het = function (tro, sao, them, doi) {
@@ -115,10 +116,11 @@ window.CHOI = (function () {
   }
 
   C.menu = function () {
+    if (T.chon) { T.chon(); return; }
     var p = C.p(), sao = function (n) { return '<span class="sm" aria-label="Cao nhất ' + n + ' sao">' + "★★★".slice(0, n) + "<i>" + "★★★".slice(n) + "</i></span>"; };
     man((meo() || "") + '<div class="tros">' + T.tro.map(function (t, i) {
       return '<button class="tro' + (i ? "" : " chinh") + '" data-i="' + i + '"><span class="bt" style="background:' + t.mau + '">' + t.bt + "</span><span><b>" + t.ten + "</b><small>" + t.ta + "</small>" + sao(p.ky[T.ma + "/" + t.ma] || 0) + "</span></button>";
-    }).join("") + '</div><button class="tro goc" id="goc"><span class="bt">' + (C.be() ? "🎁" : "🎖️") + "</span><span><b>" + (C.be() ? "Góc của em" : "Thành tích") + "</b><small>" + (C.be() ? "Nhãn dán, cung và bộ sưu tập từ" : "Cấp độ, huy hiệu và bộ sưu tập từ") + '</small></span></button><p class="giua"><a class="cu" href="' + T.phieu + '">📝 Thẻ từ và phiếu 10 câu quen thuộc</a></p>');
+    }).join("") + '</div><button class="tro goc" id="goc"><span class="bt">' + (C.be() ? "🎁" : "🎖️") + "</span><span><b>" + (C.be() ? "Góc của em" : "Thành tích") + "</b><small>" + (C.be() ? "Nhãn dán, cung và bộ sưu tập từ" : "Cấp độ, huy hiệu và bộ sưu tập từ") + '</small></span></button><p class="giua"><a class="cu" href="' + T.phieu + '">📝 Thẻ từ và phiếu 10 câu</a> <a class="cu" href="tro-choi.html">📚 Chọn unit khác</a></p>');
     [].forEach.call($("san").querySelectorAll("[data-i]"), function (b) { b.onclick = function () { mo(T.tro[+b.dataset.i]); }; });
     $("goc").onclick = goc;
     if ($("dongmeo")) $("dongmeo").onclick = function () { S.meo = 1; luu(); C.menu(); };
@@ -143,7 +145,7 @@ window.CHOI = (function () {
         : "<h3>Cấp " + (n + 1) + ": " + C.CAP[n][1] + '</h3><div class="bar"><i style="width:' + (sau ? (p.sao - C.CAP[n][0]) / (sau[0] - C.CAP[n][0]) * 100 : 100) + '%"></i></div><p class="nho">' + (sau ? "Còn " + (sau[0] - p.sao) + " sao nữa lên cấp " + sau[1] : "Bạn đã ở cấp cao nhất") + "</p><h3>Huy hiệu</h3><div class='huys'>" +
         Object.keys(C.HUY).map(function (k) { return '<span class="' + (p.hh.indexOf(k) >= 0 ? "co" : "") + '"><b>' + C.HUY[k][0] + "</b><small>" + C.HUY[k][1] + "</small></span>"; }).join("") + "</div>") +
       "<h3>Bộ sưu tập từ ngoài sách</h3>" + (p.tu.length ? '<div class="nhanh">' + p.tu.map(function (w) { var x = T.tu.find(function (y) { return y.w === w; }); return '<button data-w="' + esc(w) + '">🔊 ' + esc(w) + (x ? " – " + esc(x.vi) : "") + "</button>"; }).join("") + "</div>" : '<p class="nho">Trả lời đúng câu bất ngờ ⚡ để có từ đầu tiên.</p>') +
-      '</div><div class="box"><h3>Ai đang chơi?</h3><p class="nho">Dùng chung máy thì mỗi người chọn một con vật. Mỗi con vật có sao riêng.</p><div class="vats">' + C.VAT.map(function (v, i) { return '<button data-n="' + i + '" class="' + (i === S.nguoi ? "on" : "") + '">' + v + "<small>" + ((S.ds[i] || {}).sao || 0) + " ⭐</small></button>"; }).join("") +
+      '</div><div class="box"><h3>Ai đang chơi?</h3><p class="nho">Dùng chung máy thì mỗi bạn chọn một con vật. Mỗi con vật có sao riêng.</p><div class="vats">' + C.VAT.map(function (v, i) { return '<button data-n="' + i + '" class="' + (i === S.nguoi ? "on" : "") + '">' + v + "<small>" + ((S.ds[i] || {}).sao || 0) + " ⭐</small></button>"; }).join("") +
       '</div></div><div class="box"><h3>Mã khôi phục</h3><p class="nho">Sao chỉ nằm trên máy này. Muốn đổi máy hoặc phòng khi mất, chép mã này cất đi. Trong mã chỉ có sao và từ, không có tên.</p><textarea id="ma" readonly rows="2" aria-label="Mã khôi phục">' + C.maRa() + '</textarea><button class="nut" id="chep">Chép mã</button><h3>Nhập mã đã cất</h3><textarea id="vao" rows="2" aria-label="Dán mã vào đây" placeholder="Dán mã R3C-… vào đây"></textarea><button class="nut phu" id="nhap">Lấy lại sao</button><p id="bao" aria-live="polite"></p></div>';
     man(h); C.noiLui();
     $("san").onclick = function (e) {
@@ -161,17 +163,29 @@ window.CHOI = (function () {
   }
 
   /* ---- chọn từ, chọn phương án sai ---- */
-  C.lan = function (a, b) { return a.w === b.w || (a.tranh || []).indexOf(b.w) >= 0 || (b.tranh || []).indexOf(a.w) >= 0; };
+  C.lan = function (a, b) { return a.w === b.w || a.vi === b.vi || (a.h && a.h === b.h) || (a.tranh || []).indexOf(b.w) >= 0 || (b.tranh || []).indexOf(a.w) >= 0; };
   C.khac = function (w, n, du) {
-    var ds = tron(T.tu.filter(function (x) { return !C.lan(w, x) && (!du || du(x)); })), diem = function (x) { return (x.src === w.src ? 0 : 2) + (x.loai === w.loai ? 0 : 4) + (x.g === w.g ? 0 : 1); };
+    var ds = tron(T.tu.filter(function (x) { return !C.lan(w, x) && (!du || du(x)); })), diem = function (x) { return (w.doi && w.doi.indexOf(x.w) < 0 ? 20 : 0) + (x.src === w.src ? 0 : 2) + (x.loai === w.loai ? 0 : 4) + (x.g === w.g ? 0 : 1); }, ra = [];
     ds.sort(function (a, b) { return diem(a) - diem(b); });
-    return ds.slice(0, n);
+    /* các phương án sai cũng không lẫn với nhau, trừ khi hết từ */
+    [true, false].forEach(function (ky) { ds.forEach(function (x) { if (ra.length < n && ra.indexOf(x) < 0 && !ra.some(function (y) { return x.w === y.w || x.vi === y.vi || (ky && C.lan(x, y)); })) ra.push(x); }); });
+    return ra;
+  };
+  /* bộ n từ cho trò có bảng: 1 từ ngoài sách, 1 từ ôn, còn lại trong bài; các từ không lẫn nhau. them(a, b) = điều kiện riêng của từng cặp */
+  C.bo = function (n, du, them) {
+    var ra = [], lay = function (src, k) { ung(src, du).forEach(function (x) { if (k > 0 && ra.length < n && ra.indexOf(x) < 0 && !ra.some(function (y) { return C.lan(x, y) || (them && !them(x, y)); })) { ra.push(x); k--; } }); };
+    lay("bai", n - 2); lay("on", 1); lay("them", 1); lay("bai", n); lay("on", n); lay("them", n);
+    ra.forEach(function (x) { C.vuaGap(x.w); });
+    return ra;
   };
   /* lấy n từ hợp điều kiện theo tỉ lệ; ưu tiên từ hay sai khi ôn, tránh từ vừa gặp */
-  C.lay = function (src, n, du, tru) {
+  function ung(src, du, tru) {
     var p = C.p(), a = tron(T.tu.filter(function (x) { return x.src === src && (!du || du(x)) && (tru || []).indexOf(x) < 0; }));
-    var d = function (x) { return (src === "on" && p.sai[T.ma + ":" + x.w] ? -50 : 0) + p.gan.lastIndexOf(x.w); };
-    a = a.sort(function (x, y) { return d(x) - d(y); }).slice(0, n);
+    var d = function (x) { return (src === "on" && p.sai[C.khoaSai(x.w)] ? -50 : 0) + p.gan.lastIndexOf(x.w); };
+    return a.sort(function (x, y) { return d(x) - d(y); });
+  }
+  C.lay = function (src, n, du, tru) {
+    var a = ung(src, du, tru).slice(0, n);
     a.forEach(function (x) { C.vuaGap(x.w); });
     return a;
   };
@@ -189,8 +203,9 @@ window.CHOI = (function () {
       xong(ok);
     };
   }
-  var hinh = C.hinh = function (w) { return '<div class="pic"><img src="' + w.h + '" alt=""></div>'; };
-  var motTu = function (w) { return w.w.indexOf(" ") < 0; };
+  C.anh = function (w) { return new Array((w.n || 1) + 1).join('<img src="' + w.h + '" alt="">'); };
+  var hinh = C.hinh = function (w) { return '<div class="pic' + (w.n ? " nhieu" : "") + '">' + C.anh(w) + "</div>"; };
+  var motTu = function (w) { return /^[a-z]{3,}$/i.test(w.w); };
   /* bấm từng mảnh để xếp thành đáp án */
   function xep(goc, cach, xong, lop) {
     var m, dat = [];
@@ -207,7 +222,18 @@ window.CHOI = (function () {
     ve();
   }
 
+  var duHinh = function (w) { return w.h; }, chonTu = function (q, de, ds, nhan, xong) { $("de").innerHTML = de; $("tl").innerHTML = '<div class="chon">' + nut4(tron(ds), nhan) + "</div>"; chonNut(q, xong); };
+  /* câu có chỗ trống {…}: dùng chung cho điền từ, cụm từ, họ từ */
+  function cauDien(q, xong) {
+    var d = /\{(.+?)\}/.exec(q.m.cau)[1];
+    $("de").innerHTML = '<p class="cau trai">' + esc(q.m.cau).replace(/\{.+?\}/, '<span class="trong">&nbsp;</span>') + "</p>";
+    $("tl").innerHTML = '<div class="chon mot">' + nut4(tron([d].concat(q.m.nhieu)).map(function (w) { return { w: w }; }), function (x) { return esc(x.w); }) + "</div>"; chonNut(d, xong);
+  }
   C.DANG = {
+    nhin: { viec: "Nhìn hình, chọn từ đúng", du: duHinh, ve: function (q, xong) { chonTu(q.w.w, hinh(q.w), C.khac(q.w, 3, duHinh).concat(q.w), function (x) { return esc(x.w); }, xong); } },
+    canh: { viec: "Từ in đậm trong câu nghĩa là gì?", du: function (w) { return w.canh; }, ve: function (q, xong) { chonTu(q.w.w, '<p class="cau trai">' + q.w.canh + "</p>", C.khac(q.w, 3).concat(q.w), function (x) { return esc(x.vi); }, xong); } },
+    cum: { viec: "Chọn từ hợp thành cụm quen dùng", muc: true, ve: cauDien },
+    ho: { viec: "Chọn dạng đúng của từ", muc: true, ve: cauDien },
     bancung: { viec: "Bắn rơi 3 từ sai với hình", du: function (w) { return w.h; }, ve: function (q, xong) {
       var ds = tron(C.khac(q.w, 3, function (x) { return x.h; }).concat(q.w)), con = 3, ban = false, mau = C.CUNG[C.p().cung][1];
       $("de").innerHTML = hinh(q.w);
@@ -233,8 +259,8 @@ window.CHOI = (function () {
       $("de").innerHTML = '<div class="giua"><button class="nut" id="nghe">🔊 Nghe lại</button></div>'; $("nghe").onclick = function () { C.doc(q.w.w); }; C.doc(q.w.w);
       $("tl").innerHTML = '<div class="chon hinhs">' + nut4(tron(C.khac(q.w, 3, function (x) { return x.h; }).concat(q.w)), hinh) + "</div>"; chonNut(q.w.w, xong);
     } },
-    xepchu: { viec: "Xếp các toa tàu thành từ đúng", du: function (w) { return w.h && motTu(w) && w.w.length <= 10; }, ve: function (q, xong) { $("de").innerHTML = hinh(q.w) + '<p class="cau">' + esc(q.w.vi) + "</p>"; xep(q.w.w.split(""), "", xong, "toa"); } },
-    chuthua: { viec: "Bấm vào chữ cái thừa", du: function (w) { return w.h && motTu(w); }, ve: function (q, xong) {
+    xepchu: { viec: "Xếp các toa tàu thành từ đúng", du: function (w) { return w.h && motTu(w) && w.w.length <= T.xepMax; }, ve: function (q, xong) { $("de").innerHTML = hinh(q.w) + '<p class="cau">' + esc(q.w.vi) + "</p>"; xep(q.w.w.split(""), "", xong, "toa"); } },
+    chuthua: { viec: "Bấm vào chữ cái thừa", du: function (w) { return w.h && /^[a-z]{3,10}$/.test(w.w); }, ve: function (q, xong) {
       var s = q.w.w, i = 1 + Math.floor(Math.random() * (s.length - 1)), c;
       do { c = "abcdeghiklmnoprstuvy"[Math.floor(Math.random() * 20)]; } while (c === s[i] || c === s[i - 1]);
       var a = s.slice(0, i) + c + s.slice(i);
@@ -252,13 +278,9 @@ window.CHOI = (function () {
       $("de").innerHTML = '<p class="dn">' + esc(q.w.dn) + "</p>";
       $("tl").innerHTML = '<div class="chon">' + nut4(tron(C.khac(q.w, 3, function (x) { return x.dn; }).concat(q.w)), function (x) { return esc(x.w); }) + "</div>"; chonNut(q.w.w, xong);
     } },
-    dien: { viec: "Chọn từ đúng cho chỗ trống", muc: true, ve: function (q, xong) {
-      var d = /\{(.+?)\}/.exec(q.m.cau)[1];
-      $("de").innerHTML = '<p class="cau trai">' + esc(q.m.cau).replace(/\{.+?\}/, '<span class="trong">&nbsp;</span>') + "</p>";
-      $("tl").innerHTML = '<div class="chon mot">' + nut4(tron([d].concat(q.m.nhieu)).map(function (w) { return { w: w }; }), function (x) { return esc(x.w); }) + "</div>"; chonNut(d, xong);
-    } },
+    dien: { viec: "Chọn từ đúng cho chỗ trống", muc: true, ve: cauDien },
     loi: { viec: "Bấm vào phần sai trong câu", muc: true, ve: function (q, xong) {
-      $("de").innerHTML = ""; $("tl").innerHTML = '<div class="doan">' + q.m.doan.map(function (x, i) { return '<button data-w="' + i + '">' + esc(x) + "</button>"; }).join(" ") + "</div>"; chonNut(String(q.m.sai), xong);
+      $("de").innerHTML = '<p class="nghia trai">' + esc(q.m.nghia) + "</p>"; $("tl").innerHTML = '<div class="doan">' + q.m.doan.map(function (x, i) { return '<button data-w="' + i + '">' + esc(x) + "</button>"; }).join(" ") + "</div>"; chonNut(String(q.m.sai), xong);
     } }
   };
   /* lời giải: [phần đậm, phần giải thích, câu để đọc] */
@@ -273,39 +295,43 @@ window.CHOI = (function () {
   }
 
   /* ---- một lượt 10 câu ---- */
-  function taoCau(l, src, da) {
-    var D = C.DANG[l], p = C.p(), w;
+  /* da = các từ và câu đã ra trong lượt; lap = cho gặp lại từ cũ miễn là khác dạng */
+  function taoCau(l, src, da, lap) {
+    var D = C.DANG[l], p = C.p(), w, co = function (x) { return da.some(function (y) { return lap ? y[0] === x && y[1] === l : y[0] === x || (x.goc && x.goc === y[0].goc); }); };
     if (D.muc) {
-      var a = tron(T.muc[l].filter(function (m) { return m.src === src && da.indexOf(m) < 0; })), id = function (m) { return l + (m.cau || (m.doan || m.tu).join(" ")); };
+      var a = tron((T.muc[l] || []).filter(function (m) { return m.src === src && !co(m); })), id = function (m) { return l + (m.cau || (m.doan || m.tu).join(" ")); };
       a.sort(function (x, y) { return p.gan.lastIndexOf(id(x)) - p.gan.lastIndexOf(id(y)); });
-      if (!a[0]) return null; C.vuaGap(id(a[0])); da.push(a[0]); return { l: l, src: src, m: a[0], khoa: a[0].w || null };
+      if (!a[0]) return null; C.vuaGap(id(a[0])); da.push([a[0], l]); return { l: l, src: src, m: a[0], khoa: a[0].w || null };
     }
-    w = C.lay(src, 1, D.du, da)[0]; if (!w) return null;
-    da.push(w); return { l: l, src: src, w: w, khoa: w.w };
+    w = C.lay(src, 1, function (x) { return D.du(x) && !co(x); })[0]; if (!w) return null;
+    da.push([w, l]); return { l: l, src: src, w: w, khoa: w.w };
   }
   C.chay = function (tro) {
     var da = [], dang = tro.dang.filter(function (l) { return !C.DANG[l].canLoa || C.coLoa; }), Q, vt = 0, dung = 0, thuong = 0, chuoi = 0, dai = 0, on = [], cong = [], luc = Date.now();
+    if (!dang.length) return C.baoLoa(tro);
     var nguon = tron(["bai", "bai", "bai", "bai", "bai", "bai", "bai", "on", "on"]); nguon.splice(3 + Math.floor(Math.random() * 6), 0, "them");
-    var vong = [];
-    Q = nguon.map(function (src) {
-      /* đi hết các dạng rồi mới lặp lại; dạng nào hết câu thì thử dạng kế */
-      for (var k = 0; k < 2; k++) {
-        if (vong.length < 1 || k) vong = vong.concat(tron(dang));
-        for (var i = 0; i < vong.length; i++) { var q = taoCau(vong[i], src, da); if (q) { vong.splice(i, 1); return q; } }
-      }
-      da = []; return taoCau(dang[0], src, da) || taoCau(dang[0], "bai", da);
-    });
+    var dem = {}; dang.forEach(function (l) { dem[l] = Math.random() / 2; });
+    /* dạng ít dùng nhất đi trước; hết từ mới thì lấy nguồn khác, rồi mới gặp lại từ cũ ở dạng khác */
+    var tim = function (src) {
+      var thu = src === "them" ? ["them"] : src === "on" ? ["on", "bai"] : ["bai", "on"], vong = dang.slice().sort(function (a, b) { return dem[a] - dem[b]; }), q = null;
+      [false, true].some(function (lap) { return thu.some(function (s) { return vong.some(function (l) { q = taoCau(l, s, da, lap); if (q) dem[l]++; return q; }); }); });
+      return q;
+    };
+    /* chọn câu bất ngờ trước; unit ít từ thì mượn thêm từ ngoài sách, tính như câu thường */
+    var bn1 = tim("them"), muon = function () { var q = tim("them"); if (q) q.src = "bai"; return q; };
+    Q = nguon.map(function (src) { return (src === "them" && bn1) || tim(src === "them" ? "bai" : src) || muon(); }).filter(Boolean);
+    var tongQ = Q.length, chinh = Q.filter(function (q) { return q.src !== "them"; }).length;
     function ra() {
       var q = Q[vt], bn = q.src === "them" && !q.lai;
-      man(C.thanh(tro.ten, chuoi > 1 ? "🔥 " + chuoi : "") + '<div class="bar"><i style="width:' + Math.min(vt, 10) * 10 + '%"></i></div><div class="box cauhoi' + (bn ? " batngo" : "") + '"><p class="so1">' + (q.lai ? "🔁 Làm lại" : bn ? "⚡ Câu bất ngờ: đúng được thêm sao, sai không sao cả" : "Câu " + (vt + 1) + "/10") + '</p><p class="viec">' + C.DANG[q.l].viec + '</p><div id="de"></div><div id="tl"></div>' + (bn ? '<p class="giua"><button class="goiy" id="goiy">💡 Gợi ý</button></p>' : "") + "</div>");
+      man(C.thanh(tro.ten, chuoi > 1 ? "🔥 " + chuoi : "") + '<div class="bar"><i style="width:' + Math.min(vt / tongQ, 1) * 100 + '%"></i></div><div class="box cauhoi' + (bn ? " batngo" : "") + '"><p class="so1">' + (q.lai ? "🔁 Làm lại" : bn ? "⚡ Câu bất ngờ: đúng được thêm sao, sai không sao cả" : "Câu " + (vt + 1) + "/" + tongQ) + '</p><p class="viec">' + C.DANG[q.l].viec + '</p><div id="de"></div><div id="tl"></div>' + (bn ? '<p class="giua"><button class="goiy" id="goiy">💡 Gợi ý</button></p>' : "") + "</div>");
       C.noiLui();
-      if (bn) $("goiy").onclick = function () { var w = q.w; this.outerHTML = '<span class="gy">' + esc(w ? (q.l === "nghe" || q.l === "bancung" || q.l === "dn" ? w.vi : "Chữ đầu là “" + w.w[0] + "”, có " + w.w.length + " chữ cái") : q.m.goiy || q.m.vi) + "</span>"; };
+      if (bn) $("goiy").onclick = function () { var w = q.w; this.outerHTML = '<span class="gy">' + esc(w ? (q.l === "canh" ? w.dn : q.l === "nghe" || q.l === "bancung" || q.l === "dn" || q.l === "nhin" ? w.vi : "Chữ đầu là “" + w.w[0] + "”, có " + w.w.length + " chữ cái") : q.m.goiy || q.m.vi) + "</span>"; };
       C.DANG[q.l].ve(q, function (ok) { cham(q, ok, bn); });
     }
     function cham(q, ok, bn) {
       var g = giai(q), cu = $("goiy"); if (cu) cu.remove();
       if (!q.lai) {
-        if (bn) { if (ok) { thuong = 1; cong.push([1, "Câu bất ngờ" + (q.w && C.suuTap(q.w.w) ? ": thêm từ “" + esc(q.w.w) + "” vào bộ sưu tập" : "")]); } }
+        if (bn) { if (ok) { thuong = 1; cong.push([1, "Câu bất ngờ" + ((q.w || q.m.bn) && C.suuTap(q.w ? q.w.w : q.m.bn) ? ": thêm từ “" + esc(q.w ? q.w.w : q.m.bn) + "” vào bộ sưu tập" : "")]); } }
         else if (ok) { dung++; chuoi++; dai = Math.max(dai, chuoi); if (chuoi === 5) cong.push([1, "Đúng 5 câu liền"]); }
         else { chuoi = 0; on.push(q.w ? q.w.w + " – " + q.w.vi : g[2]); Q.push({ l: q.l, src: q.src, w: q.w, m: q.m, khoa: q.khoa, lai: true }); }
       }
@@ -319,12 +345,14 @@ window.CHOI = (function () {
       $("tiep").focus({ preventScroll: true });
     }
     function xongLuot() {
-      var giay = Math.round((Date.now() - luc) / 1000);
-      if (C.be() && dung >= 8 && giay <= 120) cong.push([1, "Nhanh tay: xong trong " + giay + " giây"]);
-      C.het(tro.ma, dung >= 8 ? 3 : dung >= 6 ? 2 : dung >= 3 ? 1 : 0, cong, { dem: "Đúng ngay " + dung + "/9 câu" + (thuong ? " và 1 câu bất ngờ" : ""), on: on, huy: dai >= 8 ? ["chuoi8"] : [], choiLai: function () { C.chay(tro); } });
+      var giay = Math.round((Date.now() - luc) / 1000), moc = function (x) { return Math.ceil(chinh * x / 9 - 0.01); }, sao = dung >= moc(8) ? 3 : dung >= moc(6) ? 2 : dung >= moc(3) ? 1 : 0;
+      if (C.be() && T.lop > 2 && sao === 3 && giay <= 120) cong.push([1, "Nhanh tay: xong trong " + giay + " giây"]);
+      C.het(tro.ma, sao, cong, { dem: "Đúng ngay " + dung + "/" + chinh + " câu" + (thuong ? " và 1 câu bất ngờ" : ""), on: on, huy: dai >= 8 ? ["chuoi8"] : [], choiLai: function () { C.chay(tro); } });
     }
     ra();
   };
+
+  C.baoLoa = function (tro) { man(C.thanh(tro.ten) + '<div class="box giua"><p class="to">Máy này chưa đọc được tiếng Anh</p><p class="nho">Hãy mở bằng Chrome hoặc Safari để chơi trò nghe.</p></div>'); C.noiLui(); };
 
   C.BANG = {};
   C.mo = function () {

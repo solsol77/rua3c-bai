@@ -52,6 +52,10 @@ h2{margin:6px 0;font-size:25px}h3{margin:18px 0 8px;font-size:18px}h3:first-chil
 button.ok,.xep button.ok{background:var(--okn)!important;border-color:var(--ok)!important}button.no,.xep button.no{background:var(--non)!important;border-color:var(--no)!important}
 .doan{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}.doan button{min-height:52px;font-size:20px;font-weight:500;text-align:left}
 
+.pic.nhieu{flex-wrap:wrap;align-content:center;gap:4px}.pic.nhieu img{height:46%;max-width:30%}
+.nghia.trai{text-align:left;color:var(--mo);font-size:17px}.dam{color:var(--vang);text-decoration:underline;text-underline-offset:4px}
+.tro.un .bt{background:var(--nhat);width:46px;height:46px;font-size:25px}.tro.un b{font-size:16.5px}.tro.un .co{color:var(--vang);font-weight:700}
+
 /* xếp chữ, xếp câu */
 .xep{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0;padding:6px;border-radius:14px}
 .xep button{border:2px solid var(--vien);background:var(--the);border-radius:10px;font-weight:700;font-size:22px;min-height:48px;padding:4px 12px}
@@ -63,7 +67,7 @@ button.ok,.xep button.ok{background:var(--okn)!important;border-color:var(--ok)!
 #de:has(+#tl>.truong) .pic{height:104px}
 .truong{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;padding-bottom:86px;overflow:hidden;border-radius:16px;background:linear-gradient(#eaf6ff 70%,#bfe5b0 70%)}
 .bia{border:0;background:none;padding:6px 0;display:flex;flex-direction:column;align-items:center;animation:dua 2.8s ease-in-out infinite alternate}
-.bia svg{width:62px;height:62px}.bia b{background:#17304a;color:#fff;border-radius:10px;padding:3px 12px;font-size:19px;margin-top:-8px;position:relative;white-space:nowrap}
+.bia svg{width:62px;height:62px}.bia b{background:#17304a;color:#fff;border-radius:10px;padding:3px 12px;font-size:19px;margin-top:-8px;position:relative;max-width:calc(100% - 20px);overflow-wrap:anywhere;line-height:1.2;text-align:center}
 .bia.roi{animation:roi .45s ease-in forwards;pointer-events:none}.bia.nham b{background:var(--no)}.bia.nham,.bia.giu{animation:none}.bia.giu b{background:var(--ok)}
 .cung{position:absolute;left:50%;bottom:2px;width:130px;transform:translateX(-50%);transform-origin:50% 85%;transition:transform .12s}.cung svg{display:block;width:100%}
 .ten{position:absolute;left:50%;bottom:40px;width:14px;height:0;pointer-events:none}.ten svg{width:14px;height:60px;display:block;transform:translateY(-30px)}
@@ -93,7 +97,7 @@ textarea{width:100%;font:15px/1.3 ui-monospace,monospace;border:2px solid var(--
 /* lật thẻ */
 .thes{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
 .lat{border:0;border-radius:14px;height:98px;padding:0;background:var(--chinh);color:#fff;position:relative}.lat .truoc{font-size:36px;font-weight:800}.lat .sau{display:none;height:100%;padding:8px;place-items:center;color:var(--chu)}
-.lat.mo{background:var(--the);box-shadow:inset 0 0 0 3px var(--chinh);animation:lat .2s}.lat.mo .truoc{display:none}.lat.mo .sau{display:grid}.lat img{width:100%;height:80px;object-fit:contain}.lat b{font-size:16.5px;line-height:1.2}
+.lat.mo{background:var(--the);box-shadow:inset 0 0 0 3px var(--chinh);animation:lat .2s}.lat.mo .truoc{display:none}.lat.mo .sau{display:grid}.lat .pic{height:80px;width:100%}.lat .pic img{max-width:100%}.lat .pic.nhieu img{max-width:32%}.lat b.dai{font-size:14.5px;overflow-wrap:anywhere}.lat b{font-size:16.5px;line-height:1.2}
 .lat.cap{background:var(--okn);box-shadow:inset 0 0 0 3px var(--ok)}
 @keyframes lat{from{transform:scaleX(.1)}}
 
@@ -101,7 +105,7 @@ textarea{width:100%;font:15px/1.3 ui-monospace,monospace;border:2px solid var(--
 .bangchu{display:grid;grid-template-columns:repeat(10,1fr);background:var(--the);border-radius:14px;padding:6px;touch-action:none;user-select:none;-webkit-user-select:none}
 .bangchu span,.canTim span{min-width:0}@media(max-width:340px){.bangchu span{font-size:18px!important}.canTim{font-size:13px}}
 .bangchu span{aspect-ratio:1;display:grid;place-items:center;font-size:21px;font-weight:700;border-radius:8px}.bangchu .co{background:#bfeed3}.bangchu .chon{background:#ffd84d}
-.canTim{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:9px 0}.canTim span{background:var(--the);border-radius:12px;padding:5px;text-align:center;font-size:14.5px;font-weight:600}.canTim img{display:block;height:30px;margin:0 auto 2px}.canTim .co{background:var(--okn);text-decoration:line-through}
+.canTim{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:9px 0}.canTim span{background:var(--the);border-radius:12px;padding:5px;text-align:center;font-size:14.5px;font-weight:600}.canTim .pic{height:30px;margin-bottom:2px}.canTim .co{background:var(--okn);text-decoration:line-through}
 
 /* bàn phím, đoán từ, ô chữ */
 .day{position:sticky;bottom:0;background:var(--nen)}
@@ -114,6 +118,31 @@ textarea{width:100%;font:15px/1.3 ui-monospace,monospace;border:2px solid var(--
 .ochu{display:grid;grid-template-columns:repeat(var(--w),1fr);gap:2px;max-width:calc(var(--w)*37px);margin:0 auto}.ochu button{aspect-ratio:1;border:0;border-radius:5px;background:#eef0ff;color:#1b1d33;padding:0;position:relative;min-width:0}.ochu b{font-size:19px;text-transform:uppercase}.ochu sup{position:absolute;left:3px;top:1px;font-size:10px;line-height:1}
 .ochu .tu{background:#cdd9ff}.ochu .nay{background:#ffc531!important}.ochu button.ok{background:#8fd3b3!important}
 .goichu{display:flex;align-items:center;gap:6px;padding-top:8px;min-height:80px}.goichu p{flex:1;margin:0;font-size:17px;line-height:1.35}.goichu button{border:0;background:var(--nhat);border-radius:10px;width:44px;flex:none;height:52px;font-size:24px}
+
+/* nối cặp */
+.noi{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:12px 10px;background:var(--the);border-radius:16px}
+.noi button{border:2px solid var(--vien);border-bottom-width:5px;border-radius:12px;height:62px;padding:0 1px;display:grid;place-items:center;color:#17304a;overflow:hidden}
+.noi .m0{background:#fff4c9}.noi .m1{background:#d9f3ff}.noi .m2{background:#e4f8dc}.noi .m3{background:#ffe3ee}
+.noi b{font-size:17px;line-height:1.1;overflow-wrap:anywhere;text-align:center}
+.noi .pic{height:52px}.noi .pic img{max-width:100%}.noi .pic.nhieu{gap:1px}.noi .pic.nhieu img{max-width:32%}
+.noi .on{border-color:#e8590c;background:#ffc078}.noi .chi{animation:chi .5s 4 alternate;border-color:#e8590c}.noi .xong{background:#bfeed3;border-color:#1f8a5b;opacity:.75}
+@keyframes chi{to{transform:scale(1.07);background:#ffd84d}}
+.noi svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.noi polyline{fill:none;stroke:#e8590c;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.ghinoi{text-align:center;min-height:52px;margin:10px 0;font-size:17px}
+
+/* săn bong bóng */
+.san2{padding-bottom:0}.san2 .viec{text-align:center;margin:0}.san2 u{text-decoration:none;border-radius:8px;padding:2px 10px;color:#fff;font-size:17px}.cung2{background:#1f8a5b}.trai2{background:#c2413a}
+.dich{text-align:center;font-size:30px;font-weight:800;margin:4px 0 0}#nghia2{min-height:46px;margin:0}
+.troi{position:relative;height:330px;overflow:hidden;margin:0 -16px;border-radius:0 0 var(--bo) var(--bo);background:linear-gradient(#cfeeff,#8fd0f5)}
+.troi button{position:absolute;bottom:-120px;width:32%;height:104px;border:3px solid #fff;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff,#ffe1f0 45%,#f7b4d6);color:#17304a;padding:2px;animation:bay2 linear both}
+.troi b{font-size:18px;overflow-wrap:anywhere;line-height:1.1}.troi .nho2{font-size:13.5px}
+.troi.dung2 button{animation-play-state:paused}.troi .mo2{opacity:.35}
+@keyframes bay2{to{transform:translateY(-450px)}}
+@media(prefers-reduced-motion:reduce){.troi button{animation:none!important;bottom:110px}}
+
+/* đoạn văn */
+.van{font-size:19px;line-height:1.95;margin:0}.lo{border:2px dashed var(--vang);background:var(--nhat);border-radius:9px;min-width:92px;min-height:34px;padding:0 10px;line-height:1.5;color:var(--mo)}.lo.day2{color:var(--chu);font-weight:700;border-style:solid}.lo.on{box-shadow:0 0 0 3px var(--vang)}
+#kho button{min-height:44px;font-weight:600}#kho :disabled{opacity:.3}
 
 /* ghép định nghĩa */
 .cotTu{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;position:sticky;top:0;background:var(--nen);padding:8px 0}.cotTu button{font-size:16px;padding:6px;min-height:52px}.cotTu .on{background:var(--vang);color:#1b1d33;border-color:var(--vang)}
