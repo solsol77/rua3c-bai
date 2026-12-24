@@ -49,7 +49,11 @@
     C.man(C.thanh(ten, "") + '<p class="viec giua">' + ({ hinh: "Nối hình với từ", nghia: "Nối từ với nghĩa", dong: "Nối hai từ cùng nghĩa", trai: "Nối hai từ trái nghĩa" })[kieu] + '</p><div class="noi" id="noi"></div><p class="ghinoi" id="ghinoi" aria-live="polite">Chưa nối cặp nào</p><p class="giua"><button class="goiy" id="goiy">💡 Chỉ một cặp</button></p>');
     C.noiLui(); C.khiRoi(function () { clearTimeout(hen); });
     /* cỡ chữ vừa ô để không ngắt giữa một từ */
-    var co = function (t) { var r = ($("noi").clientWidth - 32) / W - 8, d = Math.max.apply(0, t.split(/[\s-]/).map(function (x) { return x.length; })); return Math.max(10, Math.min(t.length > 14 ? 13 : 17, r / d / 0.56)).toFixed(1); };
+    var do1 = document.createElement("canvas").getContext("2d"), co = function (t) {
+      do1.font = "700 20px " + getComputedStyle(document.body).fontFamily;
+      var r = ($("noi").clientWidth - 32) / W - 9, d = Math.max.apply(0, t.split(/[\s-]/).map(function (x) { return do1.measureText(x).width; }));
+      return Math.max(9, Math.min(t.length > 14 ? 13 : 17, 20 * r / d)).toFixed(1);
+    };
     function ve() {
       $("noi").innerHTML = o.map(function (x, k) {
         if (!x) return "<span></span>"; var t = nhan(x), c = cap[x.c];
