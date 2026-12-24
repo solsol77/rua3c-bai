@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 120 100"><g stroke="#3a3f5c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M16 34h36v58H16z" fill="#a8552e"/><path d="M20 20h28v14H20z" fill="#fff"/><path d="M16 48h36v26H16z" fill="#fff"/><path d="M34 52v18M25 61h18" stroke="#e0312e" stroke-width="6"/></g><svg x="58" y="10" width="40" height="40" viewBox="0 0 128 128">
+<g>
+	<g>
+		<g>
+			<path style="fill:#F44336;" d="M74.06,115.46c11.38,11.38,30.01,11.38,41.4,0l0,0c11.38-11.38,11.38-30.01,0-41.4L84.7,43.3
+				L43.3,84.7L74.06,115.46z"/>
+			<path style="fill:#FDD835;" d="M84.7,43.3L53.94,12.54c-11.38-11.38-30.01-11.38-41.4,0l0,0c-11.38,11.38-11.38,30.01,0,41.4
+				L43.3,84.7L84.7,43.3z"/>
+		</g>
+		
+			<rect y="63.56" transform="matrix(-0.7071 0.7071 -0.7071 -0.7071 157.0703 65.0607)" style="fill:#C62828;" width="58.55" height="3"/>
+	</g>
+	<g style="opacity:0.65;">
+		<path style="fill:#FFFFFF;" d="M69.43,36.25C81.59,49.5,103.65,74.5,103.65,74.5c2.86,2.61,6.79,9.34,4.22,11.66
+			c-2.74,2.48-9.12-2.75-11.98-5.36L49.22,36.89c-2.85-2.61-12.39-11.06-10.53-17.01C42.2,8.65,55.89,21.49,69.43,36.25z"/>
+	</g>
+</g>
+</svg><g stroke="#3a3f5c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M60 78h52" stroke-width="5" stroke="#9aa0a8"/><ellipse cx="68" cy="76" rx="14" ry="8" fill="#d6d9e0"/><ellipse cx="68" cy="75" rx="9" ry="4" fill="#c2213a"/></g></svg>
