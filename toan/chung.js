@@ -21,6 +21,10 @@ TOAN.D = (function (A) {
   D.gon2 = p => { const m = {}; p.forEach(([c, a, b]) => { m[a + "," + b] = (m[a + "," + b] || 0) + c; }); return Object.keys(m).filter(k => m[k]).map(k => [m[k]].concat(k.split(",").map(Number))).sort((s, t) => t[1] + t[2] - s[1] - s[2] || t[1] - s[1]); };
   D.nhan2 = (p, q) => D.gon2([].concat(...p.map(s => q.map(t => [s[0] * t[0], s[1] + t[1], s[2] + t[2]]))));
   D.dt2 = (p, o) => { o = o || ["x", "y"]; const mu = (c, n) => n ? c + (n > 1 ? "^{" + n + "}" : "") : ""; return p.map(([c, a, b], i) => (c < 0 ? (i ? " - " : "-") : i ? " + " : "") + (abs(c) === 1 && a + b ? "" : so(abs(c))) + mu(o[0], a) + mu(o[1], b)).join("") || "0"; };
+  /* căn: can(k, n) = k√n đã đưa thừa số ra ngoài, kiểu $…$; canc là chữ thường cho trò chơi */
+  D.rutcan = (k, n) => { for (let i = Math.floor(Math.sqrt(n)); i > 1; i--) if (n % (i * i) === 0) return [k * i, n / i / i]; return [k, n]; };
+  D.can = (k, n) => { [k, n] = D.rutcan(k, n); return "$" + (n === 1 || !k || !n ? n && k : (k === 1 ? "" : k === -1 ? "-" : k) + "\\r{" + n + "}") + "$"; };
+  D.canc = (k, n) => { [k, n] = D.rutcan(k, n); return n === 1 ? ti(k) : (k === 1 ? "" : k === -1 ? "−" : ti(k)) + "√" + n; };
   /* đa thức viết bằng chữ thường (x² − 3x + 2), dùng cho trò chơi */
   D.dtc = (hs, x) => A.dt(hs, x).replace(/\^\{?(\d+)\}?/g, (_, n) => D.mu("", n)).replace(/ ?- ?/g, (m, i) => i ? " − " : "−");
   const S = D.S = (de, dap, giai, o) => Object.assign({ k: "so", de, dap: typeof dap === "number" ? String(tron6(dap)).replace(".", ",") : dap, giai }, o);
@@ -158,6 +162,8 @@ TOAN.D = (function (A) {
     if (o.ten !== false) for (const k in p) if (/[A-Z]/.test(k)) { const a = P(k), x = a[0] - cx, y = a[1] - cy, l = Math.hypot(x, y) || 1; t += (o.cham ? '<circle cx="' + a[0] + '" cy="' + a[1] + '" r="3" class="dd"/>' : "") + chu((a[0] + x / l * 13).toFixed(1), (a[1] + y / l * 13 + 5).toFixed(1), k, "ten1"); }
     (o.nhan || []).forEach(n => { t += chu(n[0], n[1], n[2], n[3] || "nho1"); }); return svg(w, h, t + (o.them || ""), o.mota || "Hình vẽ");
   };
+  /* đường tròn tâm O với các điểm ở góc cho trước (độ): dtron({A: 90, B: 210}, "OA AB", o); điểm ngoài: [x, y] */
+  D.dtron = (g, doan, o) => { const p = { O: [120, 100] }, n = [[120 + (o && o.lechO ? o.lechO[0] : 0), 100 + (o && o.lechO ? o.lechO[1] : 17), "O", "ten1"]]; for (const k in g) { if (Array.isArray(g[k])) { p[k] = g[k]; const dx = g[k][0] - 120, dy = g[k][1] - 100, l = Math.hypot(dx, dy) || 1; n.push([g[k][0] + dx / l * 14, g[k][1] + dy / l * 14 + 5, k, "ten1"]); } else { const a = g[k] * Math.PI / 180; p[k] = [120 + 75 * Math.cos(a), 100 - 75 * Math.sin(a)]; n.push([120 + 89 * Math.cos(a), 105 - 89 * Math.sin(a), k, "ten1"]); } } return D.ve(o && o.rong || 240, 200, p, doan, Object.assign({ tron: [["O", 75]], ten: false }, o, { nhan: n.concat(o && o.nhan || []), them: '<circle cx="120" cy="100" r="3" class="dd"/>' + (o && o.them || "") })); };
   D.cn = (a, b, n1, n2) => { const w = 200, h = Math.max(50, Math.min(150, 200 * b / a)); return D.ve(w + 90, h + 50, { a: [40, 16], b: [40 + w, 16], c: [40 + w, 16 + h], d: [40, 16 + h] }, "ab bc cd da", { ten: false, vuong: ["dab"], nhan: [[40 + w / 2, h + 36, n1]], them: chu(48 + w, 21 + h / 2, n2, "nho1", "start") }); };
   D.vuong = n => D.ve(170, 160, { a: [30, 10], b: [140, 10], c: [140, 120], d: [30, 120] }, "ab bc cd da", { ten: false, vuong: ["dab", "bcd"], nhan: [[85, 140, n]] });
   /* hình khối: lapphuong, hop, tru, cau, non, chop */
