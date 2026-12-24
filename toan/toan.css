@@ -38,3 +38,4 @@
 .hv .q0{fill:#4a90e2}.hv .q1{fill:#ffc531}.hv .q2{fill:#5fbf8a}.hv .q3{fill:#f2857b}.hv .q4{fill:#b79cf0}.hv .qc{fill:#14183a;font-size:13px;font-weight:700}
 .bs{border-collapse:collapse;margin:0 auto;font-size:16px;background:var(--knen)}.bs th,.bs td{border:1px solid var(--k1);padding:5px 9px;text-align:center}.bs th{background:var(--knhat);text-align:left}.hinhde:has(.bs){overflow-x:auto}
 .nghede{border:0;border-radius:99px;background:var(--knhat);color:var(--kchu);font-weight:700;font-size:16px;padding:8px 18px;min-height:44px}#de .giua{margin:0 0 10px}
+.lich td{min-width:30px;padding:4px}.hv ellipse.c1{stroke-width:1}
