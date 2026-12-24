@@ -33,7 +33,9 @@ window.taoBai = function (ma, bang, them, np, bo) {
 window.boUnit = function (bo, chung) {
   var m = chung.on || 4;
   var gop = function (a, k) { return [].concat.apply([], a.map(function (b) { return b[k]; })); };
+  /* từ học lại ở unit sau (vd teacher) chỉ giữ một thẻ: thẻ của unit sau */
+  var motthe = function (a) { return a.filter(function (x, i) { return !a.slice(i + 1).some(function (y) { return y.w === x.w; }); }); };
   var dat = function (b, kho) { Object.keys(chung).forEach(function (k) { b[k] = chung[k]; }); b.kho = kho; window.BAI = b; };
-  window.baiUnit = function (n) { dat(CAC_BAI[n - 1], gop(CAC_BAI.slice(0, Math.max(n, 4)), "tu")); };
-  window.baiOn = function (n) { var a = CAC_BAI.slice(n * m - m, n * m), tu = gop(a, "tu"); dat({ ma: "on-tap-" + n, bo: bo, chiLuyen: true, nhom: [], tu: tu, np: gop(a, "np") }, tu); };
+  window.baiUnit = function (n) { dat(CAC_BAI[n - 1], motthe(gop(CAC_BAI.slice(0, Math.max(n, 4)), "tu"))); };
+  window.baiOn = function (n) { var a = CAC_BAI.slice(n * m - m, n * m), tu = motthe(gop(a, "tu")); dat({ ma: "on-tap-" + n, bo: bo, chiLuyen: true, nhom: [], tu: tu, np: gop(a, "np") }, tu); };
 };

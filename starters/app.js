@@ -89,7 +89,7 @@
     ra();
   }
   function khac(w, n) {
-    var hop = function (x) { return x !== w && (w.doi ? w.doi.indexOf(x.w) >= 0 : (w.tranh || []).indexOf(x.w) < 0); };
+    var hop = function (x) { return x.w !== w.w && (w.doi ? w.doi.indexOf(x.w) >= 0 : (w.tranh || []).indexOf(x.w) < 0); };
     var a = tron(W.filter(function (x) { return x.g === w.g && hop(x); }));
     if (B.kho && a.length < n) a = a.concat(tron(B.kho.filter(function (x) { return x.g !== w.g && hop(x); })));
     return a.slice(0, n);
