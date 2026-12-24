@@ -1,4 +1,4 @@
-/* Trò kinh điển vẽ trên canvas: bắn trứng, xếp gạch, cóc bắn trứng, đào vàng, heo ăn trái cây, cắt trái cây, hứng trứng, cá mập gõ chữ, rắn ăn chữ.
+/* Trò kinh điển vẽ trên canvas: bắn trứng, xếp gạch, cóc bắn trứng, đào vàng, heo ăn trái cây, cắt trái cây, hứng trứng, súng giác hút, cá mập gõ chữ, rắn ăn chữ.
    Sân rộng 360 đơn vị, cao H tùy màn hình. Mỗi trò trả về {buoc(giây), ve(), cham(x, y, kiểu), phim(tên)}; C.G giữ trò đang chạy.
    Lớp 1–2: vật trong sân là hình, đề là từ. Lớp 3–5: đổi qua lại. Lớp 6 trở lên: vật là từ, đề là nghĩa hoặc định nghĩa. */
 (function (C) {
@@ -380,17 +380,25 @@
     } });
   };
 
+  /* câu hỏi lần lượt cho trò hứng trứng, súng giác hút: mỗi lần gọi thì hiện đề mới, trả về {nay: đáp án đúng, sai: [đáp án sai]} */
+  function nguonCau(hoi, toan) {
+    var tu = hoi ? [] : layTu(9, 10, 18), hang = [], nay;
+    return function (viecHinh, viecTu, viecHoi) {
+      var d, sai, co = {}; if (hoi) { d = C.T.cauCat(); nay = { w: d.dap, vi: d.chu, src: "bai" }; sai = d.sai || saiGan(d.dap); }
+      else { if (!hang.length) hang = tron(tu.filter(function (w) { return w !== nay; })); nay = hang.pop(); sai = toan ? saiGan(nay.w) : []; if (sai.length < 3) sai = sai.concat(tu.filter(function (w) { return w !== nay; })); }
+      co[nay.w] = 1; sai = sai.map(function (t) { return typeof t === "string" ? { w: t, vi: "", src: "bai" } : t; }).filter(function (w) { if (co[w.w]) return false; co[w.w] = 1; return true; });
+      if (hoi) deHoi(d, viecHoi); else de({ w: nay.w, vi: nay.vi, h: nay.h, n: nay.n }, nh ? viecHinh : viecTu); return { nay: nay, sai: sai };
+    };
+  }
+
   /* 🐔 hứng trứng: đàn gà trên cành lần lượt đẻ trứng mang đáp án, thỉnh thoảng rơi phân; kéo rổ hứng trứng đúng, né trứng sai và phân */
   C.BANG.hungtrung = function (tro) {
     var hoi = !!C.T.cauCat, toan = !!C.T.mon;
     mo(tro, { viec: "Hứng đúng quả trứng", cao: hoi ? 100 : 0, thap: hoi ? 320 : 0, cach: "Đàn gà trên cành đẻ trứng, mỗi quả mang một đáp án. Kéo ngón tay sang trái, sang phải để đưa rổ tới hứng quả đúng, quả sai thì né ra. Coi chừng có con ị bậy! Hứng nhầm, dính phân gà hoặc để vỡ quả đúng thì mất một tim.", tao: function (tt) {
-      var L = C.T.lop, tu = hoi ? [] : layTu(9, 10, 18), SO = 10, lau = hoi ? 9 : toan ? (L < 3 ? 6 : L < 8 ? 7 : 8.5) : 5.5, cho0 = hoi ? 4 : toan ? (L < 3 ? 1.5 : L < 8 ? 2.5 : 5) : 0.8, CANH = 74, RO = H - 62, GA = [[45, "#f6f1e4"], [135, "#d98a4a"], [225, "#a65a3a"], [315, "#f2c14e"]], roi = [], tui = [], sai = [], hang = [], vo = [], nay, n = 0, dung = 0, lo = 0, tim = 5, cho = 0, nghi = 0, x = W / 2, toi = x, sap = null, truoc = -1, ban = 0, nay1 = 0, gio = 0, het = false, hu = hieuUng();
+      var L = C.T.lop, cau = nguonCau(hoi, toan), SO = 10, lau = hoi ? 9 : toan ? (L < 3 ? 6 : L < 8 ? 7 : 8.5) : 5.5, cho0 = hoi ? 4 : toan ? (L < 3 ? 1.5 : L < 8 ? 2.5 : 5) : 0.8, CANH = 74, RO = H - 62, GA = [[45, "#f6f1e4"], [135, "#d98a4a"], [225, "#a65a3a"], [315, "#f2c14e"]], roi = [], tui = [], sai = [], vo = [], nay, n = 0, dung = 0, lo = 0, tim = 5, cho = 0, nghi = 0, x = W / 2, toi = x, sap = null, truoc = -1, ban = 0, nay1 = 0, gio = 0, het = false, hu = hieuUng();
       function luot() {
         if (n >= SO) { het = true; return tt.het(lo <= 1 ? 3 : lo <= 3 ? 2 : 1, "Hứng được " + dung + "/" + SO + " quả trứng đúng"); }
-        n++; var d, co = {}; if (hoi) { d = C.T.cauCat(); nay = { w: d.dap, vi: d.chu, src: "bai" }; sai = d.sai || saiGan(d.dap); }
-        else { if (!hang.length) hang = tron(tu.filter(function (w) { return w !== nay; })); nay = hang.pop(); sai = toan ? saiGan(nay.w) : []; if (sai.length < 3) sai = sai.concat(tu.filter(function (w) { return w !== nay; })); }
-        co[nay.w] = 1; sai = sai.map(function (t) { return typeof t === "string" ? { w: t, vi: "", src: "bai" } : t; }).filter(function (w) { if (co[w.w]) return false; co[w.w] = 1; return true; });
-        if (hoi) deHoi(d, "Hứng đáp án đúng"); else de({ w: nay.w, vi: nay.vi, h: nay.h, n: nay.n }, nh ? "Hứng hình của từ" : C.loi("hung", "Hứng từ có nghĩa"));
+        n++; var c = cau("Hứng hình của từ", C.loi("hung", "Hứng từ có nghĩa"), "Hứng đáp án đúng"); nay = c.nay; sai = c.sai;
         tui = []; cho = cho0; sap = null;
       }
       /* mỗi túi có đúng một quả đúng, hai quả sai, thỉnh thoảng một bãi phân */
@@ -445,6 +453,86 @@
   function trungGa(q) {
     g.save(); g.translate(q.x, q.y); g.rotate(Math.sin(q.l + q.y / 30) * 0.1); g.beginPath(); g.moveTo(0, -38); g.bezierCurveTo(24, -38, 34, -6, 34, 6); g.bezierCurveTo(34, 26, 18, 36, 0, 36); g.bezierCurveTo(-18, 36, -34, 26, -34, 6); g.bezierCurveTo(-34, -6, -24, -38, 0, -38); g.closePath(); g.fillStyle = "#fff3dc"; g.fill(); g.strokeStyle = "#cfae7a"; g.lineWidth = 2; g.stroke(); g.beginPath(); g.ellipse(-12, -20, 5, 9, 0.5, 0, 2 * PI); g.fillStyle = "rgba(255,255,255,.9)"; g.fill(); g.restore();
     if (nh) return hinh(q.w, q.x, q.y + 4, 46); g.font = "700 18px " + PHONG; var r = Math.min(100, g.measureText(q.w.w).width + 14), tx = Math.max(r / 2 + 3, Math.min(W - r / 2 - 3, q.x)); if (r > 62) hop(tx - r / 2, q.y - 13, r, 36, 10, "#fffdf6", "#cfae7a"); chu(q.w.w, r > 62 ? tx : q.x, q.y + 5, r > 62 ? r - 8 : 60, 33, 18);
+  }
+
+  /* 🔫 súng giác hút: con vật thay nhau ló đầu ở cửa sổ mang đáp án; bắn đúng con mang đáp án đúng, giác hút dính vào mặt.
+     Lâu lâu bà chủ hoặc ông chủ nhà ló ra: bắn trúng thì mất tim và bị rượt chạy rơi dép */
+  C.BANG.bansung = function (tro) {
+    var hoi = !!C.T.cauCat, toan = !!C.T.mon;
+    mo(tro, { viec: "Bắn con vật mang đáp án đúng", cao: hoi ? 100 : 0, thap: hoi ? 320 : 0, cach: "Các con vật thay nhau ló đầu ra cửa sổ. Chạm vào con mang đáp án đúng để bắn giác hút dính vào mặt nó. Đừng bắn bà chủ, ông chủ nhà kẻo bị rượt chạy rơi dép! Bắn nhầm, hoặc để con đúng trốn mất " + (toan ? "ba" : "hai") + " lần thì mất một tim.", tao: function (tt) {
+      var L = C.T.lop, cau = nguonCau(hoi, toan), SO = 10, D = hoi ? 4.2 : toan ? (L < 3 ? 3.2 : 3.4) : L < 3 ? 3 : 2.6, cho0 = hoi ? 3 : toan ? (L < 3 ? 1 : L < 8 ? 2 : 4) : 0.4, HG = (H - 86) / 2, SUNG = H - 14;
+      var O = [0, 1, 2, 3, 4, 5].map(function (i) { return { x: 62 + (i % 3) * 118, y: 8 + Math.floor(i / 3) * (HG + 4), h: HG - 6 }; }), DV = ["bear", "chicken", "frog", "koala", "lion", "panda", "heo", "meo", "cho", "tho"], thu = [], tui = [], dan = [], tren = [], nay, sai, n = 0, dung = 0, lo = 0, tim = 5, cho = 0, nghi = 0, tron1 = 0, goc = 0, giat = 0, ruot = null, truoc = "", gio = 0, het = false, hu = hieuUng(); DV.slice(0, 6).forEach(function (t) { laAnh((C.T.goc || "../") + "starters/hinh/" + t + ".svg"); });
+      function luot() {
+        if (n >= SO) { het = true; return tt.het(lo <= 1 ? 3 : lo <= 3 ? 2 : 1, "Bắn trúng " + dung + "/" + SO + " con mang đáp án đúng"); }
+        n++; var c = cau("Bắn hình của từ", C.loi("ban", "Bắn từ có nghĩa"), "Bắn đáp án đúng"); nay = c.nay; sai = c.sai; tui = []; cho = cho0; tron1 = 0; thu = [];
+      }
+      function lay() {
+        if (!tui.length) tui = tron([nay].concat(tron(sai).slice(0, 3), n > 1 && Math.random() < 0.5 ? mot(["ba", "ong"]) : []));
+        for (var i = tui.length - 1; i >= 0; i--) if (!thu.some(function (q) { return q.w === tui[i] || (q.chu && /^(ba|ong)$/.test(tui[i])); })) return tui.splice(i, 1)[0]; return null;
+      }
+      function doi() { thu.forEach(function (q) { q.t = Math.max(q.t, q.D); q.bo = true; }); nghi = 1.3; }
+      function hong(t) { lo++; tim--; tt.sai(nay, t); if (tim <= 0) { het = true; var ketThuc = function () { tt.het(dung >= SO / 2 ? 1 : 0, "Hết tim rồi. Bắn trúng " + dung + "/" + SO + " con"); }; if (ruot) setTimeout(ketThuc, 1500); else ketThuc(); } }
+      function ban(x, y) { if (het || dan.length || ruot || nghi > 0 || y > H - 74) return; goc = Math.atan2(x - W / 2, SUNG - y); giat = 0.15; C.keu("ban"); dan.push({ x: x, y: y, t: 0, D: 0.16 }); }
+      function trung1(q) {
+        var c = thu.find(function (c) { var o = O[c.o]; return !c.bo && !c.dinh && c.up > 0.5 && Math.abs(q.x - o.x) < 54 && q.y > o.y - 4 && q.y < o.y + o.h + 6; });
+        if (!c) { tren.push({ x: q.x, y: q.y, t: 1 }); return; }
+        c.dinh = 1.1; hu.no(O[c.o].x, O[c.o].y + O[c.o].h * 0.4, "#fff");
+        if (c.chu) { ruot = { t: 2.6, ai: c.w }; return hong(c.w === "ba" ? "Trúng bà chủ nhà rồi! Chạy thôi, rơi cả dép!" : "Trúng ông chủ nhà rồi! Chạy thôi, rơi cả dép!"); }
+        if (c.w === nay) { dung++; tt.dung(nay); doi(); } else hong((c.w.vi ? "Đó là " + ghi(c.w) : "Con này sai rồi") + ". Tìm con khác nhé");
+      }
+      luot();
+      return { buoc: function (d) {
+          hu.buoc(d); gio += d; giat = Math.max(0, giat - d); if (ruot && (ruot.t -= d) <= 0) ruot = null;
+          tren.forEach(function (q) { q.t -= d; }); tren = tren.filter(function (q) { return q.t > 0; }); dan.slice().forEach(function (q) { q.t += d; if (q.t >= q.D) { dan.splice(dan.indexOf(q), 1); if (!het) trung1(q); } });
+          var toc = d * tt.toc * (1 + n * 0.015), troi = false;
+          thu.forEach(function (c) { if (c.dinh) { c.dinh -= d; if (c.dinh <= 0) { c.dinh = 0; c.t = Math.max(c.t, c.D); c.bo = true; } } else if (!ruot || c.bo) c.t += toc; c.up = c.t < 0.25 ? c.t * 4 : c.t < c.D ? 1 : 1 - (c.t - c.D) * 4; if (c.dinh) c.up = 1; if (c.up <= 0 && c.w === nay && !c.bo) troi = true; });
+          thu = thu.filter(function (c) { return c.t < 0.25 || c.up > 0; }); if (het) return; tt.phai("❤️".repeat(tim) + " " + n + "/" + SO); if (ruot) return;
+          if (troi && ++tron1 > (toan ? 2 : 1)) { hong("Nó trốn mất rồi: " + ghi(nay)); if (!het) doi(); return; }
+          if (nghi > 0) { nghi -= d; if (nghi <= 0) luot(); return; }
+          if ((cho -= toc) <= 0 && thu.length < (L < 3 ? 2 : 3)) { var w = lay(); if (w === null) { cho = 0.4; return; } var cu = w === "ba" || w === "ong", trong = tron([0, 1, 2, 3, 4, 5]).filter(function (i) { return !thu.some(function (c) { return c.o === i; }) && i !== truoc; }); truoc = trong[0]; var dv = tron(DV).find(function (a) { return !thu.some(function (c) { return c.dv === a; }); }); thu.push({ w: w, chu: cu, dv: dv, o: truoc, t: 0, up: 0, D: cu ? D * 0.75 : D, dinh: 0 }); cho = D * 0.22; }
+        },
+        ve: function () {
+          nen("#f3d9a8", "#e9c07f"); g.strokeStyle = "rgba(150,95,40,.22)"; g.lineWidth = 1.5; for (var y = 0; y < H - 74; y += 22) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); } g.fillStyle = "#8fd07a"; g.fillRect(0, H - 74, W, 74); g.fillStyle = "#79bd64"; g.fillRect(0, H - 74, W, 5);
+          O.forEach(function (o, i) {
+            hop(o.x - 55, o.y - 3, 110, o.h + 6, 9, "#a4703f", "#7a4f27"); hop(o.x - 50, o.y + 2, 100, o.h - 4, 6, "#3b3154"); [-1, 1].forEach(function (q) { g.beginPath(); g.moveTo(o.x + q * 50, o.y + 3); g.lineTo(o.x + q * 14, o.y + 3); g.quadraticCurveTo(o.x + q * 40, o.y + 14, o.x + q * 50, o.y + 40); g.closePath(); g.fillStyle = "#e8788a"; g.fill(); }); var c = thu.find(function (c) { return c.o === i; });
+            if (c) {
+              g.save(); g.beginPath(); g.rect(o.x - 55, o.y + 2, 110, o.h + 2); g.clip(); var hs = nh ? 56 : 36, s = Math.min(94, o.h - hs - 2), dy = (1 - c.up) * o.h, X = o.x + (c.dinh ? Math.sin(c.dinh * 45) * 2.5 : 0), Yd = o.y + o.h + 2 - (c.chu ? 36 : hs) - s / 2 + dy + Math.sin(gio * 3 + i) * 1.5;
+              if (c.chu) chuNha(c.w, X, Yd + 6, s / 82, c.dinh); else matThu(c.dv, X, Yd, s);
+              if (c.dinh) giacHut(X, Yd + s * 0.06, 1, Math.sin(c.dinh * 45) * 0.25);
+              if (!c.chu) { var yb = o.y + o.h - 2 - hs + dy; hop(o.x - 51, yb, 102, hs, 9, c.bo && c.w === nay ? "#8fe3b0" : "#fffdf6", "#b98a4e"); if (nh) hinh(c.w, o.x, yb + 28, 50); else chu(c.w.w, o.x, yb + 19, 92, 33, 18); }
+              g.restore();
+            }
+          });
+          tren.forEach(function (q) { g.globalAlpha = Math.min(1, q.t * 2); giacHut(q.x, q.y, 0.9, Math.sin(q.t * 30) * 0.15); g.globalAlpha = 1; });
+          if (ruot) { var k = 1 - ruot.t / 2.6, xr = W + 40 - k * (W + 190), nhun = Math.abs(Math.sin(gio * 16)) * 5, r = laAnh((C.T.goc || "../") + "starters/hinh/turtle.svg"); if (r.complete && r.naturalWidth) g.drawImage(r, xr - 25, H - 62 - nhun, 50, 50);
+            [0, 1].forEach(function (i) { var tk = k - 0.18 - i * 0.16; if (tk < 0) return; var xd = W + 40 - (0.18 + i * 0.16) * (W + 190) + 14, yd = H - 14 - Math.max(0, Math.sin(Math.min(1, tk * 5) * PI)) * 34; g.save(); g.translate(xd, yd); g.rotate(Math.min(1, tk * 5) * 6.3 + i); g.beginPath(); g.ellipse(0, 0, 11, 5, 0, 0, 2 * PI); g.fillStyle = "#3d8fd6"; g.fill(); g.strokeStyle = "#1f5c92"; g.lineWidth = 1.5; g.stroke(); g.beginPath(); g.moveTo(-3, -4); g.lineTo(5, 0); g.lineTo(-3, 4); g.strokeStyle = "#ffd166"; g.lineWidth = 2; g.stroke(); g.restore(); });
+            g.save(); g.translate(xr + 86, H - 46 - nhun); g.strokeStyle = "#5a3a22"; g.lineWidth = 5; g.lineCap = "round"; [-1, 1].forEach(function (s) { g.beginPath(); g.moveTo(s * 7, 26); g.lineTo(s * 7 + Math.sin(gio * 16) * s * 9, 40); g.stroke(); }); g.lineWidth = 4; g.beginPath(); g.moveTo(-14, 16); g.lineTo(-38, -18 + nhun); g.stroke(); g.fillStyle = "#e6b34a"; g.beginPath(); g.moveTo(-34, -14 + nhun); g.lineTo(-52, -24 + nhun); g.lineTo(-40, -36 + nhun); g.closePath(); g.fill(); g.restore(); chuNha(ruot.ai, xr + 86, H - 42 - nhun, 0.62, 0, true); }
+          else {
+            /* súng đồ chơi sọc màu */
+            g.save(); g.translate(W / 2, SUNG); g.rotate(goc); g.translate(0, giat * 50); hop(-12, -58, 24, 58, 7, "#ff8a3d", "#a84a10"); ["#fff", "#fff", "#fff"].forEach(function (m, i) { g.fillStyle = m; g.fillRect(-11, -48 + i * 15, 22, 6); }); if (!dan.length) giacHut(0, -66, 0.8, 0); g.restore(); tronTo(W / 2, SUNG + 6, 24, "#4a7fd0", "#28508f"); tronTo(W / 2, SUNG + 2, 7, "#ffd166", "#a87500");
+          }
+          dan.forEach(function (q) { var k = q.t / q.D, x0 = W / 2 + Math.sin(goc) * 60, y0 = SUNG - Math.cos(goc) * 60; g.save(); g.translate(x0 + (q.x - x0) * k, y0 + (q.y - y0) * k); g.rotate(goc); giacHut(0, 0, 1.25 - k * 0.3, 0); g.restore(); }); hu.ve();
+        },
+        cham: function (x, y, t) { if (t === "xuong") ban(x, y); else if (!dan.length && !ruot) goc = Math.max(-1.3, Math.min(1.3, Math.atan2(x - W / 2, SUNG - y))); },
+        thu: function () { return { thu: thu, nay: nay, lo: lo, O: O, ranh: !dan.length && !ruot && nghi <= 0 }; } };
+    } });
+  };
+  /* giác hút bồn cầu: chỏm cao su đỏ, cán gỗ */
+  function giacHut(x, y, k, xoay) { g.save(); g.translate(x, y); g.rotate(xoay); g.scale(k, k); hop(-3.5, 4, 7, 32, 3, "#d9a55e", "#8f6228"); g.beginPath(); g.moveTo(-15, 2); g.quadraticCurveTo(-14, -15, 0, -16); g.quadraticCurveTo(14, -15, 15, 2); g.quadraticCurveTo(8, 12, 0, 12); g.quadraticCurveTo(-8, 12, -15, 2); g.closePath(); g.fillStyle = "#d8453c"; g.fill(); g.strokeStyle = "#8c211b"; g.lineWidth = 2; g.stroke(); g.beginPath(); g.ellipse(-5, -8, 3, 5, 0.6, 0, 2 * PI); g.fillStyle = "rgba(255,255,255,.5)"; g.fill(); g.restore(); }
+  function matThu(k, x, y, s) {
+    var i = anh[(C.T.goc || "../") + "starters/hinh/" + k + ".svg"]; if (i) { if (i.complete && i.naturalWidth) g.drawImage(i, x - s / 2, y - s / 2, s, s); return; }
+    var M = { heo: ["#ffb3c4", "#d9748f"], meo: ["#f6b04a", "#a8691a"], cho: ["#d9a066", "#87552a"], tho: ["#f4f1f5", "#a79fb0"] }[k], e = function (a, b, rx, ry, m, xo) { g.beginPath(); g.ellipse(a, b, rx, ry, xo || 0, 0, 2 * PI); g.fillStyle = m; g.fill(); g.strokeStyle = M[1]; g.lineWidth = 2; g.stroke(); }; g.save(); g.translate(x, y); g.scale(s / 82, s / 82);
+    [-1, 1].forEach(function (q) { if (k === "tho") { e(q * 14, -30, 8, 22, M[0], q * 0.15); e(q * 14, -28, 3, 14, "#ffb3c4", q * 0.15); } else if (k === "cho") e(q * 33, -2, 10, 22, M[1], q * -0.25); else { g.beginPath(); g.moveTo(q * 10, -28); g.lineTo(q * 34, -38); g.lineTo(q * 34, -8); g.closePath(); g.fillStyle = M[0]; g.fill(); g.strokeStyle = M[1]; g.lineWidth = 2; g.stroke(); } });
+    e(0, 6, 34, 30, M[0]); [-1, 1].forEach(function (q) { tronTo(q * 13, -2, 4.5, "#2b1d14"); tronTo(q * 13 + 1.5, -3.5, 1.5, "#fff"); }); if (k === "heo") { e(0, 13, 13, 9, "#f794ad"); tronTo(-5, 13, 2.4, "#a84b64"); tronTo(5, 13, 2.4, "#a84b64"); } else { e(0, 17, 14, 10, "#fff8ee"); tronTo(0, 11, 4.5, k === "tho" ? "#ff8fa9" : "#3a2618"); g.strokeStyle = M[1]; g.lineWidth = 1.5; if (k !== "cho") [-1, 1].forEach(function (q) { [0, 6].forEach(function (d) { g.beginPath(); g.moveTo(q * 16, 14 + d); g.lineTo(q * 38, 11 + d * 1.6); g.stroke(); }); }); }
+    g.beginPath(); g.arc(0, 24, 6, 0.2, PI - 0.2); g.strokeStyle = "#5a2f3b"; g.lineWidth = 2; g.stroke(); g.restore();
+  }
+  /* bà chủ tròn trịa cuốn lô tóc, ông chủ gầy đeo kính; gian = đang giận */
+  function chuNha(ai, x, y, k, dau, gian) {
+    var e = function (a, b, rx, ry, m, v) { g.beginPath(); g.ellipse(a, b, rx, ry, 0, 0, 2 * PI); g.fillStyle = m; g.fill(); if (v) { g.strokeStyle = v; g.lineWidth = 2; g.stroke(); } }; gian = gian || dau; g.save(); g.translate(x, y); g.scale(k, k);
+    if (ai === "ba") { e(0, 48, 44, 26, "#b35fc0", "#7a3787"); [[-24, -24], [0, -35], [24, -24], [-36, -4], [36, -4]].forEach(function (q) { e(q[0], q[1], 11, 9, "#ff8ab8", "#b8447a"); }); e(0, 0, 35, 31, "#ffdcc2", "#c08a68"); [-1, 1].forEach(function (s) { e(s * 21, 10, 7, 5, "#ffb0a0"); tronTo(s * 35, 12, 4, "#ffd166", "#a87500"); }); }
+    else { e(0, 48, 20, 26, "#5b8f6a", "#32573d"); e(-21, 2, 5, 8, "#f2cfae", "#b08560"); e(21, 2, 5, 8, "#f2cfae", "#b08560"); e(0, 2, 20, 36, "#f7d8ba", "#b08560"); [-1, 1].forEach(function (s) { g.beginPath(); g.ellipse(s * 19, -16, 4, 8, s * 0.3, 0, 2 * PI); g.fillStyle = "#c9c9cf"; g.fill(); }); }
+    [-1, 1].forEach(function (s) { var a = s * (ai === "ba" ? 13 : 9); tronTo(a, -3, ai === "ba" ? 4.2 : 3.5, "#2b1d14"); if (ai === "ong") { g.beginPath(); g.arc(a, -3, 7.5, 0, 2 * PI); g.strokeStyle = "#444"; g.lineWidth = 2; g.stroke(); } g.beginPath(); g.moveTo(a - s * 6, gian ? -10 : -14); g.lineTo(a + s * 7, gian ? -17 : -13); g.strokeStyle = "#6b4a34"; g.lineWidth = 3; g.stroke(); });
+    if (ai === "ong") { g.beginPath(); g.moveTo(-10, 17); g.quadraticCurveTo(0, 10, 10, 17); g.strokeStyle = "#9a9aa2"; g.lineWidth = 4; g.stroke(); } if (gian) e(0, ai === "ba" ? 19 : 25, 8, 6, "#8f2f35"); else { g.beginPath(); g.arc(0, ai === "ba" ? 13 : 20, 7, 0.2, PI - 0.2); g.strokeStyle = "#b8444a"; g.lineWidth = 2.5; g.stroke(); } g.restore();
   }
 
   /* 🦈 cá mập gõ chữ: cá mập mang từ bơi tới, gõ đủ chữ thì hạ được. o.go nhận phím từ bàn phím thật, phím trên màn hình gửi qua phim("k:a") */
