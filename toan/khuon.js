@@ -249,7 +249,7 @@ window.TOAN = (function () {
       A.ve(q, $("de"), $("tl"), function (ok) {
         var s = lay(), id = q.d.id;
         if (!x.lai) { if (ok) dung++; else { sai[id] = q.d; Q.push({ q: A.tao(q.d, da), lai: true }); } }
-        if (ok) { if (s.sai[id] && !--s.sai[id]) delete s.sai[id]; } else s.sai[id] = Math.min(3, (s.sai[id] || 0) + 2); luu(s);
+        if (ok) { if (s.sai[id] && !--s.sai[id]) delete s.sai[id]; } else { s.sai[id] = Math.min(3, (s.sai[id] || 0) + 2); if (window.ON) ON.sai("t", L.lop, ON.khoaToan(c, id)); } luu(s);
         $("fb").innerHTML = '<div class="fb ' + (ok ? "ok" : "no") + '"><b>' + (ok ? "✔ Đúng rồi!" : "✘ Chưa đúng. Đáp án: " + A.dapChu(q)) + "</b><div class=\"giai\">" + M(q.giai) + '</div><div class="tiep"><button class="nut" id="tiep">' + (vt + 1 < Q.length ? "Tiếp ▶" : "Xem kết quả ▶") + "</button></div></div>";
         $("tiep").onclick = function () { vt++; if (vt < Q.length) { ra(ds); $("hoi").scrollIntoView({ block: "start" }); } else cuoi(ds); }; $("tiep").focus({ preventScroll: true }); $("fb").scrollIntoView({ block: "nearest", behavior: "smooth" });
       });

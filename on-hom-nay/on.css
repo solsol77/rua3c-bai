@@ -1,0 +1,27 @@
+/* Trang Ôn hôm nay. Nạp sau starters/app.css và toan/toan.css. */
+.chinh1{text-align:center;padding:22px 18px}.chinh1 h2{font-size:26px;margin:0 0 4px}.chinh1 p{margin:4px 0 12px;color:var(--mut)}
+.chinh1 .nut{font-size:21px;min-height:60px;padding:14px 34px}
+.hang1{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.hang1 a.nut{text-decoration:none;display:inline-block}
+#app>.box{margin-bottom:14px}#app h3{margin:0 0 10px;color:var(--navy);font-size:19px}
+/* đường từ câu sai tới câu đã nhớ */
+.duong{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative;text-align:center;margin:0;padding:0;list-style:none}
+.duong::before{content:"";position:absolute;left:10%;right:10%;top:23px;height:4px;background:var(--line)}
+.duong b{position:relative;display:grid;place-items:center;width:48px;height:48px;margin:0 auto 6px;border-radius:50%;background:#fff;border:3px solid var(--line);font-size:20px;color:var(--mut)}
+.duong .co b{border-color:var(--navy);color:var(--navy)}.duong .nho1 b{background:var(--ok);border-color:var(--ok);color:#fff}
+.duong small{display:block;font-size:14px;line-height:1.25;color:var(--mut)}
+.ghichu{font-size:15px;color:var(--mut);margin:12px 0 0}
+.nguon{font-size:15px;color:var(--mut);margin:0 0 6px;text-align:center}
+.henlai{font-weight:700}
+.nhan{display:flex;flex-wrap:wrap;gap:7px}.nhan span{background:var(--okbg);color:#14613d;border-radius:10px;padding:3px 11px;font-size:16px}
+#app summary{cursor:pointer;font-weight:700;color:var(--navy);min-height:44px;display:flex;align-items:center}
+#tom{width:100%;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font:16px/1.5 system-ui,sans-serif;color:var(--text);background:#fff;resize:vertical}
+/* thú ăn bánh */
+.oThu{position:relative;height:250px;border-radius:18px;overflow:hidden;margin:0 0 12px;isolation:isolate}
+.oThu>svg:first-child{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.oThu .con{position:absolute;left:50%;bottom:2%;height:84%;width:80%;transform:translateX(-50%)}.oThu .con svg{width:100%;height:100%;overflow:visible}
+.oThu .banh{position:absolute;left:50%;bottom:34%;font-size:52px;line-height:1;animation:banh 1.5s ease-in forwards}
+.oThu.vui .con{animation:nhunnhay .5s 3}
+@keyframes banh{0%{transform:translate(-170px,40px)}50%,70%{transform:translate(-50%,0)}100%{transform:translate(-50%,0) scale(0)}}
+@keyframes nhunnhay{50%{transform:translateX(-50%) translateY(-14px)}}
+@media(max-width:480px){.duong b{width:42px;height:42px;font-size:18px}.duong::before{top:20px}.duong small{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.oThu *{animation-duration:.01s!important}}

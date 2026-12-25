@@ -33,7 +33,7 @@
     T.giai = function (q) { var m = q.m; if (q.w) return [C.ghiTu(q.w), "", A.chu(C.ghiTu(q.w))]; return ["<b>" + A.dapChu(m) + "</b>", A.M(m.giai), A.chu(A.M(m.de)).slice(0, 70) + " → " + A.chu(A.dapChu(m))]; };
     T.loi = { ban: "Bắn đáp án của", dao: "Đào đáp án của", heo: "Heo thèm đáp án của", cat: "Cắt đáp án của", hung: "Hứng đáp án của", gach: "Đáp án này hợp với cột nào?", noi: "Nối hai ô đi với nhau", giay: "Đáp án nào đúng?", bn: "Không sao, đây là câu khó mà:" };
     T.duoi = '<a class="cu" href="./?c=' + c + '">📒 Ghi nhớ và phiếu 10 câu</a> <a class="cu" href="tro-choi.html">📚 Chọn ' + chu + " khác</a>";
-    var veToan = function (q, xong) { $("san").querySelector(".viec").textContent = A.viec(q.m); A.ve(q.m, $("de"), $("tl"), xong); };
+    var veToan = function (q, xong) { $("san").querySelector(".viec").textContent = A.viec(q.m); A.ve(q.m, $("de"), $("tl"), function (ok) { if (!ok && window.ON && q.m.src !== "them") ON.sai("t", L, ON.khoaToan(c, q.m.d.id)); xong(ok); }); };
     C.DANG.toan = { viec: "", muc: true, ve: veToan }; C.DANG.buoc = { viec: "", muc: true, ve: veToan }; C.DANG.bancung.viec = "Bắn rơi 3 đáp án sai";
     T.tro = [{ ma: "tron", ten: "Chơi trộn 10 câu", bt: be ? "🎲" : "🎯", mau: be ? "#ffd84d" : "#ffc531", ta: "Đủ dạng trong " + chu + ", có câu bất ngờ", dang: ["toan"] },
       { ma: "heo", ten: "Heo ăn trái cây", bt: "🐷", mau: "#ffd0dc", ta: "Bụng heo hiện đề, cho heo ăn đúng trái mang đáp án", dau: "🕹️ Trò kinh điển" },

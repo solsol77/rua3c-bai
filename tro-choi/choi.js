@@ -55,7 +55,7 @@ window.CHOI = (function () {
   C.cap = function (sao) { var n = 0; C.CAP.forEach(function (c, i) { if (sao >= c[0]) n = i; }); return n; };
   C.suuTap = function (w) { var p = C.p(); if (p.tu.indexOf(w) < 0) { p.tu.push(w); return true; } return false; };
   C.khoaSai = function (id) { return "L" + T.lop + ":" + id; };
-  C.nhoSai = function (id, sai) { var p = C.p(), k = C.khoaSai(id); if (sai) p.sai[k] = Math.min(3, (p.sai[k] || 0) + 1); else if (p.sai[k] && !--p.sai[k]) delete p.sai[k]; };
+  C.nhoSai = function (id, sai) { var p = C.p(), k = C.khoaSai(id); if (sai) { p.sai[k] = Math.min(3, (p.sai[k] || 0) + 1); if (window.ON) ON.sai("a", T.lop, id); } else if (p.sai[k] && !--p.sai[k]) delete p.sai[k]; };
 
   /* hết một lượt: tro = mã trò, sao 0–3, them = [[số sao, lý do]], doi = {dem: dòng điểm, on: từ cần ôn, choiLai: hàm} */
   C.het = function (tro, sao, them, doi) {

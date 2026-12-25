@@ -33,10 +33,17 @@ window.CAT = (function () {
         moi(t.nk, function (g) { return Array.isArray(g) && g.length === 2 && g.every(laSo); }) && Array.isArray(t.ra) && t.ra.length === 2 && t.ra.every(laSo) && thieuHoac(t.khac, function (a) { return Array.isArray(a) && a.every(laCon); });
     });
   }
+  function laOn(x) {
+    return laDoi(x) && laDoi(x.ds) && Array.isArray(x.nhap) && x.nhap.every(laChu) && Object.keys(x.ds).every(function (n) {
+      var s = x.ds[n]; return /^[0-3]\/\d{1,2}$/.test(n) && laDoi(s) && moi(s.nho, laSo) && laSo(s.xong) && laSo(s.qua) && moi(s.nk, function (g) { return Array.isArray(g) && g.length === 2 && g.every(laSo); }) &&
+        moi(s.c, function (c) { return Array.isArray(c) && c.length === 3 && c.every(laSo) && [0, 1, 2, 3].indexOf(c[0]) >= 0; }) && Object.keys(s.c).concat(Object.keys(s.nho)).every(function (k) { return /^[at]:./.test(k) && laChu(k); });
+    });
+  }
   /* [khóa, kiểm, là bài học?] */
   var LOAI = [
     [/^rua3c-choi$/, laChoi],
     [/^rua3c-thu$/, laThu],
+    [/^rua3c-on$/, laOn],
     [/^rua3c-lop$/, null],
     [/^(starters|movers|tieng-anh-\d{1,2})-[\w-]+$/, laBai("sai", "lan"), 1],
     [/^toan-\d{1,2}-c\d{1,2}$/, laBai("sai", "lan"), 1],

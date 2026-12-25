@@ -159,6 +159,7 @@
     if (ok) { if (q.lai) s.sai[khoa(w)] = Math.max(0, (s.sai[khoa(w)] || 0) - 1); else dung++; }
     else {
       s.sai[khoa(w)] = (s.sai[khoa(w)] || 0) + 1;
+      if (window.ON && /^tieng-anh-/.test(KEY)) ON.sai("a", /\d+/.exec(KEY)[0], khoa(w), w);   /* vào sổ Ôn hôm nay */
       if (sai.indexOf(w) < 0) sai.push(w);
       var l = mot(["nhin", "xep", "dien", "ds"].filter(function (x) { return x !== q.l && hopLe(w, x); })) || "dien";
       q.lan = (q.lan || 0) + 1;

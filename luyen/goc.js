@@ -63,6 +63,13 @@
     a.innerHTML = "<i>" + VE.thu({ loai: t.loai, bac: b, mac: t.mac }) + "</i><span><b>" + esc(b ? t.ten : "Trứng " + t.ten) + "</b><small>" + s + '</small><u><u style="width:' + Math.min(100, Math.round(giay / t.muc / 0.6)) + '%"></u></u></span><em>⭐ ' + THU.sao(t) + "</em>";
   }
 
+  /* ---- Ôn hôm nay: chỉ hiện ở lớp đã mở phần ôn ---- */
+  function veOn() {
+    var a = $("onnay"), d; a.hidden = !lop || !ON.co(lop); if (a.hidden) return;
+    ON.nhapCu(lop); d = ON.dem(lop); a.href = GOC + "on-hom-nay/?lop=" + lop;
+    a.innerHTML = "<i>📒</i><span><b>Ôn hôm nay</b><small>" + (d.xong ? "Hôm nay ôn xong rồi ✔" : d.den ? "Có " + (d.moMoi ? "" : Math.min(d.den, ON.MOI) + " ") + "câu từng sai đang chờ em" : d.so ? "Chưa có câu nào tới hẹn" : "Câu nào làm sai sẽ tự vào đây để ôn lại") + "</small></span>" + (d.nho ? "<em>Đã nhớ " + d.nho + "</em>" : "");
+  }
+
   /* ---- cất và lấy lại tiến độ ---- */
   function veCat() {
     $("cat").innerHTML = '<details><summary>💾 Cất và chuyển tiến độ</summary><p>Sao, thú và điểm chỉ nằm trên máy này. Cất một bản để không bị mất khi đổi máy, đổi trình duyệt hoặc xóa lịch sử web.</p>' +
@@ -106,7 +113,7 @@
   }
 
   function ve() {
-    veLop(); veThu();
+    veLop(); veThu(); veOn();
     $("nhom").innerHTML = lop === null ? "" : NHOM[MON].map(nhom).join(""); veRieng();
   }
   function lamMoi() { docLop(); ve(); veHoan(); }
@@ -114,5 +121,5 @@
   $("toiRieng").onclick = function (e) { e.preventDefault(); $("gocco").open = true; $("rieng").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); };
   /* quay lại từ bài học: cập nhật phút học, lớp */
   window.addEventListener("pageshow", function (e) { if (e.persisted) lamMoi(); });
-  document.addEventListener("visibilitychange", function () { if (!document.hidden) veThu(); });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) { veThu(); veOn(); } });
 })();

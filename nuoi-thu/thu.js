@@ -45,10 +45,13 @@ window.THU = (function () {
   };
   /* ăn món đầu hàng; trả về {mon, sao, lon: vừa lên bậc?} */
   H.an = function (t) {
-    var x = t.ke.shift(), b = H.bac(t), g = H.ngay(), sao = x.m === "ca" ? 4 : 2; t.an++; if (x.c || !t.lon) t.lon++;   /* trứng thì món nào cũng làm nở */
+    var x = t.ke.shift(), b = H.bac(t), g = H.ngay(), sao = x.m === "ca" ? 4 : x.m === "on" ? 3 : 2; t.an++; if (x.c || !t.lon) t.lon++;   /* trứng thì món nào cũng làm nở */
     if (t.cuoi !== g) { t.chuoi = t.cuoi === g - 1 ? t.chuoi + 1 : 1; t.cuoi = g; }
     t.thuong += sao; H.luu(t); return { mon: x, sao: sao, lon: H.bac(t) > b };
   };
+
+  /* bánh trí nhớ của trang Ôn hôm nay: ăn ngay, không tính vào 2 món mỗi ngày, không thay bữa chính */
+  H.anBanh = function (t) { t.ke.unshift({ m: "on", c: 0 }); return H.an(t); };
 
   /* mã cất đi: thú và số sao */
   var tong = function (s) { for (var h = 11, i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 46656; return ("00" + h.toString(36)).slice(-3); };

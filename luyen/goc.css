@@ -24,6 +24,8 @@ h1{margin:0;font-size:22px;line-height:1.2}
 .thanhthu u u{display:block;height:100%;background:#f5a800;border-radius:9px}
 .thanhthu.co{background:#dcf5e8;color:#124a30}.thanhthu.co>span>u{background:#b5e3cb}.thanhthu.co u u{background:#1f8a5b}
 
+.thanhthu.on{background:#fff;color:#14183a}
+
 /* chọn lớp */
 .lop{background:rgba(255,255,255,.12);border-radius:16px;color:#fff;padding:5px 5px 5px 14px}
 .lop .dang{display:flex;align-items:center;justify-content:space-between;gap:10px}

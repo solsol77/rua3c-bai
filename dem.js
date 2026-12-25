@@ -22,7 +22,15 @@
     if (!localStorage.getItem("rua3c-thu")) return;
     var p = location.pathname, a = /\/tieng-anh-(\d+)\//.exec(p), t = /\/toan\/lop-(\d+)\//.exec(p), o = window.RUA_HOC || (a ? {lop: +a[1], mon: 0} : t ? {lop: +t[1], mon: 1} : /\/(phonics|starters|movers|ioe|destination-b1)\/(?!$|index)/.test(p) ? {mon: 0} : null);
     if (!o) return;
-    var goc = document.currentScript.src.replace(/dem\.js.*$/, "nuoi-thu/"), s = document.createElement("script");
-    s.src = goc + "thu.js"; s.onload = function () { THU.gan({lop: o.lop, mon: o.mon, goc: goc}); }; document.head.appendChild(s);
+    o.goc = document.currentScript.src.replace(/dem\.js.*$/, "nuoi-thu/"); if (window.THU) return THU.gan(o);   /* trang đổi RUA_HOC.mon giữa chừng thì phút học tính theo môn mới */
+    var s = document.createElement("script"); s.src = o.goc + "thu.js"; s.onload = function () { THU.gan(o); }; document.head.appendChild(s);
+  } catch (e) {}
+})();
+// Ôn hôm nay: trang phiếu và trò chơi của lớp đã mở phần ôn thì nạp sổ để ghi câu sai (danh sách lớp giống LOP trong on-hom-nay/so.js).
+(function () {
+  try {
+    var m = /\/(?:tieng-anh-|toan\/lop-)(\d+)\//.exec(location.pathname);
+    if (!m || window.ON || [2, 6].indexOf(+m[1]) < 0) return;
+    var s = document.createElement("script"); s.src = document.currentScript.src.replace(/dem\.js.*$/, "on-hom-nay/so.js"); document.head.appendChild(s);
   } catch (e) {}
 })();
