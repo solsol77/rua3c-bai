@@ -37,16 +37,19 @@ CANH.goc = "hinh/";
 <script src="lop-11/truyen-1.js"></script>
 <script src="lop-12/truyen-1.js"></script>
 <script>
-/* TRUYEN xếp đúng thứ tự lớp 1 đến 12; nhớ lớp chung với Góc luyện tập (rua3c-lop) */
+/* TRUYEN xếp đúng thứ tự lớp 1 đến 12; nhớ lớp chung với Góc luyện tập (rua3c-lop).
+   ?mon=anh chỉ hiện truyện Tiếng Anh (lớp 1–5), ?mon=toan chỉ hiện truyện phá án Toán (lớp 6–12); không có mon thì hiện cả hai */
 (function () {
   var $ = function (i) { return document.getElementById(i); }, lop = "";
   try { lop = localStorage.getItem("rua3c-lop") || ""; } catch (e) {}
   if (/^\d+$/.test((location.search.match(/lop=(\d+)/) || [])[1])) lop = location.search.match(/lop=(\d+)/)[1];
-  if (!TRUYEN[lop - 1]) lop = "";
+  var mon = (location.search.match(/[?&]mon=(anh|toan)/) || [])[1], co = function (i) { return !mon || (i < 5) === (mon === "anh"); };
+  if (mon === "toan") document.querySelector("header a").href = "../toan/";
+  if (!TRUYEN[lop - 1] || !co(lop - 1)) lop = "";
   function ve() {
-    $("lop").innerHTML = [""].concat(TRUYEN.map(function (x, i) { return String(i + 1); })).map(function (l) { return '<button data-l="' + l + '" aria-pressed="' + (l === lop) + '" aria-label="' + (l ? "Lớp " + l : "Tất cả các lớp") + '">' + (l || "Tất cả") + "</button>"; }).join("");
+    $("lop").innerHTML = [""].concat(TRUYEN.map(function (x, i) { return co(i) ? String(i + 1) : ""; }).filter(Boolean)).map(function (l) { return '<button data-l="' + l + '" aria-pressed="' + (l === lop) + '" aria-label="' + (l ? "Lớp " + l : "Tất cả các lớp") + '">' + (l || "Tất cả") + "</button>"; }).join("");
     $("ds").innerHTML = TRUYEN.map(function (S, i) {
-      if (lop && String(i + 1) !== lop) return "";
+      if (!co(i) || (lop && String(i + 1) !== lop)) return "";
       var o = S.bia;
       return '<a class="the" href="lop-' + (i + 1) + '/"><div class="khung"><svg viewBox="0 0 400 300" aria-hidden="true">' + o.canh() + o.vat.map(CANH.vat).join("") + '</svg><div class="tren2"></div></div><div class="box"><h2>' + S.ten + '</h2><p class="nho">Lớp ' + (i + 1) + " · " + (i < 5 ? "Truyện Tiếng Anh, có giọng đọc" : "Phá án bằng Toán học kì 1") + "</p></div></a>";
     }).join("");
