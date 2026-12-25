@@ -25,6 +25,7 @@ window.THE = (function () {
 
       { id: "phonics", title: "Luyện Phonics", note: "Bảng âm, thẻ từ có hình, 10 phiếu mỗi lớp", icon: "🔊", color: "#dfe6ff", subject: "english", category: "foundation", grades: [2, 3, 4, 5], isTeacherPrivate: false, status: "active", url: "phonics/", urlAll: "phonics/" },
       { id: "truyen-anh", title: "Truyện em chọn đường đi", note: "Truyện Tiếng Anh có giọng đọc, 4 cái kết", icon: "📖", color: "#cfe8ff", subject: "english", category: "foundation", grades: TH, isTeacherPrivate: false, status: "active", url: "truyen/?mon=anh&lop={lop}", urlAll: "truyen/?mon=anh" },
+      { id: "dong-vai", title: "Đóng vai luyện nói", note: "Thu giọng em, diễn cùng nhân vật", icon: "🎤", color: "#ffd9e6", subject: "english", category: "foundation", grades: HET, isTeacherPrivate: false, status: "active", url: "dong-vai/lop-{lop}/", urlAll: "dong-vai/" },
       { id: "truyen-toan", title: "Truyện phá án bằng Toán", note: "Làm thám tử, mỗi vụ án có 4 cái kết", icon: "🕵️", color: "#cfe8ff", subject: "math", category: "foundation", grades: THCS_THPT, isTeacherPrivate: false, status: "active", url: "truyen/?mon=toan&lop={lop}", urlAll: "truyen/?mon=toan" },
 
       { id: "starters", title: "Luyện Starters", note: "16 chủ đề, 2 bài ôn, phiếu 20 câu", icon: "🐘", color: "#ffe3d3", subject: "english", category: "exam", grades: [1, 2, 3], isTeacherPrivate: false, status: "active", url: "starters/", urlAll: "starters/" },
