@@ -79,6 +79,7 @@ window.CHOI = (function () {
       (sao === 3 ? "Tuyệt vời!" : sao === 2 ? "Làm tốt lắm!" : sao ? "Xong một lượt rồi!" : "Lượt này chưa có sao, thử lại nhé!") + '</h2><p class="to">' + doi.dem + "</p>" +
       them.map(function (x) { return '<p class="cong">+' + x[0] + " ⭐ " + x[1] + "</p>"; }).join("") +
       (moiMo.length ? '<div class="momo">' + moiMo.join("") + "</div>" : "") +
+      (doi.nhac ? '<p class="nho nghimat">' + doi.nhac + "</p>" : "") +
       (doi.on && doi.on.length ? '<p class="nho">Cần xem lại</p><div class="nhanh">' + doi.on.map(function (x) { return "<span>" + esc(x) + "</span>"; }).join("") + "</div>" : "") +
       '<div><button class="nut" id="lai">Chơi lượt nữa</button><button class="nut phu" id="ve">Chọn trò khác</button></div></div>');
     if (sao === 3) C.keu("thang");
