@@ -1,5 +1,5 @@
 /* Hình thú, đồ mặc và cảnh nền: tự vẽ bằng SVG, không dùng hình ngoài.
-   VE.thu({loai, bac: 0–4 (0 = trứng), mat: "vui"|"ngu"|"thich"|"an", mac: {dau, mat, co, lung, tay}}) → chuỗi <svg>
+   VE.thu({loai, bac: 0–4 (0 = trứng), mat: "vui"|"ngu"|"thich"|"an"|"khoc", mac: {dau, mat, co, lung, tay}}) → chuỗi <svg>
    VE.canh(mã) → chuỗi <svg> nền. Thêm loài: thêm dòng ở LOAI và nhánh trong tai()/duoi(). */
 window.VE = (function () {
   var V = {};
@@ -51,11 +51,12 @@ window.VE = (function () {
     var y = hy + 8, m = "#2b2540", x = 95, mo, mieng, ro = k === "robot";
     if (ro) m = "#6ff0ff";
     if (kieu === "ngu") mo = doi(d("M85 " + y + "q10 9 20 0", "", m, 4.5));
+    else if (kieu === "khoc") mo = doi(d("M84 " + (y - 1) + "q11 11 21 3M80 " + (y - 15) + "l15-7", "", m, 4.5) + '<g class="le">' + d("M91 " + (y + 9) + "q-9 14 0 17q9-3 0-17z", "#6cc4ff", "#3b96d8", 2) + "</g>");
     else if (kieu === "thich" || kieu === "an") mo = doi(d("M85 " + (y + 4) + "q10-14 20 0", "", m, 5));
     else mo = '<g class="chop" style="transform-origin:120px ' + y + 'px">' + (ro ? doi('<rect x="87" y="' + (y - 10) + '" width="16" height="21" rx="7" fill="' + m + '"/>') : e(x, y, 9, 11, m) + e(240 - x, y, 9, 11, m) + e(x + 3, y - 4, 3.4, 3.8, "#fff") + e(243 - x, y - 4, 3.4, 3.8, "#fff") + e(x - 3, y + 5, 1.8, 1.8, "#fff") + e(237 - x, y + 5, 1.8, 1.8, "#fff")) + "</g>";
     if (k === "cu") mieng = d("M110 " + (y + 8) + "h20l-10 " + (kieu === "an" ? 24 : 16) + "z", L.p, "#c97d10", 3);
     else if (kieu === "an") mieng = '<g class="nhai" style="transform-origin:120px ' + (y + 20) + 'px">' + e(120, y + 24, 12, 11, ro ? "#6ff0ff" : "#8c2f3d") + (ro ? "" : e(120, y + 30, 8, 5, "#ff8c9a")) + "</g>";
-    else mieng = kieu === "ngu" ? e(120, y + 22, 4, 4, ro ? m : "#8c2f3d") : kieu === "thich" ? d("M108 " + (y + 14) + "h24q-2 17-12 17t-12-17z", ro ? m : "#8c2f3d", m, 3) : d("M110 " + (y + 16) + "q10 10 20 0", "", m, 4);
+    else mieng = kieu === "khoc" ? d("M107 " + (y + 27) + "q13-14 26 0q-13 8-26 0z", ro ? m : "#8c2f3d", m, 3) : kieu === "ngu" ? e(120, y + 22, 4, 4, ro ? m : "#8c2f3d") : kieu === "thich" ? d("M108 " + (y + 14) + "h24q-2 17-12 17t-12-17z", ro ? m : "#8c2f3d", m, 3) : d("M110 " + (y + 16) + "q10 10 20 0", "", m, 4);
     var mui = { meo: d("M115 " + (y + 7) + "h10l-5 6z", "#e8657e"), cun: e(120, y + 9, 9, 6.5, "#3b2a20"), tho: d("M115 " + (y + 7) + "h10l-5 6z", "#ff8fb0"), cao: e(120, y + 9, 8, 6, "#3b2a20"), rong: doi(e(113, y + 9, 2.4, 2, L.d)) }[k] || "";
     var rau = k === "meo" ? doi(d("M72 " + (y + 14) + "l-20-4M72 " + (y + 21) + "l-20 3", "", L.d, 2.5)) : "";
     return mo + (ro || k === "cu" ? "" : doi(e(76, y + 16, 9, 6, "rgba(255,110,130,.42)"))) + mui + mieng + rau;
@@ -155,6 +156,28 @@ window.VE = (function () {
     nuoc: R(0, 0, 400, 340, "#1c8fc4") + d("M60 0L0 220V0zM170 0L110 260h60L220 0zM330 0l-20 250h70L390 0z", "rgba(255,255,255,.1)") + d("M0 268q60-20 130-4t140-4t130 6v80H0z", "#f0d9a0") + d("M44 280q-16-34 0-62t-4-56M66 282q14-30 0-52t6-40M350 280q-14-30 2-58t-4-60", "", "#2fa36b", 11) + e(312, 268, 22, 16, "#ff7f9c") + d("M298 262q-8-30-18-34M312 254q0-30-4-40M326 260q8-26 20-32", "", "#ff7f9c", 9) + [[90, 90, 7], [104, 64, 5], [320, 110, 8], [306, 84, 5], [210, 40, 6]].map(function (b) { return '<circle class="bot" cx="' + b[0] + '" cy="' + b[1] + '" r="' + b[2] + '" fill="none" stroke="#d5f3ff" stroke-width="2.5"/>'; }).join("") + d("M320 160q20-18 42 0q-22 18-42 0l-14-11v22z", "#ffc531", "#c98d00", 2.5) + e(350, 157, 2.6, 2.6, "#222"),
     vutru: R(0, 0, 400, 340, "#15153a") + chamSao(60, 270) + e(72, 82, 30, 30, "#ff9d6e") + d("M28 96Q72 70 118 68", "", "#ffd9a0", 7) + e(332, 62, 20, 20, "#6fc3ff") + e(326, 56, 7, 5, "#a5dcff") + d("M0 262q200-62 400 0v78H0z", "#8d8fb8") + e(60, 286, 26, 9, "#73759f") + e(330, 292, 32, 10, "#73759f") + e(110, 316, 16, 5, "#73759f")
   };
+  /* xe giao đồ ăn: người lái là một con thú đội mũ */
+  V.xeGiao = function (loai) {
+    return '<svg viewBox="0 0 260 230" aria-hidden="true"><g transform="translate(52 -8) scale(.62)">' + V.thu({ loai: loai, bac: 2, mac: { dau: "luoi" }, mat: "thich" }).replace(/^<svg[^>]*>/, '<g transform="translate(12 62)">').replace(/<\/svg>$/, "</g>") + "</g>" +
+      '<rect x="6" y="62" width="70" height="62" rx="9" fill="#ff7043" stroke="#b83a1e" stroke-width="4"/>' + e(41, 100, 12, 9.5, "#fff") + e(26, 88, 5, 6.5, "#fff") + e(36, 80, 5, 6.5, "#fff") + e(47, 80, 5, 6.5, "#fff") + e(57, 88, 5, 6.5, "#fff") + d("M30 130h86q8 0 12 16h40l-10-76h22", "", "#2f6fe0", 13) + d("M24 134q46-22 88 0l22 34h-104q-20-14-6-34z", "#4a90e2", "#1d4f9c", 4) + d("M182 78l18 82", "", "#1d4f9c", 11) + d("M168 66l26 10", "", "#333a5c", 8) + '<g class="banh">' + e(58, 184, 28, 28, "#333a5c") + e(58, 184, 13, 13, "#cfd6e8") + d("M58 172v24M46 184h24", "", "#8a90a8", 3) + "</g>" + '<g class="banh">' + e(204, 184, 28, 28, "#333a5c") + e(204, 184, 13, 13, "#cfd6e8") + d("M204 172v24M192 184h24", "", "#8a90a8", 3) + "</g>" + e(214, 104, 9, 9, "#ffe066", "#c99700") + "</svg>";
+  };
+  /* đường đi dạo: 5 chặng nối nhau, mỗi chặng 400 x 340; toi = cảnh chiều tối cho lớp lớn */
+  V.duong = function (toi) {
+    var troi = toi ? "#3a3f86" : "#bfe9ff", xa = toi ? "#4d5599" : "#a5dc83", co = toi ? "#3f7a5a" : "#7cc35c", via = toi ? "#7d82a8" : "#ead9b8", duong = toi ? "#565b82" : "#c9b48c", cua = toi ? "#ffe28a" : "#a9dcff";
+    var nen = R(0, 0, 400, 340, "none") + e(100, 252, 170, 52, xa) + e(330, 256, 150, 44, xa) + R(-1, 244, 402, 40, co) + R(-1, 270, 402, 70, via) + R(-1, 270, 402, 5, duong) + d("M100 275v65M233 275v65M366 275v65", "", duong, 3);
+    var cay = function (x, y, s, f) { return dich(x, y, R(-6, -40, 12, 42, "#9a6335") + e(0, -66, 34, 36, f || (toi ? "#2f7d5a" : "#58ab4e")) + e(-18, -50, 20, 20, f || (toi ? "#2f7d5a" : "#58ab4e")) + e(20, -48, 18, 18, f || (toi ? "#2f7d5a" : "#58ab4e")), s); };
+    var den = function (x) { return R(x - 3, 150, 6, 112, "#4a5070", 3) + (toi ? e(x, 146, 26, 26, "rgba(255,226,138,.28)") : "") + e(x, 146, 11, 11, toi ? "#ffe28a" : "#fff", "#4a5070"); };
+    var nha = function (x, w, h, f, mai) { return R(x, 262 - h, w, h, f) + d("M" + (x - 12) + " " + (262 - h) + "L" + (x + w / 2) + " " + (262 - h - w * 0.42) + "L" + (x + w + 12) + " " + (262 - h) + "z", mai); };
+    var o = function (x, y, w, h) { return R(x, y, w, h, cua, 3) + d("M" + (x + w / 2) + " " + y + "v" + h, "", "#fff", 3); };
+    var canhNha = nha(108, 150, 96, "#ffe1bd", "#e06a4e") + R(164, 204, 38, 58, "#9a6335", 4) + e(194, 234, 3, 3, "#ffc531") + o(122, 190, 32, 32) + o(212, 190, 32, 32) + cay(300, 264, 1) + cay(90, 264, 0.65);
+    var C = [canhNha,
+      e(200, 256, 118, 15, toi ? "#5a8fd0" : "#7fd0f2") + cay(106, 254, 1.05) + cay(318, 256, 1) + d("M262 262v-20h58v20M256 240h70M256 228h70", "", "#9a6335", 6) + dich(150, 250, d("M-16 0q-2 12 16 12t16-12q-12-2-14-14q-10-6-12 4l-8 2z", "#fff", "#c9d3e6", 2) + e(6, -9, 1.8, 1.8, "#222"), 0.9) + den(210),
+      nha(92, 210, 104, toi ? "#c9a26a" : "#ffd98a", "#5a6fc0") + R(176, 206, 42, 56, "#5a6fc0", 4) + o(108, 182, 26, 30) + o(144, 178, 24, 26) + o(228, 178, 24, 26) + o(262, 182, 26, 30) + e(197, 136, 13, 13, "#fff", "#5a6fc0") + d("M197 136v-8M197 136h6", "", "#333", 2.5) + d("M197 116v-40", "", "#8a90a8", 4) + d("M197 76h34v20h-34z", "#e8425a") + den(316),
+      R(76, 128, 248, 134, toi ? "#a86f9c" : "#ffc9dc") + R(66, 112, 268, 22, "#e0457b", 6) + '<text x="200" y="129" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="17" fill="#fff">PET SHOP</text>' + [0, 1, 2, 3, 4, 5, 6, 7].map(function (i) { return d("M" + (72 + i * 32) + " 134h32v16q-16 16-32 0z", i % 2 ? "#fff" : "#e0457b"); }).join("") + R(92, 170, 88, 56, toi ? "#ffe9a8" : "#eaf6ff", 4) + R(232, 176, 62, 86, "#9a4a72", 5) + e(284, 222, 3.5, 3.5, "#ffc531") + dich(118, 208, DO.sinhnhat, 0.42) + dich(154, 214, DO.mien, 0.36),
+      canhNha];
+    return '<div class="troidao" style="background:' + troi + '">' + (toi ? '<svg viewBox="0 0 400 340" preserveAspectRatio="xMidYMin slice" aria-hidden="true">' + chamSao(26, 120) + e(304, 64, 22, 22, "#ffeeb0") + "</svg>" : '<svg viewBox="0 0 400 340" preserveAspectRatio="xMidYMin slice" aria-hidden="true">' + e(304, 60, 26, 26, "#ffe066") + may(90, 66, 1) + may(240, 44, 0.7) + "</svg>") + '</div><div class="dai">' + C.map(function (c) { return '<svg viewBox="0 0 400 340" preserveAspectRatio="xMidYMax slice" aria-hidden="true">' + nen + c + "</svg>"; }).join("") + "</div>";
+  };
+  V.dayDat = function () { return '<svg class="daydat" viewBox="0 0 120 120" aria-hidden="true">' + d("M118 84Q70 104 22 40", "", "#e8425a", 4) + d("M0 22l20 8q10 6 4 14q-6 6-14 0L0 40z", "#ffd9b8", "#c98a5e", 3) + "</svg>"; };
   V.canh = function (ma) { return '<svg class="canhnen" viewBox="0 0 400 340" preserveAspectRatio="xMidYMax slice" aria-hidden="true">' + (CANH[ma] || CANH.phong) + "</svg>"; };
   return V;
 })();

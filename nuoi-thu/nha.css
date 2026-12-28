@@ -1,5 +1,5 @@
 /* Nhà của thú: dùng màu và khung chung của tro-choi/choi.css */
-#canh{position:relative;height:min(400px,56vh);min-height:300px;border-radius:24px;overflow:hidden;margin-bottom:12px;isolation:isolate}
+#canh{position:relative;height:min(400px,56vh);min-height:300px;border-radius:24px;overflow:hidden;overflow:clip;margin-bottom:12px;isolation:isolate}
 .canhnen{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 .conthu{position:absolute;left:50%;bottom:1%;height:80%;width:80%;transform:translateX(-50%);border:0;background:none;padding:0}
 .conthu svg.thu{height:100%;width:100%;overflow:visible;display:block}
@@ -46,3 +46,24 @@ summary{font-weight:700;min-height:32px;cursor:pointer}.xemthu{border:3px dashed
 .olop{display:block;font-weight:600;margin:6px 0 12px}.olop select{font:700 18px system-ui,sans-serif;padding:7px 10px;min-height:44px;border-radius:12px;border:2px solid var(--vien);background:var(--the);color:var(--chu);margin-left:6px}
 .conthu,.banphu{pointer-events:none}.conthu svg *,.banphu svg *{pointer-events:auto}   /* chỉ chạm trúng thú mới tính, để bấm được con đứng sau */
 .canha b{font-size:16px}.xl{margin:10px 0 0;gap:6px}.xl button{padding:6px 9px;font-size:15px}
+/* hỏi đáp trên con thú, gọi món, đi dạo, thăm bạn */
+.nutloi{display:inline-flex;gap:6px;margin-left:8px;vertical-align:middle}.nghia1{border:0;border-radius:99px;background:#eaf6ff;color:#17304a;font-size:14px;font-weight:600;min-height:36px;padding:0 12px}.nutloi .loa{margin:0;width:38px;height:38px}.vi1{display:block;font-style:normal;font-weight:500;color:#55708a;font-size:16px;margin-top:4px}
+.loi .vi1[hidden]{display:none}
+.danghoi .conthu{height:54%}.danghoi .banphu{display:none}#canh.danghoi:has(.banphu) .conthu{height:54%}
+.bongs{position:absolute;left:8px;right:8px;top:31%;display:flex;justify-content:center;gap:12px;z-index:2;flex-wrap:wrap}.bongs button{width:84px;height:84px;border-radius:50%;border:4px solid #fff;background:rgba(255,255,255,.93);color:#17304a;font-size:46px;line-height:1;font-weight:800;box-shadow:0 4px 12px rgba(0,0,30,.22);animation:noi1 .4s backwards;padding:0}.bongs button:nth-child(2){margin-top:-12px}.bongs button:disabled{opacity:.35}.bongs .trung1{border-color:#1f8a5b;background:#dcf5e8}
+.bongs button:not(:empty){font-size:40px}.bongs.chu{gap:8px}.bongs.chu button{width:auto;height:auto;min-height:48px;border-radius:24px;padding:8px 16px;font-size:18px;margin:0}
+@keyframes noi1{from{transform:scale(.2);opacity:0}}
+.goimon .cau1{font-size:27px;font-weight:800;margin:6px 0 0;line-height:1.25}.thuam{background:#d6304e;color:#fff}.vach{height:14px;border-radius:9px;background:var(--vien);overflow:hidden;margin:14px 0 6px}.vach i{display:block;height:100%;width:0;background:#d6304e;transition:width .06s}.goimon .to1{margin:12px 0 6px}.chuyen{border:0;background:none;text-decoration:underline;min-height:44px;font-size:15px;color:var(--mo)}.nhac{background:#fff3cf;color:#4a3a08;border-radius:12px;padding:8px 12px;font-size:16px;margin:10px 0}
+.goimon .hai .nut{padding:12px 6px}
+.xepcau{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:10px 0}.xepcau span{border-bottom:3px solid var(--vien);min-width:54px;padding:6px 8px;font-weight:700;font-size:20px;min-height:42px}.xepcau button{border:2px solid var(--vien);background:var(--nhat);border-radius:12px;padding:8px 14px;font-weight:700;font-size:20px;min-height:48px}.xepcau button:disabled{opacity:.25}
+.xegiao{position:absolute;bottom:0;left:0;width:52%;z-index:3;animation:xetoi 1.3s ease-out}.xegiao svg{display:block;width:100%}.xegiao.di{animation:xedi .8s ease-in forwards}.mongiao{position:absolute;right:-10%;top:22%;font-size:44px;animation:nhun1 .5s infinite alternate}.xegiao.di .mongiao{display:none}.danggiao .conthu{left:73%;height:58%!important}.danggiao .banphu{display:none}
+@keyframes xetoi{from{transform:translateX(-120%)}}@keyframes xedi{to{transform:translateX(-120%)}}@keyframes nhun1{to{transform:translateY(-8px)}}
+#duong{position:relative;height:min(430px,60vh);min-height:330px;border-radius:24px;overflow:hidden;overflow:clip;margin-bottom:12px;isolation:isolate}.troidao,.troidao svg{position:absolute;inset:0;width:100%;height:100%;z-index:-2}.dai{position:absolute;top:0;left:0;height:100%;width:500%;display:flex;z-index:-1;transition:transform 2.8s linear}.dai svg{width:20%;height:100%;flex:none;display:block}
+.thudi{position:absolute;left:50%;bottom:2%;height:60%;width:70%;transform:translateX(-50%)}.thudi svg{width:100%;height:100%;overflow:visible}.danghoi .thudi{height:47%}.buoc{animation:buoc .5s infinite alternate ease-in-out}@keyframes buoc{0%{transform:translateX(-50%) rotate(-4deg)}50%{transform:translateX(-50%) translateY(-9px)}100%{transform:translateX(-50%) rotate(4deg)}}
+.daydat{position:absolute;left:0;bottom:12%;width:33%;z-index:1}.trongtiem .daydat{display:none}.trongtiem .thudi{left:30%;width:54%}.chutiem{position:absolute;right:-2%;bottom:3%;width:50%;height:52%}.chutiem svg{width:100%;height:100%;overflow:visible}.danghoi .chutiem{height:44%}
+.tiemdo{padding:0;grid-template-columns:repeat(2,1fr)}.tiemdo button{background:var(--nhat)}.tiemdo button:disabled{opacity:.5}.tiemdo .mon{height:74px;display:grid;place-items:center}#san>.tro.goc:disabled{opacity:.6}
+.le{animation:le 1.1s infinite ease-in}@keyframes le{0%{transform:translateY(-3px);opacity:0}30%{opacity:1}100%{transform:translateY(20px);opacity:0}}
+.nhans{display:grid;grid-template-columns:1fr;gap:8px;max-height:340px;overflow-y:auto;text-align:left}.nhans button{border:2px solid var(--vien);background:var(--nhat);border-radius:14px;padding:8px 12px;text-align:left}.nhans .on{border-color:var(--ok);background:var(--okn)}.nhans b,.nhans small{display:block}.nhans small{color:var(--mo);font-size:15px}
+#banbe .nut{margin:10px 0 0}#banbe details{margin-top:12px}.guibox textarea{margin:4px 0}.canh .banphu svg{pointer-events:none}
+@media(prefers-reduced-motion:reduce){.buoc,.le,.bongs button,.mongiao{animation:none!important}.dai{transition:none}.xegiao{animation-duration:.01s}}
+.bongs.nho1{gap:6px}.bongs.nho1 button{min-height:40px;font-size:16px;padding:5px 12px}.bongs.nho1:not(.chu) button{width:64px;height:64px;font-size:28px!important}#dao[hidden]{display:none}
