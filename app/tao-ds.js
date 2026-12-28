@@ -15,7 +15,7 @@ const thuoc = (dau, lop) => co.filter(f => { if (!f.startsWith(dau + "/")) retur
 const noi = {}, mau = /(?:\.\.\/)+([\w-]+(?:\/[\w.-]+)*\.(?:svg|js|css|mp3|png|jpg|woff2))/g;
 const nhacToi = f => noi[f] || (noi[f] = /\.(html|js|css)$/.test(f) ? [...fs.readFileSync(f, "utf8").matchAll(mau)].map(m => m[1]) : []);
 
-const goi = {}, ds = { tep: [], dau: [], lop: {} }, so = {}, nang = {}, bam = {};
+const goi = {}, ds = { tep: [], dau: [], lop: {}, ban: {} }, so = {}, nang = {}, bam = {};
 const nen = f => nang[f] || (nang[f] = /\.(mp3|jpg|png|woff2)$/.test(f) ? fs.statSync(f).size : zlib.gzipSync(fs.readFileSync(f)).length);
 const dau = f => bam[f] || (bam[f] = crypto.createHash("md5").update(fs.readFileSync(f)).digest("hex"));
 for (let lop = 1; lop <= 12; lop++) {
@@ -25,7 +25,7 @@ for (let lop = 1; lop <= 12; lop++) {
   for (let hang = [...lay]; hang.length;) nhacToi(hang.pop()).forEach(f => { if (tep.has(f) && !lay.has(f)) { lay.add(f); hang.push(f); } });
   const xep = [...lay].filter(f => !bo.has(f)).sort();
   ds.lop[lop] = xep.map(f => so[f] ?? (ds.dau.push(dau(f).slice(0, 6)), so[f] = ds.tep.push(f) - 1));
-  goi[lop] = [Math.max(1, Math.round(xep.reduce((a, f) => a + nen(f), 0) / 1e6)), crypto.createHash("md5").update(xep.map(f => f + dau(f)).join()).digest("hex").slice(0, 8)];
+  goi[lop] = [Math.max(1, Math.round(xep.reduce((a, f) => a + nen(f), 0) / 1e6)), crypto.createHash("md5").update(xep.map(f => f + dau(f)).join()).digest("hex").slice(0, 8)]; ds.ban[lop] = goi[lop][1];
 }
 const ra = { "app/goi.js": "/* Do app/tao-ds.js tạo, đừng sửa tay. lớp: [số MB phải tải, dấu của bản này] */\nwindow.GOI = " + JSON.stringify(goi) + ";\n", "app/ds-tep.json": JSON.stringify(ds) + "\n" };
 if (process.argv.includes("--kiem")) {
