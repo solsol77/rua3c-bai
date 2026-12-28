@@ -43,3 +43,10 @@
     if ("serviceWorker" in navigator) navigator.serviceWorker.register(document.currentScript.src.replace(/dem\.js.*$/, "sw.js")).catch(function () {});
   } catch (e) {}
 })();
+// Trong app: lớp đang tải dở thì trang bài học tải nốt. Trang chính tự lo bằng app/app.js.
+(function () {
+  try {
+    if (!localStorage.getItem("rua3c-app-dang") || window.TAI || !(matchMedia("(display-mode: standalone)").matches || navigator.standalone === true)) return;
+    var s = document.createElement("script"); s.src = document.currentScript.src.replace(/dem\.js.*$/, "app/tai.js"); s.onload = function () { TAI.tai(+localStorage.getItem("rua3c-app-dang")); }; document.head.appendChild(s);
+  } catch (e) {}
+})();

@@ -70,6 +70,7 @@ details[open]>summary::after{transform:rotate(225deg);margin-top:5px}
 
 /* cài app và tải lớp (app/app.js) */
 #moCai{margin-left:auto;flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 13px;border-radius:12px;background:#ffc531;color:#14183a;font-weight:700;font-size:15px;text-decoration:none}
+#ttTai{margin:8px 2px 0;color:#dfe5ff;font-size:15px}
 #cai{margin-top:24px;background:#fff;border-radius:20px;padding:14px;scroll-margin-top:10px}
 #cai h2{color:inherit;margin:0 0 8px}#cai h3{margin:14px 0 6px;font-size:16px}#cai p{margin:0 0 10px;font-size:15px}#cai ol{margin:0 0 10px;padding-left:22px;font-size:15px}
 #cai button{border:0;border-radius:12px;min-height:46px;padding:0 16px;background:#2b2d6e;color:#fff;font-weight:700;font-size:16px}#cai button:disabled{opacity:.6;cursor:default}
