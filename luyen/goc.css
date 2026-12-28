@@ -68,11 +68,18 @@ details[open]>summary::after{transform:rotate(225deg);margin-top:5px}
 #rieng summary{font-weight:700;font-size:18px}
 #rieng p{margin:0 0 10px;font-size:15px}#rieng .g{margin-bottom:10px;color:#14183a}
 
+/* cài app và tải lớp (app/app.js) */
+#moCai{margin-left:auto;flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 13px;border-radius:12px;background:#ffc531;color:#14183a;font-weight:700;font-size:15px;text-decoration:none}
+#cai{margin-top:24px;background:#fff;border-radius:20px;padding:14px;scroll-margin-top:10px}
+#cai h2{color:inherit;margin:0 0 8px}#cai h3{margin:14px 0 6px;font-size:16px}#cai p{margin:0 0 10px;font-size:15px}#cai ol{margin:0 0 10px;padding-left:22px;font-size:15px}
+#cai button{border:0;border-radius:12px;min-height:46px;padding:0 16px;background:#2b2d6e;color:#fff;font-weight:700;font-size:16px}#cai button:disabled{opacity:.6;cursor:default}
+#cai .nhac{background:#fff6d9;color:#4a3a08;border-radius:12px;padding:10px 12px}#cai progress{display:block;width:100%;height:12px;margin:0 0 8px;accent-color:#1f8a5b}
+
 /* cất tiến độ */
 #cat{margin-top:14px;background:#fff;border-radius:20px;padding:6px 14px}
 #cat summary{font-weight:700}
 #cat p{margin:0 0 10px;font-size:15px}#cat h3{margin:14px 0 8px;font-size:16px}
-#cat textarea{width:100%;font:14px/1.4 ui-monospace,monospace;border:2px solid #cfd4f2;border-radius:12px;padding:9px;word-break:break-all;margin-bottom:8px;color:inherit;background:#fff}
+#cat textarea{width:100%;font:16px/1.4 ui-monospace,monospace;border:2px solid #cfd4f2;border-radius:12px;padding:9px;word-break:break-all;margin-bottom:8px;color:inherit;background:#fff}
 #cat button,#cat .nut{display:inline-flex;align-items:center;border:0;border-radius:12px;min-height:46px;padding:0 16px;background:#2b2d6e;color:#fff;font-weight:700;font-size:16px}
 #cat .phu{background:#eef0ff;color:#2b2d6e}
 #cat .hang{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}

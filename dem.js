@@ -34,3 +34,12 @@
     var s = document.createElement("script"); s.src = document.currentScript.src.replace(/dem\.js.*$/, "on-hom-nay/so.js"); document.head.appendChild(s);
   } catch (e) {}
 })();
+// App (cài lên điện thoại, học khi mất mạng): bật sw.js; giữ lâu ở nút bấm thì không bôi chữ, còn ô gõ vẫn chọn chữ được; ô chọn 16px để iPhone không tự phóng to.
+(function () {
+  try {
+    var c = document.createElement("style");
+    c.textContent = "button,[role=button]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,select{-webkit-user-select:auto;user-select:auto}select{font-size:16px!important}";
+    document.head.insertBefore(c, document.head.firstChild);
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register(document.currentScript.src.replace(/dem\.js.*$/, "sw.js")).catch(function () {});
+  } catch (e) {}
+})();

@@ -5,13 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Góc luyện tập – Rùa 3C</title>
-<link rel="apple-touch-icon" href="../logo.jpg">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#2b2d6e">
+<meta name="apple-mobile-web-app-title" content="Rùa 3C">
+<link rel="apple-touch-icon" href="../app/bieu-tuong-iphone-180.png">
 <link rel="stylesheet" href="goc.css">
 </head>
 <body data-mon="english">
 <div class="wrap">
-  <header class="dau0"><img src="../logo.jpg" alt="Logo"><h1>🐢 Góc luyện tập Rùa 3C</h1></header>
+  <header class="dau0"><img src="../logo.jpg" alt="Logo"><h1>🐢 Góc luyện tập Rùa 3C</h1><a id="moCai" href="#cai" hidden>📲 Cài app</a></header>
   <nav class="mon" aria-label="Chọn môn"><span class="on" aria-current="page">🇬🇧 Tiếng Anh</span><a href="../toan/">🧮 Toán</a></nav>
+  <a class="toi" id="nhacIos" href="#cat" hidden></a>
   <a class="thanhthu" id="thu" href="../nuoi-thu/"></a>
   <a class="thanhthu on" id="onnay" href="../on-hom-nay/" hidden></a>
   <div class="lop" id="lop"></div>
@@ -19,15 +23,19 @@
   <!-- Thẻ bài luyện nằm ở luyen/the.js. Thêm phần mới thì thêm một dòng ở đó. -->
   <main id="nhom"></main>
   <div id="rieng" hidden></div>
+  <div id="cai"></div>
   <div id="cat"></div>
   <noscript><p style="color:#fff">Trang cần bật JavaScript để chọn lớp và làm bài.</p></noscript>
   <p class="chan">Trang luyện tập miễn phí của Rùa 3C, không thu thập thông tin của học sinh, điểm chỉ lưu trên máy của em. Tên sách và kỳ thi (Global Success, Destination B1, IOE, Starters, Movers…) chỉ dùng để học sinh nhận ra phần cần học; trang không thuộc và không liên kết với các nhà xuất bản hay ban tổ chức đó. Hình minh họa: phần lớn là Noto Emoji của Google (giấy phép Apache 2.0).</p>
+  <p class="chan">© 2026 Rùa 3C. Các em học miễn phí. Không sao chép, đăng lại hoặc bán nội dung khi chưa được Rùa 3C đồng ý (trừ phần hình có giấy phép riêng ghi ở trên).</p>
 </div>
 <script src="the.js"></script>
 <script src="../nuoi-thu/ve.js"></script>
 <script src="../nuoi-thu/thu.js"></script>
 <script src="../on-hom-nay/so.js"></script>
 <script src="sao-luu.js"></script>
+<script src="../app/goi.js"></script>
+<script src="../app/app.js"></script>
 <script src="goc.js"></script>
 <script src="../dem.js" defer></script>
 </body>

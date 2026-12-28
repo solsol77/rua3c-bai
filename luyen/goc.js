@@ -114,7 +114,7 @@
 
   function ve() {
     veLop(); veThu(); veOn();
-    $("nhom").innerHTML = lop === null ? "" : NHOM[MON].map(nhom).join(""); veRieng();
+    $("nhom").innerHTML = lop === null ? "" : NHOM[MON].map(nhom).join(""); veRieng(); APP.ve(lop);
   }
   function lamMoi() { docLop(); ve(); veHoan(); }
   docLop(); ve(); veCat();

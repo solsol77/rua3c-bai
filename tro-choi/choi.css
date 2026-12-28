@@ -92,7 +92,7 @@ button.ok,.xep button.ok{background:var(--okn)!important;border-color:var(--ok)!
 .nhans,.huys{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center}.nhans img{width:100%;height:60px;object-fit:contain;filter:brightness(0);opacity:.18}.nhans .co img{filter:none;opacity:1}.nhans small{font-size:13px;color:var(--mo)}
 .huys{grid-template-columns:repeat(2,1fr)}.huys span{border:1px solid var(--vien);border-radius:12px;padding:8px;opacity:.5}.huys .co{opacity:1;background:var(--nhat);border-color:var(--vang)}.huys b{display:block;font-size:26px}.huys small{font-size:14px;line-height:1.3;display:block}
 .vats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.vats button{border:3px solid transparent;background:var(--nhat);border-radius:14px;font-size:32px;padding:6px 0}.vats .on{border-color:var(--chinh)}.vats small{display:block;font-size:14px}
-textarea{width:100%;font:15px/1.3 ui-monospace,monospace;border:2px solid var(--vien);border-radius:12px;padding:8px;background:var(--nhat);color:var(--chu)}
+textarea{width:100%;font:16px/1.3 ui-monospace,monospace;border:2px solid var(--vien);border-radius:12px;padding:8px;background:var(--nhat);color:var(--chu)}
 
 /* lật thẻ */
 .thes{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
